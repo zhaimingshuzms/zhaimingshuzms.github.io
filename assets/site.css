@@ -59,29 +59,6 @@ a {
     background: var(--cyan);
 }
 
-.ambient {
-    position: fixed;
-    z-index: -1;
-    width: 40vw;
-    height: 40vw;
-    border-radius: 999px;
-    filter: blur(90px);
-    pointer-events: none;
-    opacity: 0.13;
-}
-
-.ambient-one {
-    top: -22vw;
-    right: -9vw;
-    background: #3766ff;
-}
-
-.ambient-three {
-    top: 42vh;
-    left: -25vw;
-    background: #00cfa8;
-}
-
 .site-header {
     position: relative;
     z-index: 20;
@@ -185,6 +162,7 @@ a {
 }
 
 .home-page::before,
+.about-sky,
 .blog-sky {
     background:
         radial-gradient(circle at 17% 19%, #deeeef 0 .8px, #8cc9de55 1.2px, transparent 2.4px) 0 0 / 317px 251px,
@@ -536,6 +514,33 @@ a {
 
 .home-footer a:hover {
     color: var(--cyan);
+}
+
+.about-page {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 58rem 38rem at 100% 5rem, rgba(35, 76, 94, .45), transparent 75%),
+        linear-gradient(110deg, #0b1428, #101b2f 65%, #102430);
+}
+
+.about-page::before { content: none; }
+
+.about-sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, #000b, #0003 12%, #0003 76%, black),
+        linear-gradient(to bottom, #000b, transparent 15rem);
+}
+
+.about-sky .celestial-chart {
+    top: 13rem;
+    left: 96%;
+    width: clamp(28rem, 53vw, 52rem);
+    opacity: .85;
 }
 
 .about-main {
@@ -1040,6 +1045,12 @@ a {
 
     .about-main {
         padding-top: 35px;
+    }
+
+    .about-sky .celestial-chart {
+        top: 4rem;
+        left: calc(100% + 2.5rem);
+        width: 24rem;
     }
 
     .about-hero {
