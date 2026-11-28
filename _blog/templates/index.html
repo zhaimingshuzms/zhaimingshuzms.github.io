@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>博客</h1>
+<ol class="post-list">
+    {% for post in posts %}
+    <li>
+        <time datetime="{{ post.date.isoformat() }}">{{ post.date.isoformat() }}</time>
+        <article>
+            <h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2>
+            {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+            {% if post.tags %}<p class="post-tags">{{ post.tags | join(' · ') }}</p>{% endif %}
+        </article>
+    </li>
+    {% endfor %}
+</ol>
+{% endblock %}

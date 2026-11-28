@@ -1,0 +1,9 @@
+$if(toc)$
+<details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+$table-of-contents$
+</nav>
+</details>
+$endif$
+$body$

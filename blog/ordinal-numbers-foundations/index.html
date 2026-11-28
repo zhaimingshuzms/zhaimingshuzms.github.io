@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b17">
+    <meta name="description" content="区分自然数记号与冯·诺依曼序数，从传递集合、严格良序和后继运算出发，建立序数的定义、比较关系及标准序型。">
+    <title>序数的集合论定义：从成员关系到超限顺序 · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/blog.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/">← 博客首页</a>
+<article>
+    <header class="post-heading">
+        <h1>序数的集合论定义：从成员关系到超限顺序</h1>
+        <p class="post-meta">
+            <time datetime="2026-11-28">2026-11-28</time>
+<span>集合论 · 序数 · 基数算术 · 数学基础</span>        </p>
+    </header>
+    <div class="post-body">
+        <details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#记号约定" id="toc-记号约定">1. 记号约定</a></li>
+<li><a href="#基础概念" id="toc-基础概念">2. 基础概念</a></li>
+<li><a href="#冯诺依曼序数的定义" id="toc-冯诺依曼序数的定义">3. 冯·诺依曼序数的定义</a></li>
+<li><a href="#后继运算与有限序数" id="toc-后继运算与有限序数">4. 后继运算与有限序数</a></li>
+<li><a href="#序数的比较关系" id="toc-序数的比较关系">5. 序数的比较关系</a></li>
+<li><a href="#第一个无限序数与极限构造" id="toc-第一个无限序数与极限构造">6. 第一个无限序数与极限构造</a></li>
+<li><a href="#从任意良序集合回归标准序数" id="toc-从任意良序集合回归标准序数">7. 从任意良序集合回归标准序数</a></li>
+<li><a href="#小结与研究边界" id="toc-小结与研究边界">8. 小结与研究边界</a></li>
+</ul>
+</nav>
+</details>
+<p><em>基数算术的抽象代数结构与公理化研究 · 基础笔记 01</em></p>
+<p>本文的目标是从集合论的基本概念出发定义序数，并解释为什么任意良序集合可以用序数表示。我们尤其关注自然数记号与集合论对象之间的区别。暂不定义序数加法、乘法和指数运算，也不假设连续统假设（CH）或广义连续统假设（GCH）。背景理论采用 ZFC。</p>
+<h2 id="记号约定">1. 记号约定</h2>
+<p>普通的数学表述往往直接以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">0,1,2,\ldots</annotation></semantics></math> 表示冯·诺依曼序数。为了避免在构造过程中混淆数字、集合及其元素，本文暂时采用如下记号：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">0,1,2,\ldots</annotation></semantics></math></td>
+<td>熟悉的自然数记号，仅在元语言中用于辅助编号</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">\underline{0},\underline{1},\underline{2},\ldots</annotation></semantics></math></td>
+<td>由集合论构造的有限序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta,\gamma</annotation></semantics></math></td>
+<td>一般序数</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+<td>第一个无限序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">x\in A</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 是集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 的元素</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\subseteq B</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 的子集</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊊</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\subsetneq B</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 的真子集</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">&lt;_{\mathrm{ord}}</annotation></semantics></math></td>
+<td>序数的严格大小关系</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math></td>
+<td>序数的后继</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{otp}(X,\prec)</annotation></semantics></math></td>
+<td>良序集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,\prec)</annotation></semantics></math> 的标准序型（order type）</td>
+</tr>
+</tbody>
+</table>
+<p>下划线只是本文的区分记号，并非集合论中的额外运算。在通常的 ZFC 自然数模型中，有限冯·诺依曼序数本身就是自然数；这里暂时不混用二者的记号，以便清楚呈现构造的逻辑顺序。</p>
+<h2 id="基础概念">2. 基础概念</h2>
+<h3 id="传递集合transitive-set">2.1 传递集合（Transitive Set）</h3>
+<p><strong>定义 1.</strong> 集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 称为传递集合，当且仅当</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>x</mi><mo>⊆</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall x\in A,\quad x\subseteq A.
+</annotation></semantics></math></p>
+<p>等价地，对任意集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>y</mi><mo>∧</mo><mi>y</mi><mo>∈</mo><mi>A</mi><mo>⟹</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x\in y\land y\in A\implies x\in A.
+</annotation></semantics></math></p>
+<p>也就是说，集合中元素的元素仍然属于原集合。</p>
+<p>例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{\varnothing,\{\varnothing\}\}</annotation></semantics></math> 是传递集合，因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⌀</mi><mo>⊆</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\varnothing\subseteq A</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\{\varnothing\}\subseteq A</annotation></semantics></math>。</p>
+<p>相反，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B=\{\{\varnothing\}\}</annotation></semantics></math> 不是传递集合，因为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⌀</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mi>B</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>⌀</mi><mo>∉</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\varnothing\in\{\varnothing\}\in B,
+\qquad \varnothing\notin B.
+</annotation></semantics></math></p>
+<h3 id="严格良序strict-well-order">2.2 严格良序（Strict Well-order）</h3>
+<p><strong>定义 2.</strong> 设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 是集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 上的二元关系。如果它满足以下条件，就称 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 为严格良序：</p>
+<ol type="1">
+<li>非自反性：对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">x\in X</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊀</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\not\prec x</annotation></semantics></math>。</li>
+<li>传递性：若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≺</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\prec y</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≺</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y\prec z</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≺</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x\prec z</annotation></semantics></math>。</li>
+<li>完全可比较性：对任意不同的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">x,y\in X</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≺</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\prec y</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≺</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\prec x</annotation></semantics></math>。</li>
+<li>最小元素存在性：对任意非空子集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>⊆</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">Y\subseteq X</annotation></semantics></math>，存在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">m\in Y</annotation></semantics></math>，使得对所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">y\in Y</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">m=y</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≺</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">m\prec y</annotation></semantics></math>。</li>
+</ol>
+<p>前三条定义严格全序，第四条是良序的额外要求。良序并不要求每个元素都有直接后继或直接前驱，也不要求整个集合有最大元素。</p>
+<p>例如，通常顺序下的自然数是良序；通常顺序下的整数不是良序，因为整数集合没有最小元素。</p>
+<h2 id="冯诺依曼序数的定义">3. 冯·诺依曼序数的定义</h2>
+<p><strong>定义 3.</strong> 一个集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 称为冯·诺依曼序数（von Neumann ordinal），当且仅当：</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是传递集合；</li>
+<li>成员关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math> 限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 上构成严格良序。</li>
+</ul>
+<p>第二个条件的意思是，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的元素之间直接规定</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≺</mo><mi>y</mi><mo>⇔</mo><mi>x</mi><mo>∈</mo><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>α</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+x\prec y\iff x\in y,\qquad x,y\in\alpha,
+</annotation></semantics></math></p>
+<p>并要求该关系满足定义 2。</p>
+<p>因此，序数的定义并不依赖已经定义的数字、算术或基数。它首先是具有特定成员结构的集合。</p>
+<p><strong>定理 1.</strong> 序数的每一个元素仍然是序数。</p>
+<p>证明：设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是序数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math>。由传递性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊆</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\subseteq\alpha</annotation></semantics></math>，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 上的限制仍然是严格良序。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>y</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">z\in y\in x</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x,y,z\in\alpha</annotation></semantics></math>；利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 上的传递性得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">z\in x</annotation></semantics></math>。故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 也是传递集合，从而是序数。证毕。</p>
+<h2 id="后继运算与有限序数">4. 后继运算与有限序数</h2>
+<p><strong>定义 4.</strong> 对任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，定义其后继为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mi>α</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(\alpha):=\alpha\cup\{\alpha\}.
+</annotation></semantics></math></p>
+<p>这只是集合操作，不依赖加法。原集合的元素全部保留，并且原集合本身作为一个新元素加入其中。</p>
+<p><strong>定理 2.</strong> 空集是序数；如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是序数，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math> 也是序数。</p>
+<p>证明：空集的传递性与良序条件均平凡成立。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math>，任意元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 要么属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，要么就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，因此总有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊆</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\subseteq S(\alpha)</annotation></semantics></math>，故它是传递集合。</p>
+<p>又因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∉</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\notin\alpha</annotation></semantics></math>，且对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math> 而不可能有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha\in x</annotation></semantics></math>（否则由传递性推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\in\alpha</annotation></semantics></math>），所以新元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 在成员关系下是唯一新增的最大元素。给良序添加一个最大元素仍然得到良序：任一非空子集若含原有元素，就从这些元素中取最小者；否则它只有新元素。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math> 是序数。证毕。</p>
+<p>从空集反复执行后继运算：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>0</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>⌀</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>1</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>2</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>3</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>4</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\underline{0}&amp;:=\varnothing,\\
+\underline{1}&amp;:=S(\underline{0})=\{\varnothing\},\\
+\underline{2}&amp;:=S(\underline{1})=\{\underline{0},\underline{1}\},\\
+\underline{3}&amp;:=S(\underline{2})=\{\underline{0},\underline{1},\underline{2}\},\\
+\underline{4}&amp;:=S(\underline{3})=\{\underline{0},\underline{1},\underline{2},\underline{3}\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>例如，将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{2}</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{3}</annotation></semantics></math> 中的缩写完全展开：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>2</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>3</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\underline{2}&amp;=\{\varnothing,\{\varnothing\}\},\\
+\underline{3}&amp;=\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这里的元素全部是集合，而不是预先存在的数值标签。对普通自然数编号 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mi>n</mi><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{n}</annotation></semantics></math> 表示从空集执行 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 次后继得到的集合。</p>
+<h2 id="序数的比较关系">5. 序数的比较关系</h2>
+<p><strong>定义 5.</strong> 对序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>∈</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha&lt;_{\mathrm{ord}}\beta\iff\alpha\in\beta.
+</annotation></semantics></math></p>
+<p>相应地，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\leq_{\mathrm{ord}}\beta</annotation></semantics></math> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha&lt;_{\mathrm{ord}}\beta</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha=\beta</annotation></semantics></math>。</p>
+<p>例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>∈</mo><munder><mn>3</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline{2}\in\underline{3}</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><munder><mn>3</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline{2}&lt;_{\mathrm{ord}}\underline{3}</annotation></semantics></math>。这里的比较由成员关系决定，不是通过计数定义的。</p>
+<p>由定理 1 与定义 5，立即得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>:</mo><mi>β</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\alpha=\{\beta\in\mathrm{Ord}:\beta&lt;_{\mathrm{ord}}\alpha\},
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math> 表示全体序数的类。因此，每个序数恰好由所有比它小的序数组成。</p>
+<h3 id="成员关系与真子集关系的等价性">5.1 成员关系与真子集关系的等价性</h3>
+<p><strong>定理 3.</strong> 对任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>∈</mo><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>⊊</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha&lt;_{\mathrm{ord}}\beta
+\iff\alpha\in\beta
+\iff\alpha\subsetneq\beta.
+</annotation></semantics></math></p>
+<p>证明：第一组等价是定义。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\in\beta</annotation></semantics></math>，则由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 的传递性得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊆</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\subseteq\beta</annotation></semantics></math>，且由于序数不属于自身，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≠</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\neq\beta</annotation></semantics></math>，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊊</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\subsetneq\beta</annotation></semantics></math>。</p>
+<p>反过来，假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊊</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\subsetneq\beta</annotation></semantics></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 为非空差集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>\</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\beta\setminus\alpha</annotation></semantics></math> 在成员关系下的最小元素。</p>
+<p>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">y\in m</annotation></semantics></math>，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">m\in\beta</annotation></semantics></math> 和传递性有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">y\in\beta</annotation></semantics></math>。如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∉</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">y\notin\alpha</annotation></semantics></math>，那么 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 就是差集中比 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 更小的元素，矛盾。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>⊆</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">m\subseteq\alpha</annotation></semantics></math>。</p>
+<p>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math>，由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>m</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">x,m\in\beta</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">x\neq m</annotation></semantics></math>，由完全可比较性可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">x\in m</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">m\in x</annotation></semantics></math>。后一种情况将由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的传递性推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">m\in\alpha</annotation></semantics></math>，矛盾。所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">x\in m</annotation></semantics></math>，即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊆</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\alpha\subseteq m</annotation></semantics></math>。</p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">m=\alpha</annotation></semantics></math>。再由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">m\in\beta</annotation></semantics></math> 得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\in\beta</annotation></semantics></math>。证毕。</p>
+<h3 id="任意两个序数都可以比较">5.2 任意两个序数都可以比较</h3>
+<p><strong>定理 4.</strong> 对任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，下列三种情况恰有一种成立：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>β</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>=</mo><mi>β</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>β</mi><mo>∈</mo><mi>α</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha\in\beta,\qquad \alpha=\beta,\qquad \beta\in\alpha.
+</annotation></semantics></math></p>
+<p>证明：令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>α</mi><mo>∩</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\delta=\alpha\cap\beta</annotation></semantics></math>。它是传递集合，且成员关系是从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 上继承的严格良序，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> 是序数。</p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> 同时是真子集于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>，由定理 3 得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\delta\in\alpha</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\delta\in\beta</annotation></semantics></math>，从而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta\in\delta</annotation></semantics></math>，矛盾。</p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\delta=\alpha</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\delta=\beta</annotation></semantics></math>，即两个序数必然具有包含关系。结合定理 3，得到上述三种情况之一；由于序数的成员关系非自反且无二元循环，三种情况互斥。证毕。</p>
+<h2 id="第一个无限序数与极限构造">6. 第一个无限序数与极限构造</h2>
+<p>一个集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> 称为归纳集（inductive set），如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⌀</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\varnothing\in I</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">x\in I</annotation></semantics></math> 蕴含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">x\cup\{x\}\in I</annotation></semantics></math>。无穷公理保证至少存在一个归纳集。</p>
+<p>从一个归纳集出发，利用分离公理取得其中属于每一个归纳集的元素，得到最小归纳集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。由最小性可得通常的数学归纳原理：任何包含空集且对后继封闭的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 的子集都等于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。</p>
+<p>因此我们可以直观地写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega=\{\underline{0},\underline{1},\underline{2},\ldots\}.
+</annotation></semantics></math></p>
+<p>由归纳原理和定理 2，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 的元素都是序数；再次归纳可知每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">x\in\omega</annotation></semantics></math> 都满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊆</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">x\subseteq\omega</annotation></semantics></math>。由定理 4，成员关系在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 上全序，而正则公理保证任一非空子集具有成员关系下的最小元。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 本身是序数。它是第一个无限序数（这里使用了有限集合的标准理论）。</p>
+<p>对于任意有限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mi>n</mi><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{n}</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>∈</mo><mi>ω</mi><mo>,</mo><mspace width="2.0em"></mspace><munder><mi>n</mi><mo accent="true">_</mo></munder><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline{n}\in\omega,
+\qquad\underline{n}&lt;_{\mathrm{ord}}\omega.
+</annotation></semantics></math></p>
+<p>之后仍然可以继续执行后继构造：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+S(\omega)=\omega\cup\{\omega\},
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(S(\omega))=\omega\cup\{\omega,S(\omega)\}.
+</annotation></semantics></math></p>
+<p>它们之间的关系为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega&lt;_{\mathrm{ord}}S(\omega)&lt;_{\mathrm{ord}}S(S(\omega)).
+</annotation></semantics></math></p>
+<p>这里仍未定义序数加法，因此不以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega+1</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\omega+2</annotation></semantics></math> 作为构造的依据。</p>
+<p><strong>定义 6.</strong> 非零且不等于任何序数后继的序数，称为极限序数（limit ordinal）。例如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。</p>
+<p><strong>定理 5.</strong> 对任意由序数组成的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>，其并集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\bigcup C</annotation></semantics></math> 仍是序数，并且是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> 的序数上确界。</p>
+<p>证明：并集中的元素是序数，且并集是传递集合；由定理 4 及序数的传递性，成员关系在其中全序，正则公理进一步保证良序性。每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\gamma\in C</annotation></semantics></math> 均满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>⊆</mo><mo>⋃</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\gamma\subseteq\bigcup C</annotation></semantics></math>；如果序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> 的任意上界，则每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\gamma\in C</annotation></semantics></math> 都满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>⊆</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\gamma\subseteq\eta</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mi>C</mi><mo>⊆</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\bigcup C\subseteq\eta</annotation></semantics></math>。由定理 3 即得结论。证毕。</p>
+<p>特别地，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><munder><mo>⋃</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><munder><mi>n</mi><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega=\bigcup_{n\in\mathbb N}\underline{n}.
+</annotation></semantics></math></p>
+<p>此处下标的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 只用于辅助编号；也可不依赖该记号，直接写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mo>⋃</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega=\bigcup\omega</annotation></semantics></math>。这是由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 的后继封闭性和传递性得到的。</p>
+<h2 id="从任意良序集合回归标准序数">7. 从任意良序集合回归标准序数</h2>
+<p>序数不仅是一类特殊集合，也是任意良序结构的标准代表。</p>
+<p><strong>定理 6（良序表示定理）.</strong> 任意集合大小的良序集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,\prec)</annotation></semantics></math> 都与唯一一个序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>,</mo><mo>∈</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\alpha,\in)</annotation></semantics></math> 序同构。</p>
+<p>定义序同构为保持并反映严格顺序的双射，即</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≺</mo><mi>y</mi><mo>⇔</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x\prec y\iff f(x)\in f(y).
+</annotation></semantics></math></p>
+<p>利用良基递归定理，可以唯一构造函数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>y</mi><mo>≺</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(x):=\{f(y):y\prec x\}.
+</annotation></semantics></math></p>
+<p>它将每个元素映射到其所有前驱的像所构成的集合。</p>
+<p>证明概要：对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 作良序归纳。若所有前驱的像都是序数，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> 的元素都是序数；由递归公式，它还是传递集合，因此借助定理 4 和正则公理可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> 是序数。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≺</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\prec x</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(y)\in f(x)</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(y)\neq f(x)</annotation></semantics></math>。由原顺序的完全可比较性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 单射且反映顺序。其值域是传递的序数集合，所以是序数，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 到该值域是序同构。</p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">g:X\to\beta</annotation></semantics></math> 是另一个到序数的序同构，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math> 恰好由所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(y)</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≺</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\prec x</annotation></semantics></math>）组成，因而满足同一递归公式。递归的唯一性给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">g=f</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta=\operatorname{ran}(f)</annotation></semantics></math>。证毕（良基递归定理本身在此作为已知定理）。</p>
+<h3 id="有限实例">7.1 有限实例</h3>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">X=\{a,b,c,d\}</annotation></semantics></math>，赋予良序</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≺</mo><mi>d</mi><mo>≺</mo><mi>a</mi><mo>≺</mo><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b\prec d\prec a\prec c.
+</annotation></semantics></math></p>
+<p>按上述公式计算：</p>
+<table>
+<thead>
+<tr class="header">
+<th>元素</th>
+<th>前驱集合</th>
+<th>标准序数像</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">f(b)=\underline{0}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b\}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>1</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">f(d)=\underline{1}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b,d\}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">f(a)=\underline{2}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b,d,a\}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>3</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">f(c)=\underline{3}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>=</mo><munder><mn>4</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{otp}(X,\prec):=\operatorname{ran}(f)
+=\{\underline{0},\underline{1},\underline{2},\underline{3}\}
+=\underline{4}.
+</annotation></semantics></math></p>
+<p>注意：标准化改变的是元素的表示方式，而非原有的顺序结构。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 并没有变成数字 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(c)</annotation></semantics></math> 是其在标准序型中对应的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{3}</annotation></semantics></math>。</p>
+<h3 id="超越自然数编号">7.2 超越自然数编号</h3>
+<p>若良序集合的排列为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>2</mn></msub><mo>≺</mo><mi>⋯</mi><mo>≺</mo><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+a_0\prec a_1\prec a_2\prec\cdots\prec b,
+</annotation></semantics></math></p>
+<p>即所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math> 均位于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 之前，那么</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(a_n)=\underline{n},\qquad
+f(b)=\{f(a_n):n\in\mathbb N\}=\omega.
+</annotation></semantics></math></p>
+<p>其标准序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\omega)</annotation></semantics></math>，而不是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。因此标准化不是用有限自然数编号的过程，而是用序数编号的过程。良序表示定理也适用于不可数的良序集合。</p>
+<h2 id="小结与研究边界">8. 小结与研究边界</h2>
+<p>本文的逻辑顺序为：</p>
+<blockquote>
+<p>集合与成员关系 → 传递集合、严格良序 → 序数 → 后继及比较 → 有限与无限序数 → 良序的标准化。</p>
+</blockquote>
+<p>最重要的三个公式是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 是序数</mtext></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mi>α</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 是由成员关系良序的传递集合</mtext></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mi>α</mi><mo>∈</mo><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>⊊</mo><mi>β</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\alpha\text{ 是序数}&amp;\iff\alpha\text{ 是由成员关系良序的传递集合},\\
+S(\alpha)&amp;=\alpha\cup\{\alpha\},\\
+\alpha&lt;_{\mathrm{ord}}\beta&amp;\iff\alpha\in\beta\iff\alpha\subsetneq\beta.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>序数的构造与比较已经建立，但本文尚未定义序数的加法、乘法及指数运算。后续笔记将分别采用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{nat}}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{ord}}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{card}}</annotation></semantics></math> 等记号，并在证明不同运算之间的关系后才考虑简化记号。特别是，良序集合的有序拼接与其标准序型是两个不同层次的对象，不应在定义运算时混淆。</p>
+<p>本文为经典集合论知识的学习与证明整理，不主张原创性。所用的无穷公理、分离公理、并集公理、正则公理及良基递归定理属于既有集合论框架；其中良基递归定理及有限集合理论未在本文中从公理逐项证明。本文不依赖 CH 或 GCH。</p>
+
+    </div>
+</article>
+<a class="back-link end-link" href="/blog/">← 返回文章列表</a>
+    </main>
+</body>
+</html>

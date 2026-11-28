@@ -1,0 +1,55 @@
+name: Build blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_blog/**'
+      - '.github/workflows/blog.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: build-blog-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: pandoc/actions/setup@86321b6dd4675f5014c611e05088e10d4939e09e # v1
+        with:
+          version: '3.1.11.1'
+      - run: python -m pip install -r _blog/requirements.txt
+      - name: Generate blog pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git checkout --detach FETCH_HEAD
+            output="$(mktemp -d)"
+            python _blog/build.py "$output"
+            mkdir -p blog
+            rsync -a --delete "$output/" blog/
+            git add -- blog/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Rebuild blog pages"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push failed on attempt $attempt. Rebuilding against the current main branch."
+          done
+          exit 1
+      # Pushes made by GITHUB_TOKEN do not trigger a branch-based Pages build.
+      - name: Publish from the Pages source branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --silent --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

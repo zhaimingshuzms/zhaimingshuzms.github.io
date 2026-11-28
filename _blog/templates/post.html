@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block description %}{{ post.summary or post.title }}{% endblock %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block current %}location{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+{% endblock %}
+{% block main %}
+<a class="back-link" href="/blog/">← 博客首页</a>
+<article>
+    <header class="post-heading">
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">
+            <time datetime="{{ post.date.isoformat() }}">{{ post.date.isoformat() }}</time>
+            {% if post.tags %}<span>{{ post.tags | join(' · ') }}</span>{% endif %}
+        </p>
+    </header>
+    <div class="post-body">
+        {{ body | safe }}
+    </div>
+</article>
+<a class="back-link end-link" href="/blog/">← 返回文章列表</a>
+{% endblock %}
