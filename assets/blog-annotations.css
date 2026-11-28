@@ -1,0 +1,162 @@
+#annotation-author-tools:empty,
+[data-annotation-ui][hidden],
+[data-annotation-ui] [hidden],
+.annotation-note[hidden],
+.annotation-marker[hidden] {
+    display: none;
+}
+
+.annotation-tools,
+.annotation-note,
+.annotation-compose,
+.annotation-queue,
+.annotation-select,
+.annotation-draft-link {
+    color: var(--ink);
+    font: 400 .94rem/1.65 system-ui, "Microsoft YaHei", sans-serif;
+    letter-spacing: normal;
+}
+
+.annotation-tools { margin-block-start: .85rem; }
+
+.annotation-tools button,
+.annotation-compose button,
+.annotation-queue button,
+.annotation-select,
+.annotation-draft-link {
+    max-width: 100%;
+    padding: .36rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    color: var(--text);
+    background: var(--bg-soft);
+    font: inherit;
+    cursor: pointer;
+}
+
+.annotation-tools button:hover:not(:disabled),
+.annotation-compose button:hover:not(:disabled),
+.annotation-queue button:hover:not(:disabled),
+.annotation-draft-link:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+[data-annotation-ui] button:disabled { cursor: default; opacity: .55; }
+[data-annotation-ui] :focus-visible,
+.annotation-marker:focus-visible,
+.annotation-select:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.annotation-marker {
+    display: inline-block;
+    margin-inline: .22em;
+    padding: .05em .42em;
+    border: 1px solid #507575;
+    border-radius: .3rem;
+    color: var(--cyan);
+    background: #172d35;
+    font: 600 .72rem/1.5 system-ui, sans-serif;
+    vertical-align: .16em;
+    cursor: pointer;
+}
+
+.annotation-marker[aria-expanded="true"] { border-color: var(--cyan); }
+.annotation-select {
+    position: fixed;
+    z-index: 30;
+    color: #11212b;
+    border-color: var(--cyan);
+    background: var(--cyan);
+    font-weight: 650;
+    box-shadow: 0 3px 16px #070d1a99;
+}
+
+.annotation-note,
+.annotation-compose,
+.annotation-queue {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    margin-block: .75rem 1.15rem;
+    padding: .9rem clamp(.75rem, 2vw, 1.25rem);
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--bg-soft);
+    overflow-wrap: anywhere;
+}
+
+.annotation-note { border-inline-start: 3px solid var(--cyan); }
+.annotation-quote,
+.annotation-feedback {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.annotation-body,
+.annotation-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.annotation-quote,
+.annotation-body,
+.annotation-preview,
+.annotation-compose blockquote {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.annotation-compose blockquote { margin-top: 0; }
+.post-body .annotation-table-row:not(:has(> td > :not([hidden]))) { display: none; }
+.post-body .annotation-table-row > td { padding: 0; border: 0; }
+.annotation-compose .annotation-preview:not([hidden]) {
+    padding: .65rem .8rem;
+    border-inline-start: 2px solid var(--cyan);
+}
+.annotation-note-state {
+    color: var(--muted);
+    font-size: .85rem;
+}
+.annotation-body .katex-display,
+.annotation-preview .katex-display {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: .55rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.annotation-compose textarea,
+.annotation-queue textarea {
+    display: block;
+    width: 100%;
+    min-height: 6rem;
+    padding: .65rem .8rem;
+    resize: vertical;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.annotation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .65rem;
+    margin-block: .55rem;
+}
+.annotation-queue-item {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    margin-block: .25rem;
+}
+.annotation-queue input[type="checkbox"] { accent-color: var(--cyan); }
+.annotation-queue a { color: var(--blue); }
+.annotation-handoff:not(:empty) { margin-top: .85rem; border-top: 1px solid var(--line); }

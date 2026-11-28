@@ -1,11 +1,13 @@
 """Generate the blog index and article pages into the supplied directory."""
 
 import argparse
+import json
 import re
 import subprocess
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -58,6 +60,55 @@ def article_html(post: Post) -> str:
     return result.stdout
 
 
+def publisher_origin() -> str:
+    settings = SOURCE / "annotation-settings.json"
+    if not settings.exists():
+        return ""
+    value = json.loads(settings.read_text(encoding="utf-8")).get("publish_origin", "")
+    if not isinstance(value, str):
+        raise ValueError(f"{settings}: publish_origin must be a string")
+    if value:
+        parsed = urlsplit(value)
+        if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                or parsed.password is not None or parsed.path not in ("", "/")
+                or parsed.query or parsed.fragment):
+            raise ValueError(f"{settings}: publish_origin must be an HTTPS origin")
+    return value.rstrip("/")
+
+
+def annotation_data(slug: str, origin: str) -> dict:
+    path = SOURCE / "annotations" / f"{slug}.json"
+    notes = []
+    if path.exists():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or payload.get("version") != 1 or not isinstance(payload.get("notes"), list):
+            raise ValueError(f"{path}: expected a version 1 annotation collection")
+        notes = payload["notes"]
+    seen = set()
+    for note in notes:
+        if not isinstance(note, dict) or not isinstance(note.get("anchor"), dict):
+            raise ValueError(f"{path}: expected an annotation with an anchor")
+        anchor = note["anchor"]
+        note_id = note.get("id")
+        if (not isinstance(note_id, str) or not re.fullmatch(
+                r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",
+                note_id, re.IGNORECASE) or note_id.lower() in seen):
+            raise ValueError(f"{path}: invalid or duplicate annotation ID")
+        note["id"] = note_id.lower()
+        seen.add(note["id"])
+        for item, key, limit in ((note, "body", 8000), (anchor, "quote", 8000),
+                                 (anchor, "prefix", 256), (anchor, "suffix", 256)):
+            value = item.get(key)
+            if (not isinstance(value, str) or len(value.encode("utf-16-le")) > limit * 2
+                    or (key in ("body", "quote") and not value.strip())):
+                raise ValueError(f"{path}: invalid {key} in annotation {note_id}")
+        if (anchor.get("kind") not in ("text", "math") or not isinstance(anchor.get("block"), str)
+                or not re.fullmatch(r"b-[A-Za-z0-9_-]{1,254}", anchor["block"])
+                or type(anchor.get("start")) is not int or not 0 <= anchor["start"] <= 2**53 - 1):
+            raise ValueError(f"{path}: invalid anchor in annotation {note_id}")
+    return {"version": 1, "slug": slug, "publishOrigin": origin, "notes": notes}
+
+
 def build(output: Path) -> None:
     templates = Environment(
         loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
@@ -71,9 +122,11 @@ def build(output: Path) -> None:
 
     index = templates.get_template("index.html")
     article = templates.get_template("post.html")
+    origin = publisher_origin()
     pages = {Path("index.html"): index.render(posts=posts)}
     for post in posts:
-        pages[Path(post.slug) / "index.html"] = article.render(post=post, body=article_html(post))
+        pages[Path(post.slug) / "index.html"] = article.render(
+            post=post, body=article_html(post), annotations=annotation_data(post.slug, origin))
     for path, html in pages.items():
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -7,14 +7,22 @@ on:
       - '_blog/**'
       - '.github/workflows/blog.yml'
   workflow_dispatch:
+    inputs:
+      annotation_batch:
+        description: '批注数据（annotation_batch）：粘贴作者模式复制的 JSON，留空仅重新构建博客。'
+        type: string
+        required: false
 
 concurrency:
-  group: build-blog-main
+  # Each manual batch is distinct; competing pushes are retried against main below.
+  group: ${{ (inputs.annotation_batch != '' && format('blog-annotations-{0}', github.run_id)) || 'build-blog-main' }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (inputs.annotation_batch == '' || github.actor_id == github.repository_owner_id)
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -31,19 +39,27 @@ jobs:
           version: '3.1.11.1'
       - run: python -m pip install -r _blog/requirements.txt
       - name: Generate blog pages
+        env:
+          APPLY_ANNOTATIONS: ${{ inputs.annotation_batch != '' && 'yes' || 'no' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             git fetch --no-tags origin main
             git checkout --detach FETCH_HEAD
+            message='Rebuild blog pages'
+            if [[ "$APPLY_ANNOTATIONS" == yes ]]; then
+              node _blog/publish-annotations.mjs
+              git add -- _blog/annotations/
+              message='Publish author annotations and rebuild blog pages'
+            fi
             output="$(mktemp -d)"
             python _blog/build.py "$output"
             mkdir -p blog
             rsync -a --delete "$output/" blog/
             git add -- blog/
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Rebuild blog pages"
+            git commit -m "$message"
             if git push origin HEAD:main; then exit 0; fi
             echo "Push failed on attempt $attempt. Rebuilding against the current main branch."
           done
