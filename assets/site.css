@@ -76,12 +76,6 @@ a {
     background: #3766ff;
 }
 
-.ambient-two {
-    bottom: -24vw;
-    left: 20vw;
-    background: #7c4dff;
-}
-
 .ambient-three {
     top: 42vh;
     left: -25vw;
@@ -172,15 +166,36 @@ a {
 }
 
 .home-page {
+    position: relative;
+    isolation: isolate;
     display: flex;
     min-height: 100svh;
     flex-direction: column;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse at 76% 52%, rgba(34, 85, 98, .62), transparent 53%),
+        linear-gradient(112deg, #0b1428 5%, #111d33 59%, #0b2330);
+}
+
+.home-page::before {
+    position: absolute;
+    z-index: -1;
+    opacity: 1;
+    background:
+        radial-gradient(circle at 17% 19%, #deeeef 0 .8px, #8cc9de55 1.2px, transparent 2.4px) 0 0 / 317px 251px,
+        radial-gradient(circle at 69% 73%, #c6e4edb0 0 .8px, transparent 1.4px) 0 0 / 179px 193px,
+        radial-gradient(circle at 31% 82%, #96c8dca8 0 .6px, transparent 1.1px) 0 0 / 131px 163px,
+        radial-gradient(circle at 83% 13%, #dbe7eb99 0 .5px, transparent 1.1px) 0 0 / 157px 127px,
+        radial-gradient(circle at 8% 58%, #a3b4d17a 0 .7px, transparent 1.3px) 0 0 / 149px 213px,
+        radial-gradient(circle at 53% 37%, #c6dfeb80 0 .5px, transparent 1px) 0 0 / 113px 137px;
+    mask-image: linear-gradient(105deg, rgba(0,0,0,.39) 12%, rgba(0,0,0,.6) 45%, black 74%);
 }
 
 .home-main {
     display: grid;
     width: 100%;
     max-width: 1600px;
+    overflow-x: clip;
     flex: 1;
     grid-template-columns: minmax(0, 0.95fr) minmax(410px, 1.05fr);
     align-items: center;
@@ -395,43 +410,55 @@ a {
     box-shadow: inset -38px -28px 72px rgba(0,0,0,.65), 0 0 42px rgba(63, 182, 255, .15);
 }
 
-.globe-orbit {
-    position: absolute;
-    z-index: 1;
-    width: 88%;
-    aspect-ratio: 1;
-    border: 1px solid rgba(113, 216, 255, .14);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.globe-orbit::after {
+.celestial-chart {
     position: absolute;
     top: 50%;
-    left: -3px;
-    width: 6px;
-    height: 6px;
+    left: 50%;
+    width: min(111%, 44rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(157, 214, 222, .19);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side,
+        transparent calc(80% - .7px), rgba(162, 218, 225, .33) 80%, transparent calc(80% + .7px),
+        transparent calc(94% - .7px), rgba(162, 218, 225, .26) 94%, transparent calc(94% + .7px));
+}
+
+.celestial-chart::before,
+.celestial-chart::after {
+    position: absolute;
+    inset: 3%;
     border-radius: 50%;
     content: "";
-    background: var(--cyan);
-    box-shadow: 0 0 18px var(--cyan);
+    background: repeating-conic-gradient(rgba(175, 222, 224, .46) 0 .2deg, transparent .2deg 3deg);
+    mask-image: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
 }
 
-.orbit-one {
-    transform: rotate(-18deg) scaleY(.38);
-    animation: orbit-pulse 5s ease-in-out infinite;
+.celestial-chart::after {
+    background: repeating-conic-gradient(rgba(185, 230, 231, .6) 0 .26deg, transparent .26deg 30deg);
+    mask-image: radial-gradient(closest-side, transparent calc(100% - 10px), black calc(100% - 9px));
 }
 
-.orbit-two {
-    width: 75%;
-    border-color: rgba(157, 140, 255, .13);
-    transform: rotate(56deg) scaleY(.46);
-    animation: orbit-pulse 6.5s 1s ease-in-out infinite reverse;
+.sky-meridian,
+.sky-ecliptic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(147, 209, 223, .33);
+    border-radius: 50%;
 }
 
-.orbit-two::after {
-    background: var(--violet);
-    box-shadow: 0 0 18px var(--violet);
+.sky-meridian {
+    width: 115%;
+    height: 54%;
+    transform: translate(-50%, -50%) rotate(61deg);
+}
+
+.sky-ecliptic {
+    width: 156%;
+    height: 37%;
+    transform: translate(-50%, -50%) rotate(-27deg);
 }
 
 .globe-hint {
@@ -905,11 +932,6 @@ a {
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes orbit-pulse {
-    0%, 100% { opacity: .45; }
-    50% { opacity: .95; }
-}
-
 @keyframes dot-breathe {
     0%, 100% { opacity: .45; transform: scale(.7); }
     50% { opacity: 1; transform: scale(1.25); }
@@ -973,6 +995,18 @@ a {
         grid-template-columns: 1fr;
         padding-top: 66px;
     }
+
+    .home-page {
+        background:
+            radial-gradient(ellipse at 58% 76%, rgba(34, 85, 98, .58), transparent 44%),
+            linear-gradient(156deg, #0b1428, #111d33 55%, #0b2330);
+    }
+
+    .home-page::before {
+        mask-image: linear-gradient(rgba(0,0,0,.5) 25%, black 72%);
+    }
+
+    .celestial-chart { width: min(100%, 39rem); }
 
     .hero-copy {
         max-width: 680px;

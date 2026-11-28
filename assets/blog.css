@@ -1,6 +1,72 @@
+.manuscript {
+    color-scheme: light;
+    --bg: #fbf8ef;
+    --bg-soft: #f0ecdf;
+    --text: #242d2b;
+    --ink: #38413c;
+    --muted: #58665f;
+    --blue: #235b6c;
+    --cyan: #286256;
+    --line: #c8ccbe;
+    --measure: 50rem;
+    --gutter: max(var(--page-pad), calc((100% - var(--measure)) / 2));
+    --pencil: rgba(69, 104, 104, .30);
+    --grid: rgba(76, 113, 115, .12);
+    --major-grid: rgba(76, 113, 115, .09);
+}
+
+.manuscript body {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    background: linear-gradient(to right, #f1ebdc, var(--bg) var(--gutter),
+        var(--bg) calc(100% - var(--gutter)), #f1ebdc);
+}
+
+/* Fade the squared paper out at the edge of the reading column. */
+.manuscript body::before {
+    z-index: -1;
+    opacity: 1;
+    background-image:
+        radial-gradient(circle at 100% 15rem, transparent calc(6rem - .7px), var(--pencil) 6rem, transparent calc(6rem + .7px)),
+        radial-gradient(circle at calc(100% - 6rem) 15rem, transparent calc(6rem - .7px), var(--pencil) 6rem, transparent calc(6rem + .7px)),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+        linear-gradient(to right, var(--major-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--major-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    mask-image: linear-gradient(to right, black calc(var(--gutter) - 1.5rem), transparent var(--gutter),
+        transparent calc(100% - var(--gutter)), black calc(100% - var(--gutter) + 1.5rem));
+}
+
+.manuscript body::after {
+    position: fixed;
+    inset-block: 0;
+    left: max(.55rem, calc(var(--gutter) - 2.5rem));
+    z-index: -1;
+    width: 1px;
+    background: rgba(157, 81, 63, .42);
+    pointer-events: none;
+    content: "";
+}
+
+.manuscript .brand-mark {
+    color: var(--cyan);
+    border-color: #99b4a8;
+    background: #e4ebdf;
+    box-shadow: none;
+}
+
+.manuscript .brand-name { color: var(--text); }
+.manuscript ::selection { color: #173f36; background: #c6e0cf; }
+
 .blog-main {
-    width: min(100% - 2 * var(--page-pad), 56rem);
+    width: min(100% - 2 * var(--page-pad), var(--measure));
     margin: clamp(2.25rem, 6vw, 5.5rem) auto 6rem;
+}
+
+.blog-main :is(h1, h2, h3) {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
 }
 
 .blog-main h1 {
@@ -36,7 +102,7 @@
 .post-list h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.85rem); line-height: 1.4; }
 .post-list h2 a { text-decoration: none; }
 .post-list h2 a:hover, .post-list h2 a:focus-visible { color: var(--cyan); }
-.post-list p { margin: .7rem 0 0; color: #c0cce2; line-height: 1.8; }
+.post-list p { margin: .7rem 0 0; color: var(--ink); line-height: 1.8; }
 .back-link, .post-body a { color: var(--blue); text-underline-offset: .2em; }
 .back-link { font-size: .95rem; }
 
@@ -48,7 +114,7 @@
 
 .post-heading h1 { font-size: clamp(1.95rem, 4vw, 3.2rem); }
 .post-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1rem 0 0; }
-.post-body { max-width: 48rem; color: #d7e1f3; font-size: 1.04rem; line-height: 1.95; }
+.post-body { color: var(--ink); font-size: 1.04rem; line-height: 1.95; }
 .post-body h2, .post-body h3 { line-height: 1.5; color: var(--text); scroll-margin-top: 1.5rem; }
 .post-body h2 { margin: 2.8rem 0 .9rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
 .post-body h3 { margin: 2rem 0 .65rem; font-size: 1.2rem; }
@@ -67,14 +133,15 @@
     overflow-x: auto;
     padding: .25rem 0;
 }
-.post-body .katex-display { margin: .25rem 0; }
-.post-toc { margin: 0 0 1.6rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.post-body .katex-display { width: max-content; min-width: 100%; margin: .25rem 0; }
+.post-toc { margin: 0 0 1.6rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg-soft); }
 .post-toc summary { cursor: pointer; width: fit-content; color: var(--cyan); }
 .post-toc ul { padding-left: 1.3rem; }
 .end-link { display: inline-block; margin-top: 2.6rem; }
 
 @media (max-width: 620px) {
-    .blog-main { width: calc(100% - 2.5rem); margin-top: 1.8rem; }
+    .manuscript { --page-pad: 1.25rem; }
+    .blog-main { margin-top: 1.8rem; }
     .post-list li { grid-template-columns: 1fr; gap: .5rem; }
     .post-body { font-size: 1rem; }
 }
