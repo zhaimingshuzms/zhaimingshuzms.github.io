@@ -40,6 +40,7 @@
 <summary>文章目录</summary>
 <nav aria-label="文章目录">
 <ul>
+<li><a href="#理论背景zfc-公理系统" id="toc-理论背景zfc-公理系统">0. 理论背景：ZFC 公理系统</a></li>
 <li><a href="#记号约定" id="toc-记号约定">1. 记号约定</a></li>
 <li><a href="#基础概念" id="toc-基础概念">2. 基础概念</a></li>
 <li><a href="#冯诺依曼序数的定义" id="toc-冯诺依曼序数的定义">3. 冯·诺依曼序数的定义</a></li>
@@ -53,6 +54,69 @@
 </details>
 <p><em>基数算术的抽象代数结构与公理化研究 · 基础笔记 01</em></p>
 <p>本文的目标是从集合论的基本概念出发定义序数，并解释为什么任意良序集合可以用序数表示。我们尤其关注自然数记号与集合论对象之间的区别。暂不定义序数加法、乘法和指数运算，也不假设连续统假设（CH）或广义连续统假设（GCH）。背景理论采用 ZFC。</p>
+<h2 id="理论背景zfc-公理系统">0. 理论背景：ZFC 公理系统</h2>
+<p>本文在 Zermelo–Fraenkel 集合论及选择公理（Zermelo–Fraenkel set theory with the Axiom of Choice，简称 ZFC）的框架下展开。ZFC 以一阶逻辑为基础，非逻辑基本关系为成员关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math>（等号属于逻辑符号）。在标准 ZFC 中，所有对象都是集合；自然数、序数、函数等数学对象均可通过集合构造。</p>
+<p>公理规定集合的基本性质以及哪些集合可以被构造。本文不展开公理的完整形式化表述，只列出后续证明所需的背景。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>公理或公理模式</th>
+<th>基本含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>外延公理（Extensionality）</td>
+<td>两个集合相等，当且仅当它们具有完全相同的元素。</td>
+</tr>
+<tr class="even">
+<td>配对公理（Pairing）</td>
+<td>给定集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>，存在集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a,b\}</annotation></semantics></math>；特别地，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math> 可构造单元素集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\}</annotation></semantics></math>。</td>
+</tr>
+<tr class="odd">
+<td>并集公理（Union）</td>
+<td>对任意集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，存在由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 的各元素的全部元素组成的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\bigcup A</annotation></semantics></math>。</td>
+</tr>
+<tr class="even">
+<td>幂集公理（Power Set）</td>
+<td>对任意集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，存在由其全部子集组成的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒫</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal P(A)</annotation></semantics></math>。</td>
+</tr>
+<tr class="odd">
+<td>无穷公理（Infinity）</td>
+<td>存在集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>，使得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⌀</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\varnothing\in I</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>I</mi><mo>⇒</mo><mi>x</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">x\in I\Rightarrow x\cup\{x\}\in I</annotation></semantics></math>。</td>
+</tr>
+<tr class="even">
+<td>分离公理模式（Separation）</td>
+<td>对已有集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，可以按一阶公式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 筛选元素，得到子集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo>:</mo><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x\in A:\varphi(x)\}</annotation></semantics></math>。</td>
+</tr>
+<tr class="odd">
+<td>替换公理模式（Replacement）</td>
+<td>若一阶公式为集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 中每个元素唯一确定一个集合，则这些对应结果也组成一个集合。</td>
+</tr>
+<tr class="even">
+<td>正则公理（Foundation）</td>
+<td>任意非空集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 都有元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">x\in A</annotation></semantics></math> 满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∩</mo><mi>A</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x\cap A=\varnothing</annotation></semantics></math>。</td>
+</tr>
+<tr class="odd">
+<td>选择公理（Choice）</td>
+<td>对任意由非空集合组成的集合族，存在一个从每个成员集合中选取一个元素的选择函数。</td>
+</tr>
+</tbody>
+</table>
+<p>这里按九组公理或公理模式列出 ZFC。分离与替换是公理模式，而非各自仅有一条公理；空集公理在一些教材中单独列出，在这里可以由无穷公理与分离公理推出。因此，不同教材列出的公理数量可能不同。</p>
+<h3 id="本文如何使用这些公理">0.1 本文如何使用这些公理</h3>
+<ul>
+<li><strong>构造有限序数（第 4 节）：</strong> 配对公理与并集公理保证后继集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S(\alpha)=\alpha\cup\{\alpha\}</annotation></semantics></math> 的存在；外延公理用于判断集合相等。</li>
+<li><strong>比较序数（第 5 节）：</strong> 分离公理保证交集与差集的存在；外延公理用于由相互包含推出集合相等。</li>
+<li><strong>构造无限序数与上确界（第 6 节）：</strong> 无穷公理保证归纳集存在，分离公理用于构造最小归纳集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，并集公理用于构造序数的上确界。本文还利用正则公理证明有关成员关系的良序性。</li>
+<li><strong>良序的标准化（第 7 节）：</strong> 使用良基递归定理；替换公理模式是建立一般集合递归、收集递归结果的重要基础。本文将该递归定理作为已知结果，不从公理重新证明。</li>
+</ul>
+<p>选择公理不是本文序数定义及上述定理所必需的：给定一个良序集合，将它表示为唯一序数并不要求选择公理。但后续研究任意集合的基数时，通常会利用与选择公理等价的良序定理（每个集合都可以赋予良序）。</p>
+<p>特别需要注意，ZFC 不允许仅凭某个性质就断言所有满足该性质的对象组成一个集合。例如，分离公理要求先有一个集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，再从中筛选元素。这也是后续讨论全体序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math> 与全体基数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Card}</annotation></semantics></math> 时必须区分集合与真类的原因。</p>
 <h2 id="记号约定">1. 记号约定</h2>
 <p>普通的数学表述往往直接以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">0,1,2,\ldots</annotation></semantics></math> 表示冯·诺依曼序数。为了避免在构造过程中混淆数字、集合及其元素，本文暂时采用如下记号：</p>
 <table>
@@ -159,7 +223,7 @@ S(\alpha):=\alpha\cup\{\alpha\}.
 <p>这只是集合操作，不依赖加法。原集合的元素全部保留，并且原集合本身作为一个新元素加入其中。</p>
 <p><strong>定理 2.</strong> 空集是序数；如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是序数，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math> 也是序数。</p>
 <p>证明：空集的传递性与良序条件均平凡成立。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math>，任意元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 要么属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，要么就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，因此总有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⊆</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\subseteq S(\alpha)</annotation></semantics></math>，故它是传递集合。</p>
-<p>又因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∉</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\notin\alpha</annotation></semantics></math>，且对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math> 而不可能有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha\in x</annotation></semantics></math>（否则由传递性推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\in\alpha</annotation></semantics></math>），所以新元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 在成员关系下是唯一新增的最大元素。给良序添加一个最大元素仍然得到良序：任一非空子集若含原有元素，就从这些元素中取最小者；否则它只有新元素。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math> 是序数。证毕。</p>
+<p>又由正则公理可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∉</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\notin\alpha</annotation></semantics></math>，且对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\in\alpha</annotation></semantics></math> 而不可能有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha\in x</annotation></semantics></math>（否则由传递性推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\in\alpha</annotation></semantics></math>），所以新元素 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 在成员关系下是唯一新增的最大元素。给良序添加一个最大元素仍然得到良序：任一非空子集若含原有元素，就从这些元素中取最小者；否则它只有新元素。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math> 是序数。证毕。</p>
 <p>从空集反复执行后继运算：</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>0</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>⌀</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>1</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>2</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>3</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><munder><mn>4</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
@@ -315,7 +379,7 @@ f(b)=\{f(a_n):n\in\mathbb N\}=\omega.
 <h2 id="小结与研究边界">8. 小结与研究边界</h2>
 <p>本文的逻辑顺序为：</p>
 <blockquote>
-<p>集合与成员关系 → 传递集合、严格良序 → 序数 → 后继及比较 → 有限与无限序数 → 良序的标准化。</p>
+<p>ZFC 公理系统 → 集合与成员关系 → 传递集合、严格良序 → 序数 → 后继及比较 → 有限与无限序数 → 良序的标准化。</p>
 </blockquote>
 <p>最重要的三个公式是</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 是序数</mtext></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mi>α</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 是由成员关系良序的传递集合</mtext></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mi>α</mi><mo>∈</mo><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>⊊</mo><mi>β</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
@@ -326,7 +390,7 @@ S(\alpha)&amp;=\alpha\cup\{\alpha\},\\
 \end{aligned}
 </annotation></semantics></math></p>
 <p>序数的构造与比较已经建立，但本文尚未定义序数的加法、乘法及指数运算。后续笔记将分别采用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{nat}}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{ord}}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{card}}</annotation></semantics></math> 等记号，并在证明不同运算之间的关系后才考虑简化记号。特别是，良序集合的有序拼接与其标准序型是两个不同层次的对象，不应在定义运算时混淆。</p>
-<p>本文为经典集合论知识的学习与证明整理，不主张原创性。所用的无穷公理、分离公理、并集公理、正则公理及良基递归定理属于既有集合论框架；其中良基递归定理及有限集合理论未在本文中从公理逐项证明。本文不依赖 CH 或 GCH。</p>
+<p>本文为经典集合论知识的学习与证明整理，不主张原创性。第 0 节概述了本文所依赖的集合论公理框架，其中良基递归定理及有限集合理论未在本文中从公理逐项证明。本文不要求选择公理，也不依赖 CH 或 GCH；并未尝试确定各定理所需的最弱公理系统。</p>
 
     </div>
 </article>
