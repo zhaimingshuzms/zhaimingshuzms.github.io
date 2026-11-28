@@ -1,12 +1,15 @@
 # 在文章页写批注
 
-直接打开[序数文章](https://zhaimingshuzms.github.io/blog/ordinal-numbers-foundations/)即可写批注。写作时无需登录，只有发布者需要在 GitHub 确认身份。
+直接打开[序数文章](https://zhaimingshuzms.github.io/blog/ordinal-numbers-foundations/)。选中文字后点「写批注」，或直接点一条公式。批注支持 `$…$` 行内公式和 `$$…$$` 独立公式。看到「已存本机」即可关闭文章。未发布的草稿保存在当前浏览器。
 
-1. 选中同一段中的文字后点「写批注」，或直接点一条公式。批注支持 `$…$` 行内公式和 `$$…$$` 独立公式。
-2. 看到「已存本机」后即可关闭文章。草稿保存在当前浏览器，尚未发布时不会自动跨设备同步。清除站点数据也会清除本机草稿。
-3. 在输入框旁点「发布此条…」，或在文章顶部的「本机批注」里勾选多条，再点「通过 GitHub 发布」。打开[GitHub 发布页](https://github.com/zhaimingshuzms/zhaimingshuzms.github.io/actions/workflows/blog.yml)，用博客所有者账号选择 **Run workflow** 和 **main**，将复制的批注粘贴到 **annotation_batch**，确认运行。GitHub 会使用当前登录会话。
-4. 构建成功后重新打开文章，旁注标记会出现在原文旁。点击标记可展开或收起。网络中断时可以用相同的批注编号重试。
+## 发布
 
-每篇文章的公开批注保存在 `_blog/annotations/<文章 slug>.json`，与文章 Markdown 分开。公开仓库的提交一旦写入就能被查看，页面上线需要等待构建完成。
+在输入框点「发布此条…」，或在「本机批注」里勾选多条，点「发布所选批注」。保留原文章标签页，在弹窗里完成授权，文章会自动把选中的批注发送给 GitHub。
 
-默认发布流程只用 GitHub。如果希望在文章页内完成授权并提交，可选配[发布服务](../../annotation-service/)来处理登录回调。
+首次使用时，私有发布窗口可能需要登录创建它的 ChatGPT 账号。点「在 GitHub 设置发布授权」，用 `zhaimingshuzms` 创建个人 GitHub App，安装时选择 **Only select repositories** 并勾选 **zhaimingshuzms.github.io**。应用使用仓库的 **Actions: write** 权限。之后发布会复用这项安装。只有对应 GitHub 用户能发布。
+
+「GitHub 已接收」表示构建任务已排队。「已提交 GitHub」表示批注文件已写入仓库。「已上线」表示公开文章已经更新。构建失败或网络中断时可以用原批注重试。同一编号的同一批注只写入一次。发布记录中的「查看构建」打开该次任务。
+
+## 仓库维护
+
+批注保存在 `_blog/annotations/<文章 slug>.json`。文章页在作者授权后自动提交批次到 `Build blog` 的 `workflow_dispatch` 接口。手动维护时，`annotation_batch` 位于 **Actions → Build blog → Run workflow** 的下拉表单，留空可重新构建博客。**pages build and deployment** 是 GitHub Pages 的部署记录。

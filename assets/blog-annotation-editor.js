@@ -11,6 +11,7 @@
     const published = new Map(api.notes.map(note => [note.id, note]));
     let database;
     let publishing = false;
+    let popupAbort;
     let login;
     let composition;
     let selection;
@@ -49,15 +50,14 @@
     queue.setAttribute("aria-label", "本篇的本机批注");
     const rows = element("div");
     const publish = button("", () => publishSelected());
-    const manualPublish = button("改用 GitHub 网页发布", () => publishSelected(true));
-    manualPublish.hidden = true;
-    const handoff = element("div", "annotation-handoff");
+    const cancel = button("停止等待", () => popupAbort?.abort());
+    cancel.hidden = true;
     const float = button("写批注", () => {
         if (selection) openComposer(newRecord(selection));
     }, "annotation-select");
     float.dataset.annotationUi = "";
     float.addEventListener("pointerdown", event => event.preventDefault());
-    queue.append(rows, publish, manualPublish, handoff);
+    queue.append(rows, publish, cancel);
     tools.append(queueButton, feedback, queue);
     document.body.append(float);
     queue.hidden = float.hidden = true;
@@ -102,7 +102,7 @@
     }
 
     function pending(record) {
-        return (record.stage === "draft" || record.stage === "prepared") && !isLive(record) && !!record.body.trim();
+        return ["draft","prepared","queued"].includes(record.stage) && !isLive(record) && !!record.body.trim();
     }
 
     function hydrate(row) {
@@ -144,7 +144,7 @@
                 while (record.dirty) {
                     record.dirty = false;
                     const row = {...content(record), slug: api.slug, stage: record.stage,
-                        revision: crypto.randomUUID(), updated: Date.now()};
+                        runId: record.runId || null, revision: crypto.randomUUID(), updated: Date.now()};
                     const other = await storeRow(record, row);
                     if (row.id !== record.id) {
                         records.delete(record.id);
@@ -175,7 +175,8 @@
         if (record.stage === "submitted") return "已提交 GitHub，等待上线";
         if (record.task) return "正在保存";
         if (record.dirty) return "本机保存失败";
-        if (record.stage === "prepared") return "待 GitHub 确认，可重试";
+        if (record.stage === "queued") return "GitHub 已接收，等待构建";
+        if (record.stage === "prepared") return "待发布，可重试";
         return record.revision ? "已存本机" : "待输入";
     }
 
@@ -192,7 +193,7 @@
     }
 
     function updateSummary() {
-        const count = [...records.values()].filter(pending).length;
+        const count = [...records.values()].filter(r => pending(r) && r.stage !== "queued").length;
         queueButton.textContent = count ? "本机批注 · 待发布 " + count + " 条" : "本机批注";
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
         queueButton.disabled = publishing;
@@ -201,8 +202,9 @@
             input.readOnly = publishing || isLive(record) || record.stage !== "draft";
             status.textContent = state(record);
             retry.hidden = !record.dirty || !!record.task;
-            fork.hidden = publishing || isLive(record) || record.stage !== "prepared";
+            fork.hidden = publishing || isLive(record) || !["prepared","queued"].includes(record.stage);
             publishOne.hidden = !pending(record);
+            publishOne.textContent = record.stage === "queued" ? "重试发布…" : "发布此条…";
             publishOne.disabled = publishing || !!record.task || record.dirty;
         }
     }
@@ -220,7 +222,7 @@
         const list = [...records.values()].filter(r => r.body.trim()).sort((a, b) => b.updated - a.updated);
         const keepFocus = rows.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
         rows.replaceChildren();
-        if (!list.length) rows.append(element("p", "", "选中正文后点「写批注」，或直接点公式。草稿保存在当前浏览器，发布时由 GitHub 核验博客作者身份。"));
+        if (!list.length) rows.append(element("p", "", "选中正文后点「写批注」，或直接点公式。草稿保存在当前浏览器，发布时会弹窗验证作者身份。"));
         for (const record of list) {
             const row = element("div", "annotation-queue-item");
             const key = record.id;
@@ -233,7 +235,6 @@
                 box.setAttribute("aria-label", "选中批注：" + record.body.slice(0, 65));
                 box.addEventListener("change", () => {
                     if (box.checked) selected.add(key); else selected.delete(key);
-                    handoff.replaceChildren();
                     drawQueue();
                 });
                 row.append(box);
@@ -242,13 +243,20 @@
             link.disabled = publishing;
             link.dataset.focusKey = "edit-" + key;
             row.append(link, element("span", "annotation-note-state", state(record)));
+            if (record.stage === "queued" && record.runId) {
+                const progress = element("a", "", "查看构建");
+                progress.href = "https://github.com/zhaimingshuzms/zhaimingshuzms.github.io/actions/runs/" + record.runId;
+                progress.target = "_blank";
+                progress.rel = "noopener noreferrer";
+                row.append(progress);
+            }
             rows.append(row);
         }
         const count = list.filter(r => pending(r) && selected.has(r.id)).length;
         publish.hidden = !list.some(pending);
-        publish.textContent = (api.publishOrigin ? "发布到公开仓库" : "通过 GitHub 发布") + "（" + count + " 条）";
+        publish.textContent = "发布所选批注" + "（" + count + " 条）";
         publish.disabled = !count || publishing;
-        manualPublish.disabled = publish.disabled;
+        cancel.hidden = !popupAbort;
         if (keepFocus) [...rows.querySelectorAll("[data-focus-key]")].find(el => el.dataset.focusKey === keepFocus)?.focus({preventScroll:true});
     }
 
@@ -294,7 +302,6 @@
             copy.body = record.body;
             selected.delete(record.id);
             selected.add(copy.id);
-            handoff.replaceChildren();
             openComposer(copy);
             save(copy);
         });
@@ -314,7 +321,6 @@
         input.value = record.body;
         input.addEventListener("input", () => {
             record.body = input.value;
-            handoff.replaceChildren();
             if (!preview.hidden) api.renderBody(preview, record.body);
             if (record.body.trim()) selected.add(record.id); else selected.delete(record.id);
             save(record);
@@ -332,14 +338,14 @@
                 if (records.has(row.id)) continue;
                 const record = hydrate(row);
                 records.set(row.id, record);
-                if (pending(record)) selected.add(row.id);
+                if (pending(record) && record.stage !== "queued") selected.add(row.id);
                 makeMarker(record);
             }
         } catch {
             feedback.textContent = "暂时无法读取本机草稿。请允许浏览器使用站点存储，然后刷新文章。";
         }
         refresh();
-        if ([...records.values()].some(r => r.stage === "submitted" && !isLive(r))) watchPublication();
+        if ([...records.values()].some(r => ["queued","submitted"].includes(r.stage) && !isLive(r))) watchPublication();
     }
 
     let selectionFrame = 0;
@@ -418,39 +424,41 @@
         });
     }
 
-    async function publishSelected(manual = false) {
+    async function publishSelected() {
         if (publishing) return;
         const batch = [...records.values()].filter(r => selected.has(r.id) && pending(r));
         if (!batch.length) return;
         if (batch.length > limit) { feedback.textContent = "每次最多发布 50 条，请分批勾选。"; return; }
         if (batch.some(r => r.task || r.dirty)) { feedback.textContent = "请先完成本机保存，再发布。"; return; }
-        const useHandoff = manual || !api.publishOrigin;
-        if (useHandoff && !window.blogAnnotationHandoff.fits({slug:api.slug, notes:batch.map(content)})) {
-            feedback.textContent = "这批内容超过 GitHub 表单长度，请减少所选条数后分批发布。";
-            return;
-        }
-        handoff.replaceChildren();
+        const notes = batch.map(content);
         publishing = true;
+        if (!api.publishOrigin) popupAbort = new AbortController();
         float.hidden = true;
         drawQueue();
-        feedback.textContent = useHandoff ? "正在保存所选批注的发布版本…" : "正在验证发布身份…";
-        try {
-            const token = useHandoff ? null : await authenticate();
-            // Once a payload can leave this device, its UUID and contents must stay
-            // together. Keep the snapshot even when the browser never sees the response.
-            const reserved = await Promise.all(batch.map(record => {
-                if (record.stage === "prepared") return true;
+        feedback.textContent = "请在弹窗中验证作者身份，批注将自动提交。";
+        async function reserve() {
+            const saved = await Promise.all(batch.map(record => {
+                if (["prepared","queued"].includes(record.stage)) return true;
                 record.stage = "prepared";
                 return save(record);
             }));
-            if (!reserved.every(Boolean)) throw new Error("发布版本尚未存妥。请保留此页，重试本机保存。");
-            const notes = batch.map(content);
-            if (useHandoff) {
-                window.blogAnnotationHandoff({slug:api.slug, notes, container:handoff});
-                feedback.textContent = "所选内容已准备好，在 GitHub 确认后才会公开。";
+            if (!saved.every(Boolean)) throw new Error("发布版本尚未存妥，请重试本机保存。");
+        }
+        try {
+            if (popupAbort) {
+                const run = await window.publishBlogAnnotationBatch({slug:api.slug, notes}, reserve, popupAbort.signal);
+                const stored = await Promise.all(batch.map(record => {
+                    record.stage = "queued";
+                    record.runId = /^[1-9][0-9]{0,17}$/.test(run || "") ? String(run) : null;
+                    selected.delete(record.id);
+                    return save(record);
+                }));
+                feedback.textContent = stored.every(Boolean) ? "GitHub 已接收批注，正在等待构建。" : "GitHub 已接收批注，本机状态尚未存妥。";
                 watchPublication();
                 return;
             }
+            const token = await authenticate();
+            await reserve();
             feedback.textContent = "正在提交到 GitHub…";
             const response = await fetch(new URL("/publish", api.publishOrigin), {
                 method: "POST", mode: "cors", credentials: "omit", redirect: "error",
@@ -471,11 +479,11 @@
             feedback.textContent = saved.every(Boolean) ? "已提交 GitHub，等待博客部署。" : "已提交 GitHub；本机状态尚未保存。";
             watchPublication();
         } catch (error) {
-            if (api.publishOrigin) manualPublish.hidden = false;
             feedback.textContent = error instanceof TypeError || error.name === "TimeoutError" ?
                 "网络中断或服务暂时不可用。草稿仍在本机，可以重试。" : error.message;
         } finally {
             publishing = false;
+            popupAbort = null;
             batch.forEach(makeMarker);
             drawQueue();
         }
@@ -488,7 +496,7 @@
     }
 
     async function confirmInRepository(unseen) {
-        const waiting = unseen.filter(r => r.stage === "prepared" && !isLive(r));
+        const waiting = unseen.filter(r => ["prepared","queued"].includes(r.stage) && !isLive(r));
         if (!waiting.length) return;
         const repo = "https://api.github.com/repos/zhaimingshuzms/zhaimingshuzms.github.io";
         const url = repo + "/contents/_blog/annotations/" + encodeURIComponent(api.slug) + ".json?ref=main";
@@ -500,7 +508,7 @@
         const data = await response.json();
         if (data?.version !== 1 || !Array.isArray(data.notes)) return;
         const committed = new Map(data.notes.map(note => [note.id, note]));
-        const matched = waiting.filter(r => r.stage === "prepared" && sameNote(r, committed.get(r.id)));
+        const matched = waiting.filter(r => ["prepared","queued"].includes(r.stage) && sameNote(r, committed.get(r.id)));
         if (!matched.length) return;
         await Promise.all(matched.map(r => {
             selected.delete(r.id);
@@ -516,7 +524,7 @@
         if (!document.hasFocus() || document.hidden || !navigator.onLine) return;
         checkRepository ||= alsoRepository;
         if (checking) return;
-        const unseen = [...records.values()].filter(r => (r.stage === "prepared" || r.stage === "submitted") && !isLive(r));
+        const unseen = [...records.values()].filter(r => ["prepared","queued","submitted"].includes(r.stage) && !isLive(r));
         if (!unseen.length) return;
         checking = true;
         try {
@@ -538,7 +546,7 @@
                 feedback.textContent = "批注已上线，刷新文章可查看公开标记。";
                 drawQueue();
             }
-            if (checkRepository) {
+            if (checkRepository || unseen.some(r => r.stage === "queued")) {
                 checkRepository = false;
                 await confirmInRepository(unseen);
             }

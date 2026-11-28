@@ -39,6 +39,7 @@ jobs:
           version: '3.1.11.1'
       - run: python -m pip install -r _blog/requirements.txt
       - name: Generate blog pages
+        id: generate
         env:
           APPLY_ANNOTATIONS: ${{ inputs.annotation_batch != '' && 'yes' || 'no' }}
         run: |
@@ -60,12 +61,16 @@ jobs:
             git add -- blog/
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "$message"
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "Push failed on attempt $attempt. Rebuilding against the current main branch."
           done
           exit 1
       # Pushes made by GITHUB_TOKEN do not trigger a branch-based Pages build.
       - name: Publish from the Pages source branch
+        if: steps.generate.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --silent --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
