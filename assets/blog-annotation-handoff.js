@@ -26,7 +26,7 @@
         link.href = workflowURL;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "打开 GitHub 发布页 ↗";
+        link.textContent = "到 GitHub 确认发布 ↗";
         actions.append(copy, link);
 
         const manual = document.createElement("textarea");
@@ -37,7 +37,7 @@
         manual.value = payload;
 
         const instructions = document.createElement("p");
-        instructions.textContent = "在 GitHub 点 Run workflow，选择 main，把复制的内容粘贴到“批注数据（annotation_batch）”，再点 Run workflow。文章更新后，回到这里查看。";
+        instructions.textContent = "用博客所有者的 GitHub 账号打开发布页，点 Run workflow，选择 main，把内容粘贴到“批注数据（annotation_batch）”，再点 Run workflow 确认。已有登录会话时可直接确认。";
         container.append(actions, manual, instructions);
 
         async function copySelection() {

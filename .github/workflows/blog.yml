@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       annotation_batch:
-        description: '批注数据（annotation_batch）：粘贴作者模式复制的 JSON，留空仅重新构建博客。'
+        description: '批注数据（annotation_batch）：粘贴从文章页复制的 JSON，留空仅重新构建博客。'
         type: string
         required: false
 

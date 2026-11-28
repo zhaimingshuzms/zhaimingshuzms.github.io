@@ -18,6 +18,7 @@
 }
 
 .annotation-tools { margin-block-start: .85rem; }
+.annotation-feedback:empty { margin: 0; }
 
 .annotation-tools button,
 .annotation-compose button,

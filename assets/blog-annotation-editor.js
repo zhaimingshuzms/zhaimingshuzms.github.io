@@ -5,21 +5,11 @@
     const tools = document.getElementById("annotation-author-tools");
     if (!api || !tools) return;
 
-    const enter = new URLSearchParams(location.search).get("annotate") === "1";
-    let knownAuthor = enter;
-    try {
-        if (enter) localStorage.setItem("blog-annotation-author", "1");
-        knownAuthor ||= localStorage.getItem("blog-annotation-author") === "1";
-    } catch { /* The explicit author URL also works with preferences disabled. */ }
-    if (!knownAuthor) return;
-
     const limit = 50;
     const records = new Map();
     const selected = new Set();
     const published = new Map(api.notes.map(note => [note.id, note]));
     let database;
-    let loaded = false;
-    let active = false;
     let publishing = false;
     let login;
     let composition;
@@ -44,18 +34,19 @@
     }
 
     tools.dataset.annotationUi = "";
-    const toggle = button("作者批注", () => setMode(!active));
-    toggle.setAttribute("aria-expanded", "false");
-    const controls = element("div", "annotation-actions");
-    const queueButton = button("批注列表", () => {
+    const queueButton = button("本机批注", () => {
         queue.hidden = !queue.hidden;
         drawQueue();
         if (!queue.hidden) checkPublication(true);
     });
+    queueButton.setAttribute("aria-controls", "annotation-drafts");
+    queueButton.setAttribute("aria-expanded", "false");
     const feedback = element("p", "annotation-feedback");
     feedback.setAttribute("role", "status");
     const queue = element("section", "annotation-queue");
-    queue.setAttribute("aria-label", "本篇批注");
+    queue.id = "annotation-drafts";
+    queue.tabIndex = -1;
+    queue.setAttribute("aria-label", "本篇的本机批注");
     const rows = element("div");
     const publish = button("", () => publishSelected());
     const manualPublish = button("改用 GitHub 网页发布", () => publishSelected(true));
@@ -66,11 +57,10 @@
     }, "annotation-select");
     float.dataset.annotationUi = "";
     float.addEventListener("pointerdown", event => event.preventDefault());
-    controls.append(queueButton);
     queue.append(rows, publish, manualPublish, handoff);
-    tools.append(toggle, controls, feedback, queue);
+    tools.append(queueButton, feedback, queue);
     document.body.append(float);
-    controls.hidden = feedback.hidden = queue.hidden = float.hidden = true;
+    queue.hidden = float.hidden = true;
 
     function db() {
         if (database) return database;
@@ -192,7 +182,7 @@
     function makeMarker(record) {
         record.marker?.remove();
         record.marker = null;
-        if (!active || !record.body.trim() || (isLive(record) && api.notes.some(n => n.id === record.id))) return;
+        if (!record.body.trim() || (isLive(record) && api.notes.some(n => n.id === record.id))) return;
         const block = api.resolve(record.anchor);
         if (!block) return;
         const marker = button(state(record), () => openComposer(record), "annotation-draft-link");
@@ -203,15 +193,17 @@
 
     function updateSummary() {
         const count = [...records.values()].filter(pending).length;
-        queueButton.textContent = count ? "批注列表 · 待发布 " + count + " 条" : "批注列表";
+        queueButton.textContent = count ? "本机批注 · 待发布 " + count + " 条" : "本机批注";
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
-        toggle.disabled = publishing;
+        queueButton.disabled = publishing;
         if (composition) {
-            const {record, input, status, retry, fork} = composition;
+            const {record, input, status, retry, fork, publishOne} = composition;
             input.readOnly = publishing || isLive(record) || record.stage !== "draft";
             status.textContent = state(record);
             retry.hidden = !record.dirty || !!record.task;
             fork.hidden = publishing || isLive(record) || record.stage !== "prepared";
+            publishOne.hidden = !pending(record);
+            publishOne.disabled = publishing || !!record.task || record.dirty;
         }
     }
 
@@ -228,7 +220,7 @@
         const list = [...records.values()].filter(r => r.body.trim()).sort((a, b) => b.updated - a.updated);
         const keepFocus = rows.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
         rows.replaceChildren();
-        if (!list.length) rows.append(element("p", "", "本篇还没有本机批注。"));
+        if (!list.length) rows.append(element("p", "", "选中正文后点「写批注」，或直接点公式。草稿保存在当前浏览器，发布时由 GitHub 核验博客作者身份。"));
         for (const record of list) {
             const row = element("div", "annotation-queue-item");
             const key = record.id;
@@ -253,7 +245,8 @@
             rows.append(row);
         }
         const count = list.filter(r => pending(r) && selected.has(r.id)).length;
-        publish.textContent = (api.publishOrigin ? "发布到公开仓库" : "准备在 GitHub 发布") + "（" + count + " 条）";
+        publish.hidden = !list.some(pending);
+        publish.textContent = (api.publishOrigin ? "发布到公开仓库" : "通过 GitHub 发布") + "（" + count + " 条）";
         publish.disabled = !count || publishing;
         manualPublish.disabled = publish.disabled;
         if (keepFocus) [...rows.querySelectorAll("[data-focus-key]")].find(el => el.dataset.focusKey === keepFocus)?.focus({preventScroll:true});
@@ -269,7 +262,7 @@
     }
 
     function openComposer(record) {
-        if (!active || publishing) return;
+        if (publishing) return;
         closeComposer();
         records.set(record.id, record);
         selection = null;
@@ -305,11 +298,19 @@
             openComposer(copy);
             save(copy);
         });
-        const done = button("收起", () => { closeComposer(); (record.marker || toggle).focus(); });
+        const publishOne = button("发布此条…", () => {
+            selected.clear();
+            selected.add(record.id);
+            queue.hidden = false;
+            drawQueue();
+            queue.focus();
+            publishSelected();
+        });
+        const done = button("收起", () => { closeComposer(); (record.marker || queueButton).focus({preventScroll:true}); });
         const actions = element("div", "annotation-actions");
-        actions.append(previewToggle, retry, fork, done, status);
+        actions.append(previewToggle, retry, fork, publishOne, done, status);
         panel.append(quote, input, actions, preview);
-        composition = {record, panel, input, status, retry, fork};
+        composition = {record, panel, input, status, retry, fork, publishOne};
         input.value = record.body;
         input.addEventListener("input", () => {
             record.body = input.value;
@@ -325,39 +326,28 @@
         input.focus();
     }
 
-    async function setMode(on) {
-        if (publishing) return;
-        active = on;
-        toggle.textContent = on ? "退出作者模式" : "作者批注";
-        toggle.setAttribute("aria-expanded", String(on));
-        controls.hidden = feedback.hidden = !on;
-        feedback.textContent = "选中文字或点击整条公式，再写批注。草稿保存在此浏览器。";
-        queue.hidden = float.hidden = true;
-        handoff.replaceChildren();
-        selection = null;
-        if (!on) closeComposer();
-        if (on && !loaded) {
-            try {
-                const saved = await readRows();
-                for (const row of saved) if (!records.has(row.id)) {
-                    const record = hydrate(row);
-                    records.set(row.id, record);
-                    if (pending(record)) selected.add(row.id);
-                }
-                loaded = true;
-            } catch { feedback.textContent = "此浏览器暂时无法读取本地草稿。请检查站点存储，然后重新打开作者模式。"; }
+    async function restoreDrafts() {
+        try {
+            for (const row of await readRows()) {
+                if (records.has(row.id)) continue;
+                const record = hydrate(row);
+                records.set(row.id, record);
+                if (pending(record)) selected.add(row.id);
+                makeMarker(record);
+            }
+        } catch {
+            feedback.textContent = "暂时无法读取本机草稿。请允许浏览器使用站点存储，然后刷新文章。";
         }
-        for (const record of records.values()) makeMarker(record);
         refresh();
-        if (on && [...records.values()].some(r => r.stage === "submitted" && !isLive(r))) watchPublication();
+        if ([...records.values()].some(r => r.stage === "submitted" && !isLive(r))) watchPublication();
     }
 
     let selectionFrame = 0;
     function trackSelection() {
-        if (!active || publishing || selectionFrame) return;
+        if (publishing || selectionFrame) return;
         selectionFrame = requestAnimationFrame(() => {
             selectionFrame = 0;
-            if (!active || publishing || document.activeElement === float) return;
+            if (publishing || document.activeElement === float) return;
             const current = document.getSelection();
             const anchor = current?.rangeCount && !current.isCollapsed ? api.selectTarget(current) : null;
             selection = anchor || null;
@@ -377,7 +367,7 @@
     window.addEventListener("resize", trackSelection);
     window.addEventListener("scroll", trackSelection, {passive:true, capture:true});
     document.querySelector(".post-body").addEventListener("click", event => {
-        if (!active || publishing || event.target.closest("[data-annotation-ui], a, button")) return;
+        if (publishing || event.target.closest("[data-annotation-ui], a, button")) return;
         if (!document.getSelection()?.isCollapsed) return;
         const formula = api.isFormula(event.target);
         if (!formula) return;
@@ -385,7 +375,7 @@
         if (anchor) openComposer(newRecord(anchor));
     });
     document.addEventListener("keydown", event => {
-        if (active && !publishing && event.altKey && event.key === "Enter" && selection) {
+        if (!publishing && event.altKey && event.key === "Enter" && selection) {
             event.preventDefault();
             openComposer(newRecord(selection));
         }
@@ -429,7 +419,7 @@
     }
 
     async function publishSelected(manual = false) {
-        if (!active || publishing) return;
+        if (publishing) return;
         const batch = [...records.values()].filter(r => selected.has(r.id) && pending(r));
         if (!batch.length) return;
         if (batch.length > limit) { feedback.textContent = "每次最多发布 50 条，请分批勾选。"; return; }
@@ -523,7 +513,7 @@
     }
 
     async function checkPublication(alsoRepository = false) {
-        if (!active || !document.hasFocus() || document.hidden || !navigator.onLine) return;
+        if (!document.hasFocus() || document.hidden || !navigator.onLine) return;
         checkRepository ||= alsoRepository;
         if (checking) return;
         const unseen = [...records.values()].filter(r => (r.stage === "prepared" || r.stage === "submitted") && !isLive(r));
@@ -562,5 +552,5 @@
     window.addEventListener("online", () => checkPublication());
     window.addEventListener("focus", () => checkPublication(true));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) checkPublication(true); });
-    if (enter) setMode(true);
+    restoreDrafts();
 })();
