@@ -181,6 +181,11 @@ a {
     position: absolute;
     z-index: -1;
     opacity: 1;
+    mask-image: linear-gradient(105deg, rgba(0,0,0,.39) 12%, rgba(0,0,0,.6) 45%, black 74%);
+}
+
+.home-page::before,
+.blog-sky {
     background:
         radial-gradient(circle at 17% 19%, #deeeef 0 .8px, #8cc9de55 1.2px, transparent 2.4px) 0 0 / 317px 251px,
         radial-gradient(circle at 69% 73%, #c6e4edb0 0 .8px, transparent 1.4px) 0 0 / 179px 193px,
@@ -188,7 +193,6 @@ a {
         radial-gradient(circle at 83% 13%, #dbe7eb99 0 .5px, transparent 1.1px) 0 0 / 157px 127px,
         radial-gradient(circle at 8% 58%, #a3b4d17a 0 .7px, transparent 1.3px) 0 0 / 149px 213px,
         radial-gradient(circle at 53% 37%, #c6dfeb80 0 .5px, transparent 1px) 0 0 / 113px 137px;
-    mask-image: linear-gradient(105deg, rgba(0,0,0,.39) 12%, rgba(0,0,0,.6) 45%, black 74%);
 }
 
 .home-main {

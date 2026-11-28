@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="zh-CN" class="manuscript">
+<html lang="zh-CN" class="night-blog">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fbf8ef">
+    <meta name="theme-color" content="#0d1728">
     <meta name="description" content="{% block description %}翟明舒的数学笔记与研究进展。{% endblock %}">
     <title>{% block title %}博客{% endblock %} · 翟明舒</title>
-    <link rel="stylesheet" href="/assets/site.css">
-    <link rel="stylesheet" href="/assets/blog.css?v=manuscript">
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=night-sky">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
     <header class="site-header">
         <a class="brand" href="/" aria-label="回到首页">
             <span class="brand-mark">MZ</span>
