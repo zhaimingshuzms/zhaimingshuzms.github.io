@@ -12,6 +12,18 @@
         "start": 0
       },
       "body": "集合的元素还是集合，在ZFC公理系统中只存在集合这一原子对象"
+    },
+    {
+      "id": "ce421d65-85db-4943-9409-be1cde601a66",
+      "anchor": {
+        "block": "b-ba9dfe67",
+        "kind": "math",
+        "quote": "\n\\alpha<_{\\mathrm{ord}}\\beta\n\\iff\\alpha\\in\\beta\n\\iff\\alpha\\subsetneq\\beta.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "$\\in$是一种严格偏序"
     }
   ]
 }
