@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "cb391a03-183e-48b1-967f-df4d8272c786",
+      "anchor": {
+        "block": "b-f5efa5ab",
+        "kind": "math",
+        "quote": "\n\\forall x\\in A,\\quad x\\subseteq A.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "集合的元素还是集合，在ZFC狱中中只存在集合这一原子对象"
+    }
+  ]
+}
