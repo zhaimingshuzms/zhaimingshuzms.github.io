@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "f5b4626c-7eac-4d32-ab01-b644df3778e7",
+      "anchor": {
+        "block": "b-607a4be8",
+        "kind": "text",
+        "quote": "实无限",
+        "prefix": "",
+        "suffix": "（actual infinity）： 一个无限集合可以作为完整的",
+        "start": 0
+      },
+      "body": "多么诱人的概念，但是这个接受实无限可能是一个可以选择删去的选项，就是删无穷公理"
+    },
+    {
+      "id": "9b6ad83d-3434-4e19-b0ee-624abd34002c",
+      "anchor": {
+        "block": "b-37c25f65",
+        "kind": "math",
+        "quote": "\nx\\in\\bigcup A\n\\iff\\exists y\\in A,\\ x\\in y.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "并集实际上拆了一层包装，因为他是合并元素的元素，相当于先-2再+1"
+    },
+    {
+      "id": "2444a899-e58c-4e75-aa89-2d1f8a85a8e9",
+      "anchor": {
+        "block": "b-abf05f60",
+        "kind": "text",
+        "quote": "序数三分类定理",
+        "prefix": "定理 10（",
+        "suffix": "）. 任意序数恰好属于以下三种类型之一。",
+        "start": 6
+      },
+      "body": "简单记忆：并集拆一层，后继运算的左逆运算"
+    }
+  ]
+}
