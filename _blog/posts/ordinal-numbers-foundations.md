@@ -259,7 +259,265 @@ $$
 
 **定理 5.** 对任意由序数组成的集合 $C$，其并集 $\bigcup C$ 仍是序数，并且是 $C$ 的序数上确界。
 
-证明：并集中的元素是序数，且并集是传递集合；由定理 4 及序数的传递性，成员关系在其中全序，正则公理进一步保证良序性。每个 $\gamma\in C$ 均满足 $\gamma\subseteq\bigcup C$；如果序数 $\eta$ 是 $C$ 的任意上界，则每个 $\gamma\in C$ 都满足 $\gamma\subseteq\eta$，故 $\bigcup C\subseteq\eta$。由定理 3 即得结论。证毕。
+**证明。** 令 $\delta:=\bigcup C$。由并集公理，$\delta$ 是集合，且
+
+$$
+\forall x\,
+\bigl(x\in\delta\iff
+\exists\gamma\,(\gamma\in C\land x\in\gamma)\bigr).
+\tag{1}
+$$
+
+已知 $C$ 的每个元素都是序数。我们首先依据定义 3 证明 $\delta$ 是序数，再证明它是最小上界。
+
+为便于逐步核对，以下各步骤均使用同一个有限实例：
+
+$$
+C=\{\underline{1},\underline{2},\underline{3}\},
+\qquad
+\delta=\{\underline{0},\underline{1},\underline{2}\}.
+$$
+
+此实例只用于说明推导，以下一般性证明并不假定 $C$ 有限或存在最大元素。
+
+**第一步：证明 $\delta$ 是传递集合。**
+
+根据定义 1，待证
+
+$$
+\forall x\forall y\,
+((x\in\delta\land y\in x)\Rightarrow y\in\delta).
+$$
+
+任取集合 $x,y$，假设 $x\in\delta$ 且 $y\in x$。由 (1)，存在 $\gamma\in C$ 满足 $x\in\gamma$。固定这样一个 $\gamma$。
+
+由于 $\gamma\in C$，根据定理的假设，$\gamma$ 是序数。由定义 3，$\gamma$ 是传递集合；展开定义 1：
+
+$$
+\forall u\forall v\,
+((u\in\gamma\land v\in u)\Rightarrow v\in\gamma).
+$$
+
+令 $u=x,\ v=y$，由 $x\in\gamma$ 且 $y\in x$ 得到 $y\in\gamma$。于是
+
+$$
+\gamma\in C\land y\in\gamma
+\Rightarrow
+\exists B\,(B\in C\land y\in B).
+$$
+
+再次使用 (1)，得到 $y\in\delta$。由 $x,y$ 的任意性，$\delta$ 是传递集合。
+
+实例：取 $x=\underline{1},\ y=\underline{0},\ \gamma=\underline{2}$。因为 $\underline{1}\in\underline{2}$ 且 $\underline{0}\in\underline{1}$，由 $\underline{2}$ 的传递性得到 $\underline{0}\in\underline{2}$。又因为 $\underline{2}\in C$，根据并集定义，$\underline{0}\in\delta$。
+
+**第二步：证明 $\delta$ 的每个元素都是序数。**
+
+任取 $x\in\delta$。由 (1)，存在 $\gamma\in C$ 满足 $x\in\gamma$。因为 $\gamma$ 是序数，由定理 1 得到 $x$ 也是序数。故 $\delta$ 的所有元素均为序数。
+
+实例：$\underline{2}\in\delta$，因为 $\underline{2}\in\underline{3}$ 且 $\underline{3}\in C$。根据定理 1，$\underline{2}$ 是序数。
+
+注意，此时我们尚未证明 $\delta$ 本身是序数。
+
+**第三步：证明成员关系在 $\delta$ 上构成严格全序。**
+
+按照定义 2，需分别验证非自反性、关系的传递性和完全可比较性。
+
+（a）非自反性。任取 $x\in\delta$。由第二步，$x$ 是序数。对序数 $x,x$ 应用定理 4，因为 $x=x$ 成立，故 $x\notin x$。由任意性得到
+
+$$
+\forall x\in\delta,\quad x\notin x.
+$$
+
+实例：$\underline{2}=\{\underline{0},\underline{1}\}$，故 $\underline{2}\notin\underline{2}$。
+
+（b）传递性。任取 $x,y,z\in\delta$，假设 $x\in y$ 且 $y\in z$。由第二步，$z$ 是序数，故由定义 3 和定义 1，
+
+$$
+\forall u\forall v\,
+((u\in z\land v\in u)\Rightarrow v\in z).
+$$
+
+令 $u=y,\ v=x$，得到 $x\in z$。因此
+
+$$
+\forall x,y,z\in\delta,\quad
+(x\in y\land y\in z)\Rightarrow x\in z.
+$$
+
+实例：由 $\underline{0}\in\underline{1}$、$\underline{1}\in\underline{2}$ 和 $\underline{2}$ 的传递性，得到 $\underline{0}\in\underline{2}$。
+
+这里要区分第一步的集合传递性与本步的关系传递性：前者要求 $y\in x\in\delta\Rightarrow y\in\delta$；后者要求 $\delta$ 中任意三个元素满足 $x\in y\in z\Rightarrow x\in z$。
+
+（c）完全可比较性。任取 $x,y\in\delta$ 且 $x\ne y$。由第二步，两者均为序数。根据定理 4，$x\in y$、$x=y$、$y\in x$ 恰有一种成立。排除 $x=y$，得到
+
+$$
+\forall x,y\in\delta,\quad
+x\ne y\Rightarrow(x\in y\lor y\in x).
+$$
+
+实例：$\underline{1}\in\underline{2}$，而 $\underline{1}\ne\underline{2}$ 且 $\underline{2}\notin\underline{1}$。
+
+综上，成员关系在 $\delta$ 上构成严格全序。
+
+**第四步：证明任意非空子集存在最小元。**
+
+根据定义 2，待证
+
+$$
+\forall A\subseteq\delta,\quad
+A\ne\varnothing\Rightarrow
+\exists m\in A\,\forall x\in A\,(x=m\lor m\in x).
+$$
+
+任取非空集合 $A\subseteq\delta$。正则公理断言
+
+$$
+\forall A\,
+\bigl(A\ne\varnothing\Rightarrow
+\exists m\,(m\in A\land m\cap A=\varnothing)\bigr).
+$$
+
+因此存在 $m\in A$ 满足 $m\cap A=\varnothing$。固定一个这样的 $m$。展开交集为空的条件：
+
+$$
+\begin{aligned}
+m\cap A=\varnothing
+&\iff\neg\exists x\,(x\in m\land x\in A)\\
+&\iff\forall x\,(x\in A\Rightarrow x\notin m).
+\end{aligned}
+$$
+
+任取 $x\in A$。由于 $A\subseteq\delta$ 且 $m\in A$，所以 $x,m\in\delta$。根据第三步的严格全序性，
+
+$$
+x\in m\lor x=m\lor m\in x.
+$$
+
+但由 $m\cap A=\varnothing$ 已知 $x\notin m$，故 $x=m$ 或 $m\in x$。由 $x$ 的任意性，
+
+$$
+m\in A\land\forall x\in A\,(x=m\lor m\in x).
+$$
+
+这正是 $m$ 为 $A$ 的最小元的定义。由 $A$ 的任意性，最小元存在性得证。
+
+实例：取 $A=\{\underline{1},\underline{2}\}\subseteq\delta$。分别计算
+
+$$
+\begin{aligned}
+\underline{1}\cap A&=\varnothing,\\
+\underline{2}\cap A&=\{\underline{1}\}.
+\end{aligned}
+$$
+
+正则公理只要求**存在**满足条件的元素，并不要求每个元素都与 $A$ 的交集为空。在此例中，$m=\underline{1}$；结合成员关系的全序性，$\underline{1}$ 就是 $A$ 的最小元。若改取 $A=\{\underline{1},\underline{2},\underline{3}\}$（例如作为 $S(\underline{3})$ 的子集），仍有 $\underline{1}\cap A=\varnothing$，但 $\underline{2}\cap A=\{\underline{1}\}$、$\underline{3}\cap A=\{\underline{1},\underline{2}\}$。
+
+正则公理在这里排除了非空子集中没有最小元的可能性；这一推导依赖于成员关系的严格全序性，并不适用于任意二元关系。
+
+综合第三、第四步，成员关系在 $\delta$ 上构成严格良序。再结合第一步的集合传递性，根据定义 3，$\delta$ 是序数。
+
+**第五步：证明 $\delta$ 是 $C$ 的上界。**
+
+对任意两个序数 $\alpha,\beta$，根据定义 5 和定理 3，
+
+$$
+\alpha\leq_{\mathrm{ord}}\beta
+\iff(\alpha\in\beta\lor\alpha=\beta)
+\iff\alpha\subseteq\beta.
+\tag{2}
+$$
+
+序数 $\delta$ 为 $C$ 的上界，按定义即
+
+$$
+\forall\gamma\in C,\quad
+\gamma\leq_{\mathrm{ord}}\delta.
+$$
+
+任取 $\gamma\in C$，再任取 $x\in\gamma$。由
+
+$$
+\gamma\in C\land x\in\gamma
+\Rightarrow\exists B\,(B\in C\land x\in B)
+$$
+
+和 (1) 得到 $x\in\delta$。因此
+
+$$
+\forall x\,(x\in\gamma\Rightarrow x\in\delta),
+$$
+
+即 $\gamma\subseteq\delta$。由于两者都是序数，由 (2) 得 $\gamma\leq_{\mathrm{ord}}\delta$。再由 $\gamma$ 的任意性，$\delta$ 是 $C$ 的上界。
+
+实例：$\gamma=\underline{2}=\{\underline{0},\underline{1}\}$，而 $\delta=\{\underline{0},\underline{1},\underline{2}\}$，故 $\underline{2}\subseteq\delta$，从而 $\underline{2}\leq_{\mathrm{ord}}\delta$。
+
+**第六步：证明 $\delta$ 是最小上界。**
+
+上确界除了是上界，还必须不大于任何其他上界。待证
+
+$$
+\forall\eta\in\mathrm{Ord},\quad
+\bigl((\forall\gamma\in C,\ 
+\gamma\leq_{\mathrm{ord}}\eta)
+\Rightarrow\delta\leq_{\mathrm{ord}}\eta\bigr).
+$$
+
+任取序数 $\eta$，假设 $\eta$ 为 $C$ 的上界。由 (2) 以及子集的定义，
+
+$$
+\begin{aligned}
+&\forall\gamma\in C,\quad\gamma\leq_{\mathrm{ord}}\eta\\
+\iff{}&\forall\gamma\in C,\quad\gamma\subseteq\eta\\
+\iff{}&\forall\gamma\,
+\bigl(\gamma\in C\Rightarrow
+\forall y\,(y\in\gamma\Rightarrow y\in\eta)\bigr).
+\end{aligned}
+\tag{3}
+$$
+
+为证明 $\delta\subseteq\eta$，任取 $x\in\delta$。由 (1)，存在 $\gamma$ 满足 $\gamma\in C$ 且 $x\in\gamma$。将此 $\gamma$ 代入 (3)，得到
+
+$$
+\forall y\,(y\in\gamma\Rightarrow y\in\eta).
+$$
+
+令 $y=x$，由 $x\in\gamma$ 得 $x\in\eta$。由 $x$ 的任意性，
+
+$$
+\forall x\,(x\in\delta\Rightarrow x\in\eta),
+$$
+
+即 $\delta\subseteq\eta$。再由 (2)，得到 $\delta\leq_{\mathrm{ord}}\eta$。因为 $\eta$ 是任意一个序数上界，最小上界性质得证。
+
+实例：选择上界 $\eta=\underline{4}$，则 $\underline{1},\underline{2},\underline{3}$ 均为 $\eta$ 的子集。若取 $x=\underline{2}\in\delta$，可取 $\gamma=\underline{3}\in C$ 满足 $x\in\gamma$。由 $\gamma\subseteq\eta$ 得 $x\in\eta$。对 $\delta$ 的任意元素同理，因此 $\delta\subseteq\eta$。
+
+综合第五、六步，根据上确界的定义，
+
+$$
+\boxed{\sup C=\bigcup C}.
+$$
+
+证毕。
+
+若 $C=\varnothing$，则 $\bigcup C=\underline{0}$；上述全称条件仍然成立，故其序数上确界为 $\underline{0}$。
+
+**证明的关键与无限实例。** 最后两步实际上是一般集合论的性质：对于任意集合族 $C$ 和集合 $\eta$，
+
+$$
+\bigcup C\subseteq\eta
+\iff
+\forall\gamma\in C,\quad\gamma\subseteq\eta.
+$$
+
+并集是包含关系下的最小上界；定理 5 的序数特性在于，并集仍为序数，且序数的非严格比较关系等价于包含关系。
+
+例如，取 $C=\{\underline{0},\underline{2},\underline{4},\ldots\}$，即所有偶数编号的有限序数组成的集合（可由分离公理从 $\omega$ 中取得）。对任意有限序数 $\underline{n}$，存在偶数编号 $2k>n$，使得 $\underline{n}\in\underline{2k}$ 且 $\underline{2k}\in C$。由 (1) 得 $\underline{n}\in\bigcup C$，因此 $\omega\subseteq\bigcup C$。反过来，任取 $x\in\bigcup C$，由 (1) 可知 $x$ 属于某个有限序数，所以 $x\in\omega$。故 $\bigcup C\subseteq\omega$。由外延公理得到
+
+$$
+\sup C=\bigcup C=\omega.
+$$
+
+这里 $C$ 不存在最大元素，且 $\omega\notin C$。这表明上确界并不一定是原集合的元素。
 
 特别地，
 
