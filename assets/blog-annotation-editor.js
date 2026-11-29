@@ -89,7 +89,9 @@
     }
 
     function content(record) {
-        return {id: record.id, anchor: record.anchor, body: record.body};
+        const note = {id: record.targetId || record.id, anchor: record.anchor, body: record.body};
+        if (record.targetId) note.baseBody = record.baseBody;
+        return note;
     }
 
     function sameNote(record, note) {
@@ -98,11 +100,16 @@
     }
 
     function isLive(record) {
-        return record.stage === "live" || sameNote(record, published.get(record.id));
+        return record.stage === "live" || sameNote(record, published.get(record.targetId || record.id));
+    }
+
+    function conflict(record) {
+        const latest = record.targetId && published.get(record.targetId);
+        return latest && !isLive(record) && latest.body !== record.baseBody ? latest : null;
     }
 
     function pending(record) {
-        return ["draft","prepared","queued"].includes(record.stage) && !isLive(record) && !!record.body.trim();
+        return ["draft","prepared","queued"].includes(record.stage) && !isLive(record) && !conflict(record) && !!record.body.trim();
     }
 
     function hydrate(row) {
@@ -143,8 +150,9 @@
             try {
                 while (record.dirty) {
                     record.dirty = false;
-                    const row = {...content(record), slug: api.slug, stage: record.stage,
+                    const row = {id: record.id, anchor: record.anchor, body: record.body, slug: api.slug, stage: record.stage,
                         runId: record.runId || null, revision: crypto.randomUUID(), updated: Date.now()};
+                    if (record.targetId) Object.assign(row, {targetId: record.targetId, baseBody: record.baseBody});
                     const other = await storeRow(record, row);
                     if (row.id !== record.id) {
                         records.delete(record.id);
@@ -172,6 +180,7 @@
 
     function state(record) {
         if (isLive(record)) return "已上线";
+        if (conflict(record)) return "线上版本已更新，需核对";
         if (record.stage === "submitted") return "已提交 GitHub，等待上线";
         if (record.task) return "正在保存";
         if (record.dirty) return "本机保存失败";
@@ -183,10 +192,10 @@
     function makeMarker(record) {
         record.marker?.remove();
         record.marker = null;
-        if (!record.body.trim() || (isLive(record) && api.notes.some(n => n.id === record.id))) return;
+        if (!record.body.trim() || (isLive(record) && api.notes.some(n => n.id === (record.targetId || record.id)))) return;
         const block = api.resolve(record.anchor);
         if (!block) return;
-        const marker = button(state(record), () => openComposer(record), "annotation-draft-link");
+        const marker = button(state(record), () => openEntry(record), "annotation-draft-link");
         marker.dataset.annotationUi = "";
         record.marker = marker;
         api.insertAfterBlock(marker, block);
@@ -198,13 +207,17 @@
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
         queueButton.disabled = publishing;
         if (composition) {
-            const {record, input, status, retry, fork, publishOne} = composition;
-            input.readOnly = publishing || isLive(record) || record.stage !== "draft";
+            const {record, input, status, retry, fork, publishOne, latestText, rebase} = composition;
+            const latest = conflict(record);
+            latestText.hidden = rebase.hidden = !latest;
+            if (latest) latestText.textContent = "最新公开内容：" + latest.body;
+            rebase.disabled = publishing || !!record.task;
+            input.readOnly = publishing || record.stage !== "draft" || !!latest;
             status.textContent = state(record);
             retry.hidden = !record.dirty || !!record.task;
-            fork.hidden = publishing || isLive(record) || !["prepared","queued"].includes(record.stage);
+            fork.hidden = publishing || !!latest || isLive(record) || !["prepared","queued"].includes(record.stage);
             publishOne.hidden = !pending(record);
-            publishOne.textContent = record.stage === "queued" ? "重试发布…" : "发布此条…";
+            publishOne.textContent = record.stage === "queued" ? "重试发布…" : record.targetId ? "发布修改…" : "发布此条…";
             publishOne.disabled = publishing || !!record.task || record.dirty;
         }
     }
@@ -219,7 +232,12 @@
     function drawQueue() {
         updateSummary();
         if (queue.hidden) return;
-        const list = [...records.values()].filter(r => r.body.trim()).sort((a, b) => b.updated - a.updated);
+        const list = [...records.values()].filter(r => r.targetId
+            ? !isLive(r) : r.body.trim() && !published.has(r.id)).sort((a, b) => b.updated - a.updated);
+        const editing = new Set(list.map(r => r.targetId));
+        for (const note of published.values()) {
+            if (!editing.has(note.id)) list.push({...note, stage: "live"});
+        }
         const keepFocus = rows.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
         rows.replaceChildren();
         if (!list.length) rows.append(element("p", "", "选中正文后点「写批注」，或直接点公式。草稿保存在当前浏览器，发布时会弹窗验证作者身份。"));
@@ -239,7 +257,8 @@
                 });
                 row.append(box);
             }
-            const link = button(record.body.replace(/\s+/g, " ").slice(0, 90), () => openComposer(record));
+            const label = record.body.replace(/\s+/g, " ").slice(0, 90) || "继续编辑批注";
+            const link = button(label, () => openEntry(record));
             link.disabled = publishing;
             link.dataset.focusKey = "edit-" + key;
             row.append(link, element("span", "annotation-note-state", state(record)));
@@ -265,8 +284,25 @@
         const record = composition.record;
         composition.panel.remove();
         composition = null;
-        if (!record.revision && !record.task && !record.body) records.delete(record.id);
+        if (!record.revision && !record.task && (!record.body || record.body === record.baseBody)) records.delete(record.id);
         else makeMarker(record);
+    }
+
+    function openEntry(record) {
+        if (isLive(record)) editPublished(published.get(record.targetId || record.id) || content(record));
+        else openComposer(record);
+    }
+
+    async function editPublished(note) {
+        await draftsReady;
+        if (publishing) return;
+        note = published.get(note.id) || note;
+        const existing = [...records.values()].filter(r => r.targetId === note.id && !isLive(r))
+            .sort((a, b) => b.updated - a.updated)[0];
+        if (existing) return openComposer(existing);
+        const record = newRecord(note.anchor);
+        Object.assign(record, {targetId: note.id, baseBody: note.body, body: note.body});
+        openComposer(record);
     }
 
     function openComposer(record) {
@@ -297,7 +333,28 @@
         });
         previewToggle.setAttribute("aria-expanded", "false");
         const retry = button("重试保存", () => save(record));
-        const fork = button("另存为新草稿", () => {
+        const latestText = element("p", "annotation-body");
+        const rebase = button("核对后继续编辑", () => {
+            const latest = conflict(record);
+            if (!latest) return;
+            record.baseBody = latest.body;
+            record.anchor = latest.anchor;
+            record.stage = "draft";
+            record.runId = null;
+            selected.add(record.id);
+            save(record);
+            updateSummary();
+            input.focus();
+        });
+        const fork = button(record.targetId ? "继续修改" : "另存为新草稿", () => {
+            if (record.targetId) {
+                record.stage = "draft";
+                record.runId = null;
+                save(record);
+                updateSummary();
+                input.focus();
+                return;
+            }
             const copy = newRecord(record.anchor);
             copy.body = record.body;
             selected.delete(record.id);
@@ -315,9 +372,9 @@
         });
         const done = button("收起", () => { closeComposer(); (record.marker || queueButton).focus({preventScroll:true}); });
         const actions = element("div", "annotation-actions");
-        actions.append(previewToggle, retry, fork, publishOne, done, status);
-        panel.append(quote, input, actions, preview);
-        composition = {record, panel, input, status, retry, fork, publishOne};
+        actions.append(previewToggle, retry, rebase, fork, publishOne, done, status);
+        panel.append(quote, latestText, input, actions, preview);
+        composition = {record, panel, input, status, retry, fork, publishOne, latestText, rebase};
         input.value = record.body;
         input.addEventListener("input", () => {
             record.body = input.value;
@@ -338,6 +395,10 @@
                 if (records.has(row.id)) continue;
                 const record = hydrate(row);
                 records.set(row.id, record);
+                if (record.stage !== "live" && isLive(record)) {
+                    record.stage = "live";
+                    await save(record);
+                }
                 if (pending(record) && record.stage !== "queued") selected.add(row.id);
                 makeMarker(record);
             }
@@ -431,6 +492,10 @@
         if (batch.length > limit) { feedback.textContent = "每次最多发布 50 条，请分批勾选。"; return; }
         if (batch.some(r => r.task || r.dirty)) { feedback.textContent = "请先完成本机保存，再发布。"; return; }
         const notes = batch.map(content);
+        if (new Set(notes.map(note => note.id)).size !== notes.length) {
+            feedback.textContent = "请为每条批注只选择一个要发布的版本。";
+            return;
+        }
         publishing = true;
         if (!api.publishOrigin) popupAbort = new AbortController();
         float.hidden = true;
@@ -470,7 +535,7 @@
             if (response.status === 409) throw new Error("GitHub 检测到版本冲突。已保留本机草稿，请核对后重试。");
             if (!response.ok) throw new Error("GitHub 提交未确认，草稿仍在本机，可以重试。");
             const result = await response.json();
-            if (!Array.isArray(result.ids) || !batch.every(r => result.ids.includes(r.id))) throw new Error("服务器尚未确认全部批注，请稍后重试。");
+            if (!Array.isArray(result.ids) || !notes.every(n => result.ids.includes(n.id))) throw new Error("服务器尚未确认全部批注，请稍后重试。");
             const saved = await Promise.all(batch.map(record => {
                 record.stage = "submitted";
                 selected.delete(record.id);
@@ -508,7 +573,7 @@
         const data = await response.json();
         if (data?.version !== 1 || !Array.isArray(data.notes)) return;
         const committed = new Map(data.notes.map(note => [note.id, note]));
-        const matched = waiting.filter(r => ["prepared","queued"].includes(r.stage) && sameNote(r, committed.get(r.id)));
+        const matched = waiting.filter(r => ["prepared","queued"].includes(r.stage) && sameNote(r, committed.get(r.targetId || r.id)));
         if (!matched.length) return;
         await Promise.all(matched.map(r => {
             selected.delete(r.id);
@@ -534,7 +599,17 @@
             const raw = doc.getElementById("blog-annotation-data")?.textContent;
             const data = raw && JSON.parse(raw);
             if (data?.slug !== api.slug || !Array.isArray(data.notes)) return;
-            for (const note of data.notes) published.set(note.id, note);
+            for (const note of data.notes) {
+                const previous = published.get(note.id);
+                published.set(note.id, note);
+                if (!previous || previous.body === note.body) continue;
+                const original = api.notes.find(n => n.id === note.id);
+                if (original) {
+                    original.body = note.body;
+                    const body = document.getElementById("annotation-" + note.id)?.querySelector(".annotation-body");
+                    if (body?.hasChildNodes()) api.renderBody(body, note.body);
+                }
+            }
             const matched = unseen.filter(isLive);
             if (matched.length) {
                 await Promise.all(matched.map(r => {
@@ -543,9 +618,10 @@
                     return save(r);
                 }));
                 matched.forEach(makeMarker);
-                feedback.textContent = "批注已上线，刷新文章可查看公开标记。";
+                feedback.textContent = matched.every(r => r.targetId) ? "修改已上线。" : "批注已上线，刷新文章可查看公开标记。";
                 drawQueue();
             }
+            refresh();
             if (checkRepository || unseen.some(r => r.stage === "queued")) {
                 checkRepository = false;
                 await confirmInRepository(unseen);
@@ -560,5 +636,9 @@
     window.addEventListener("online", () => checkPublication());
     window.addEventListener("focus", () => checkPublication(true));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) checkPublication(true); });
-    restoreDrafts();
+    const draftsReady = restoreDrafts();
+    for (const note of api.notes) {
+        const panel = document.getElementById("annotation-" + note.id);
+        panel?.append(button("编辑批注", () => editPublished(note)));
+    }
 })();

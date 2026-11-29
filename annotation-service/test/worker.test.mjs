@@ -215,3 +215,32 @@ test('an unreadable existing annotation file is never replaced', async t => {
     }
     assert.equal(api.puts.length, 0);
 });
+
+test('an authorized edit updates the original in place and a repeated submission is a no-op', async t => {
+    const {call, api} = fixture(t);
+    const token = await authenticate(call, api);
+    const original = {...note(), attribution: '作者'};
+    const neighbor = note('下一条批注');
+    api.stored = JSON.stringify({version: 1, notes: [original, neighbor]});
+    const edit = {...original, baseBody: original.body, body: '修订后的内容'};
+    assert.equal((await publish(call, token, [edit])).status, 200);
+    assert.deepEqual(api.committed[0].notes, [{...original, body: edit.body}, neighbor]);
+    assert.equal((await publish(call, token, [edit])).status, 200);
+    assert.equal(api.puts.length, 1);
+});
+
+test('concurrent edits, missing targets, and anchor changes cannot overwrite a published note', async t => {
+    const {call, api} = fixture(t);
+    const token = await authenticate(call, api);
+    const original = note();
+    const otherDevice = {...original, body: '另一台设备已发布的修订'};
+    const edit = {...original, baseBody: original.body, body: '本机修订'};
+    api.stored = JSON.stringify({version: 1, notes: [original]});
+    api.race = {status: 409, notes: [otherDevice]};
+    assert.equal((await publish(call, token, [edit])).status, 409);
+    assert.equal((await publish(call, token, [{...edit, id: randomUUID()}])).status, 409);
+    assert.equal((await publish(call, token, [{...edit, baseBody: otherDevice.body,
+        anchor: {...edit.anchor, start: 2}}])).status, 409);
+    assert.deepEqual(JSON.parse(api.stored).notes, [otherDevice]);
+    assert.equal(api.committed.length, 0);
+});

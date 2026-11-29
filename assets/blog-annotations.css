@@ -22,6 +22,7 @@
 
 .annotation-tools button,
 .annotation-compose button,
+.annotation-note button,
 .annotation-queue button,
 .annotation-select,
 .annotation-draft-link {
@@ -37,6 +38,7 @@
 
 .annotation-tools button:hover:not(:disabled),
 .annotation-compose button:hover:not(:disabled),
+.annotation-note button:hover:not(:disabled),
 .annotation-queue button:hover:not(:disabled),
 .annotation-draft-link:hover {
     color: var(--cyan);

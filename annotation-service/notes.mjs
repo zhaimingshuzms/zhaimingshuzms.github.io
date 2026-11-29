@@ -33,6 +33,17 @@ function canonicalNote(note, status) {
     };
 }
 
+function publication(note) {
+    const value = canonicalNote(note, 400);
+    if (Object.hasOwn(note, 'baseBody')) {
+        if (!textWithin(note.baseBody, 8000) || !nonWhitespace.test(note.baseBody)) {
+            invalid(400, '待修改批注的原文无效。');
+        }
+        value.baseBody = note.baseBody;
+    }
+    return value;
+}
+
 export function validateBatch(input) {
     if (!textWithin(input?.slug, 100) || !slugPattern.test(input.slug)) {
         invalid(400, '文章标识无效。');
@@ -40,37 +51,44 @@ export function validateBatch(input) {
     if (!Array.isArray(input.notes) || !input.notes.length || input.notes.length > 50) {
         invalid(400, '每次可以发布 1 至 50 条批注。');
     }
-    return {slug: input.slug, notes: input.notes.map(note => canonicalNote(note, 400))};
+    return {slug: input.slug, notes: input.notes.map(publication)};
 }
 
-// Merge only additions. Preserve the original document and note objects, including
-// whitespace and any extra metadata not owned by this publisher.
+// An edit names the body it was based on. Retrying a completed edit is a no-op.
 export function mergeNotes(existingDocument, incomingNotes) {
     if (existingDocument?.version !== 1 || !Array.isArray(existingDocument.notes)) {
         invalid(502, '仓库中的批注文件格式有误。');
     }
+    const notes = [...existingDocument.notes];
     const byId = new Map();
-    for (const original of existingDocument.notes) {
-        const note = canonicalNote(original, 502);
-        if (byId.has(note.id)) invalid(502, '仓库中有重复的批注编号。');
-        byId.set(note.id, JSON.stringify(note));
+    for (const [index, original] of notes.entries()) {
+        const {id} = canonicalNote(original, 502);
+        if (byId.has(id)) invalid(502, '仓库中有重复的批注编号。');
+        byId.set(id, index);
     }
-    const additions = [];
+    const requested = new Map();
+    let changed = false;
     for (const candidate of incomingNotes) {
-        const note = canonicalNote(candidate, 400);
+        const {baseBody, ...note} = publication(candidate);
         const serialized = JSON.stringify(note);
-        if (byId.has(note.id)) {
-            if (byId.get(note.id) !== serialized) {
-                invalid(409, '同一批注编号已对应其他内容。已有批注保留，请检查草稿。');
-            }
-        } else {
-            byId.set(note.id, serialized);
-            additions.push(note);
+        if (requested.has(note.id) && requested.get(note.id) !== serialized) {
+            invalid(409, '同一批次中有这条批注的多个版本。请只选择一个版本。');
         }
+        requested.set(note.id, serialized);
+        const index = byId.get(note.id);
+        if (index === undefined) {
+            if (baseBody !== undefined) invalid(409, '要修改的批注已经不存在。');
+            byId.set(note.id, notes.length);
+            notes.push(note);
+        } else {
+            const current = canonicalNote(notes[index], 502);
+            if (JSON.stringify(current) === serialized) continue;
+            if (baseBody !== current.body || JSON.stringify(current.anchor) !== JSON.stringify(note.anchor)) {
+                invalid(409, '批注已变更，请核对最新版本后重新发布。');
+            }
+            notes[index] = {...notes[index], body: note.body};
+        }
+        changed = true;
     }
-    if (!additions.length) return {document: existingDocument, changed: false};
-    return {
-        document: {...existingDocument, notes: [...existingDocument.notes, ...additions]},
-        changed: true,
-    };
+    return {document: changed ? {...existingDocument, notes} : existingDocument, changed};
 }
