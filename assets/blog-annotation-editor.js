@@ -194,7 +194,7 @@
 
     function updateSummary() {
         const count = [...records.values()].filter(r => pending(r) && r.stage !== "queued").length;
-        queueButton.textContent = count ? "批注 · 待发布 " + count + " 条" : "批注";
+        queueButton.title = count ? "待发布 " + count + " 条" : "";
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
         queueButton.disabled = publishing;
         if (composition) {
