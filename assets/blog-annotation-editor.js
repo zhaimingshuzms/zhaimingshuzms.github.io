@@ -35,7 +35,7 @@
     }
 
     tools.dataset.annotationUi = "";
-    const queueButton = button("本机批注", () => {
+    const queueButton = button("批注", () => {
         queue.hidden = !queue.hidden;
         drawQueue();
         if (!queue.hidden) checkPublication(true);
@@ -47,7 +47,7 @@
     const queue = element("section", "annotation-queue");
     queue.id = "annotation-drafts";
     queue.tabIndex = -1;
-    queue.setAttribute("aria-label", "本篇的本机批注");
+    queue.setAttribute("aria-label", "本篇的批注");
     const rows = element("div");
     const publish = button("", () => publishSelected());
     const cancel = button("停止等待", () => popupAbort?.abort());
@@ -194,7 +194,7 @@
 
     function updateSummary() {
         const count = [...records.values()].filter(r => pending(r) && r.stage !== "queued").length;
-        queueButton.textContent = count ? "本机批注 · 待发布 " + count + " 条" : "本机批注";
+        queueButton.textContent = count ? "批注 · 待发布 " + count + " 条" : "批注";
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
         queueButton.disabled = publishing;
         if (composition) {
