@@ -48,6 +48,18 @@
         "start": 8
       },
       "body": "普通递归定义无法处理极限序数处的情况"
+    },
+    {
+      "id": "26df4b71-c2a6-4a93-97c2-ee37776279e8",
+      "anchor": {
+        "block": "b-9f61ea94",
+        "kind": "text",
+        "quote": "类函数",
+        "prefix": "假设希望定义一个以序数为自变量的",
+        "suffix": " $F:\\mathrm{Ord}\\longrightarrow\\",
+        "start": 16
+      },
+      "body": "全体序数是一个真类，而不是一个集合"
     }
   ]
 }
