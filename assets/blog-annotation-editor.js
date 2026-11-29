@@ -9,6 +9,7 @@
     const records = new Map();
     const selected = new Set();
     const published = new Map(api.notes.map(note => [note.id, note]));
+    const cards = new Map();
     let database;
     let publishing = false;
     let popupAbort;
@@ -192,7 +193,7 @@
     function makeMarker(record) {
         record.marker?.remove();
         record.marker = null;
-        if (!record.body.trim() || (isLive(record) && api.notes.some(n => n.id === (record.targetId || record.id)))) return;
+        if (!record.body.trim() || cards.has(record.targetId) || (isLive(record) && cards.has(record.id))) return;
         const block = api.resolve(record.anchor);
         if (!block) return;
         const marker = button(state(record), () => openEntry(record), "annotation-draft-link");
@@ -206,8 +207,9 @@
         queueButton.title = count ? "待发布 " + count + " 条" : "";
         queueButton.setAttribute("aria-expanded", String(!queue.hidden));
         queueButton.disabled = publishing;
+        cancel.hidden = !popupAbort;
         if (composition) {
-            const {record, input, status, retry, fork, publishOne, latestText, rebase} = composition;
+            const {record, card, input, status, retry, fork, publishOne, latestText, rebase, done} = composition;
             const latest = conflict(record);
             latestText.hidden = rebase.hidden = !latest;
             if (latest) latestText.textContent = "最新公开内容：" + latest.body;
@@ -216,9 +218,11 @@
             status.textContent = state(record);
             retry.hidden = !record.dirty || !!record.task;
             fork.hidden = publishing || !!latest || isLive(record) || !["prepared","queued"].includes(record.stage);
-            publishOne.hidden = !pending(record);
+            const canPublish = pending(record);
+            publishOne.hidden = !canPublish && !(card && record.stage === "draft" && !latest);
             publishOne.textContent = record.stage === "queued" ? "重试发布…" : record.targetId ? "发布修改…" : "发布此条…";
-            publishOne.disabled = publishing || !!record.task || record.dirty;
+            publishOne.disabled = !canPublish || publishing || !!record.task || record.dirty;
+            done.disabled = !!card && publishing;
         }
     }
 
@@ -275,14 +279,21 @@
         publish.hidden = !list.some(pending);
         publish.textContent = "发布所选批注" + "（" + count + " 条）";
         publish.disabled = !count || publishing;
-        cancel.hidden = !popupAbort;
         if (keepFocus) [...rows.querySelectorAll("[data-focus-key]")].find(el => el.dataset.focusKey === keepFocus)?.focus({preventScroll:true});
     }
 
     function closeComposer() {
         if (!composition) return;
-        const record = composition.record;
-        composition.panel.remove();
+        const {record, card, fields} = composition;
+        if (card) {
+            if (fields.contains(feedback)) {
+                queue.before(feedback);
+                queue.append(cancel);
+            }
+            card.panel.classList.remove("annotation-compose");
+            card.body.hidden = card.edit.hidden = false;
+        }
+        fields.remove();
         composition = null;
         if (!record.revision && !record.task && (!record.body || record.body === record.baseBody)) records.delete(record.id);
         else makeMarker(record);
@@ -312,11 +323,23 @@
         selection = null;
         float.hidden = true;
         document.getSelection()?.removeAllRanges();
-        const panel = element("section", "annotation-compose");
-        panel.dataset.annotationUi = "";
-        panel.setAttribute("aria-label", "编辑批注");
-        const quote = element("blockquote");
-        api.renderBody(quote, record.anchor.kind === "math" ? "$" + record.anchor.quote + "$" : record.anchor.quote);
+        const card = cards.get(record.targetId);
+        const fields = element(card ? "div" : "section");
+        if (card) {
+            if (card.panel.hidden) card.marker.click();
+            card.panel.classList.add("annotation-compose");
+            card.body.hidden = card.edit.hidden = true;
+            card.body.after(fields);
+        } else {
+            fields.className = "annotation-compose";
+            fields.dataset.annotationUi = "";
+            fields.setAttribute("aria-label", "编辑批注");
+            const quote = element("blockquote");
+            api.renderBody(quote, record.anchor.kind === "math" ? "$" + record.anchor.quote + "$" : record.anchor.quote);
+            fields.append(quote);
+            const block = api.resolve(record.anchor);
+            if (block) api.insertAfterBlock(fields, block); else tools.after(fields);
+        }
         const input = element("textarea");
         input.rows = 3;
         input.maxLength = 8000;
@@ -329,6 +352,11 @@
         const previewToggle = button("预览", () => {
             preview.hidden = !preview.hidden;
             if (!preview.hidden) api.renderBody(preview, input.value);
+            if (card) {
+                input.hidden = !preview.hidden;
+                previewToggle.textContent = preview.hidden ? "预览" : "返回编辑";
+                if (preview.hidden) input.focus();
+            }
             previewToggle.setAttribute("aria-expanded", String(!preview.hidden));
         });
         previewToggle.setAttribute("aria-expanded", "false");
@@ -365,16 +393,25 @@
         const publishOne = button("发布此条…", () => {
             selected.clear();
             selected.add(record.id);
-            queue.hidden = false;
-            drawQueue();
-            queue.focus();
+            if (card) {
+                fields.append(feedback);
+                actions.append(cancel);
+            } else {
+                queue.hidden = false;
+                drawQueue();
+                queue.focus();
+            }
             publishSelected();
         });
-        const done = button("收起", () => { closeComposer(); (record.marker || queueButton).focus({preventScroll:true}); });
+        const done = button(card ? "返回阅读" : "收起", () => {
+            closeComposer();
+            (card?.edit || record.marker || queueButton).focus({preventScroll:true});
+        });
         const actions = element("div", "annotation-actions");
         actions.append(previewToggle, retry, rebase, fork, publishOne, done, status);
-        panel.append(quote, latestText, input, actions, preview);
-        composition = {record, panel, input, status, retry, fork, publishOne, latestText, rebase};
+        fields.append(latestText, input);
+        if (card) fields.append(preview, actions); else fields.append(actions, preview);
+        composition = {record, card, fields, input, status, retry, fork, publishOne, latestText, rebase, done};
         input.value = record.body;
         input.addEventListener("input", () => {
             record.body = input.value;
@@ -383,8 +420,6 @@
             save(record);
             updateSummary();
         });
-        const block = api.resolve(record.anchor);
-        if (block) api.insertAfterBlock(panel, block); else tools.after(panel);
         updateSummary();
         input.focus();
     }
@@ -618,6 +653,12 @@
                     return save(r);
                 }));
                 matched.forEach(makeMarker);
+                if (composition?.card && matched.includes(composition.record)) {
+                    const {card, fields} = composition;
+                    const returnFocus = fields.contains(document.activeElement);
+                    closeComposer();
+                    if (returnFocus && !card.panel.hidden) card.edit.focus({preventScroll:true});
+                }
                 feedback.textContent = matched.every(r => r.targetId) ? "修改已上线。" : "批注已上线，刷新文章可查看公开标记。";
                 drawQueue();
             }
@@ -639,6 +680,14 @@
     const draftsReady = restoreDrafts();
     for (const note of api.notes) {
         const panel = document.getElementById("annotation-" + note.id);
-        panel?.append(button("编辑批注", () => editPublished(note)));
+        if (!panel) continue;
+        const marker = document.querySelector('.annotation-marker[aria-controls="' + panel.id + '"]');
+        const edit = button("编辑批注", () => editPublished(note));
+        const card = {panel, marker, edit, body: panel.querySelector(".annotation-body")};
+        cards.set(note.id, card);
+        panel.append(edit);
+        marker.addEventListener("click", () => {
+            if (panel.hidden && composition?.card === card && !publishing) closeComposer();
+        });
     }
 })();

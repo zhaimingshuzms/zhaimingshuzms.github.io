@@ -114,7 +114,7 @@
 .annotation-compose blockquote { margin-top: 0; }
 .post-body .annotation-table-row:not(:has(> td > :not([hidden]))) { display: none; }
 .post-body .annotation-table-row > td { padding: 0; border: 0; }
-.annotation-compose .annotation-preview:not([hidden]) {
+.annotation-compose:not(.annotation-note) .annotation-preview:not([hidden]) {
     padding: .65rem .8rem;
     border-inline-start: 2px solid var(--cyan);
 }
@@ -145,6 +145,17 @@
     border-radius: .4rem;
     font: inherit;
     font-size: 1rem;
+}
+
+.annotation-note textarea {
+    field-sizing: content;
+    min-height: 2lh;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
 }
 
 .annotation-actions {
