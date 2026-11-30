@@ -2,6 +2,7 @@
 title: "序数的极限结构：从实无限到超限递归"
 date: 2026-11-30
 slug: ordinal-limit-structure
+project: cardinal-arithmetic
 tags: [集合论, 序数, 基数算术, 超限递归, 数学基础]
 summary: "从无穷公理和分离公理证明最小归纳集的存在唯一性，研究序数上确界、并集、后继与极限结构，并引出超限递归。"
 ---

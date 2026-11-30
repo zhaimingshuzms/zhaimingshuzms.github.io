@@ -1,20 +1,23 @@
-"""Generate the blog index and article pages into the supplied directory."""
+"""Generate the blog project directory, article lists and article pages."""
 
 import argparse
 import json
 import re
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from pypinyin import lazy_pinyin
 
 
 SOURCE = Path(__file__).resolve().parent
 TEMPLATES = SOURCE / "templates"
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+DEFAULT_PROJECT = "uncategorized"
 
 
 @dataclass
@@ -25,6 +28,23 @@ class Post:
     tags: list[str]
     summary: str
     body: str
+    project: str = DEFAULT_PROJECT
+
+
+@dataclass
+class Project:
+    slug: str
+    name: str
+    posts: list[Post] = field(default_factory=list)
+
+    @property
+    def url(self) -> str:
+        return f"/blog/projects/{self.slug}/"
+
+
+def name_key(name: str) -> list[str | int]:
+    spelling = " ".join(lazy_pinyin(name.casefold()))
+    return [int(part) if part.isdecimal() else part for part in re.split(r"(\d+)", spelling)]
 
 
 def read_post(path: Path) -> Post:
@@ -35,8 +55,11 @@ def read_post(path: Path) -> Post:
     meta = yaml.safe_load(header)
     title = meta["title"].strip()
     slug = meta.get("slug", path.stem)
-    if not title or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+    if not title or not isinstance(slug, str) or not SLUG.fullmatch(slug):
         raise ValueError(f"{path}: expected a title and a lowercase URL slug")
+    project = meta.get("project")
+    if project is not None and not isinstance(project, str):
+        raise ValueError(f"{path}: project must be a project slug from projects.yml")
     tags = meta.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
         raise ValueError(f"{path}: tags must be a list of strings")
@@ -47,7 +70,30 @@ def read_post(path: Path) -> Post:
         body = rest
 
     return Post(title, date.fromisoformat(str(meta["date"])), slug, tags,
-                meta.get("summary", "").strip(), body)
+                meta.get("summary", "").strip(), body, (project or "").strip() or DEFAULT_PROJECT)
+
+
+def group_projects(posts: list[Post]) -> list[Project]:
+    path = SOURCE / "projects.yml"
+    names = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if names is None:
+        names = {}
+    if not isinstance(names, dict):
+        raise ValueError(f"{path}: expected a mapping of project slugs to names")
+    projects = {}
+    for slug, name in names.items():
+        if not isinstance(slug, str) or not SLUG.fullmatch(slug):
+            raise ValueError(f"{path}: invalid project slug {slug!r}")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"{path}: expected a project name for {slug!r}")
+        projects[slug] = Project(slug, name.strip())
+    projects.setdefault(DEFAULT_PROJECT, Project(DEFAULT_PROJECT, "未分类"))
+    for post in posts:
+        if post.project not in projects:
+            raise ValueError(f"{post.slug}: project {post.project!r} is missing from {path.name}")
+        projects[post.project].posts.append(post)
+    return sorted((project for project in projects.values() if project.posts),
+                  key=lambda project: (project.slug == DEFAULT_PROJECT, name_key(project.name)))
 
 
 def article_html(post: Post) -> str:
@@ -121,12 +167,23 @@ def build(output: Path) -> None:
     posts.sort(key=lambda post: post.date, reverse=True)
 
     index = templates.get_template("index.html")
+    listing = templates.get_template("project.html")
     article = templates.get_template("post.html")
     origin = publisher_origin()
-    pages = {Path("index.html"): index.render(posts=posts)}
-    for post in posts:
-        pages[Path(post.slug) / "index.html"] = article.render(
-            post=post, body=article_html(post), annotations=annotation_data(post.slug, origin))
+    projects = group_projects(posts)
+    pages = {Path("index.html"): index.render(projects=projects)}
+    for project in projects:
+        orders = [
+            ("", "最新在前", project.posts),
+            ("oldest/", "最早在前", sorted(project.posts, key=lambda post: post.date)),
+            ("by-title/", "按名称", sorted(project.posts, key=lambda post: name_key(post.title))),
+        ]
+        for suffix, label, ordered_posts in orders:
+            pages[Path("projects", project.slug, suffix, "index.html")] = listing.render(
+                project=project, posts=ordered_posts, orders=orders, current_order=label)
+        for post in project.posts:
+            pages[Path(post.slug) / "index.html"] = article.render(
+                project=project, post=post, body=article_html(post), annotations=annotation_data(post.slug, origin))
     for path, html in pages.items():
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)

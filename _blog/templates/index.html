@@ -1,16 +1,19 @@
 {% extends "base.html" %}
 {% block main %}
-<h1>博客</h1>
-<ol class="post-list">
-    {% for post in posts %}
+<h1>博客项目</h1>
+{% if projects %}
+<ul class="project-list">
+    {% for project in projects %}
     <li>
-        <time datetime="{{ post.date.isoformat() }}">{{ post.date.isoformat() }}</time>
-        <article>
-            <h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2>
-            {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
-            {% if post.tags %}<p class="post-tags">{{ post.tags | join(' · ') }}</p>{% endif %}
-        </article>
+        <h2><a href="{{ project.url }}">{{ project.name }}</a></h2>
+        <p class="project-meta">
+            <span>{{ project.posts | length }} 篇文章</span>
+            <span>最近发表 <time datetime="{{ project.posts[0].date }}">{{ project.posts[0].date }}</time></span>
+        </p>
     </li>
     {% endfor %}
-</ol>
+</ul>
+{% else %}
+<p>暂无已发表的文章。</p>
+{% endif %}
 {% endblock %}

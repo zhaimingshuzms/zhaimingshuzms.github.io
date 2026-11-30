@@ -2,6 +2,7 @@
 title: "序数的集合论定义：从成员关系到超限顺序"
 date: 2026-11-28
 slug: ordinal-numbers-foundations
+project: cardinal-arithmetic
 tags: [集合论, 序数, 基数算术, 数学基础]
 summary: "区分自然数记号与冯·诺依曼序数，从传递集合、严格良序和后继运算出发，建立序数的定义、比较关系及标准序型。"
 ---

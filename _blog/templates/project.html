@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · {{ current_order }}{% endblock %}
+{% block current %}location{% endblock %}
+{% block main %}
+<a class="back-link" href="/blog/">← 全部项目</a>
+<h1 class="project-title">{{ project.name }}</h1>
+<nav class="post-sort" aria-label="文章排序">
+    <span>排序</span>
+    {% for suffix, label, _ in orders %}
+    <a href="{{ project.url }}{{ suffix }}"{% if label == current_order %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+<ol class="post-list">
+    {% for post in posts %}
+    <li>
+        <time datetime="{{ post.date.isoformat() }}">{{ post.date.isoformat() }}</time>
+        <article>
+            <h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2>
+            {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+            {% if post.tags %}<p class="post-tags">{{ post.tags | join(' · ') }}</p>{% endif %}
+        </article>
+    </li>
+    {% endfor %}
+</ol>
+{% endblock %}

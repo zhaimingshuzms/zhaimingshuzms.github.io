@@ -12,7 +12,7 @@
     <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
 {% endblock %}
 {% block main %}
-<a class="back-link" href="/blog/">← 博客首页</a>
+<a class="back-link" href="{{ project.url }}">← {{ project.name }}</a>
 <article>
     <header class="post-heading">
         <h1>{{ post.title }}</h1>
@@ -27,5 +27,5 @@
     </div>
 </article>
 <script type="application/json" id="blog-annotation-data">{{ annotations | tojson }}</script>
-<a class="back-link end-link" href="/blog/">← 返回文章列表</a>
+<a class="back-link end-link" href="{{ project.url }}">← 返回项目文章列表</a>
 {% endblock %}
