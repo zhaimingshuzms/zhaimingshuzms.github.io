@@ -35,6 +35,7 @@
     const panel = $("#xs-panel");
     const launch = $(".xs-launch");
     const input = $("textarea");
+    const scroller = $(".xs-scroll");
     const log = $(".xs-log");
     const status = $(".xs-status");
     const welcome = $(".xs-welcome");
@@ -198,6 +199,7 @@
             appendText("xs-question", turn.question);
             displayReply(turn);
         }
+        if (!welcome.hidden) scroller.scrollTop = 0;
         syncControls();
     }
 
@@ -221,15 +223,18 @@
         $(".xs-prompts").append(button);
     }
 
-    function scrollToEnd() { $(".xs-scroll").scrollTop = $(".xs-scroll").scrollHeight; }
+    function scrollToEnd() { scroller.scrollTop = scroller.scrollHeight; }
     function showPanel(open) {
         panel.hidden = !open;
         launch.hidden = open;
         launch.setAttribute("aria-expanded", String(open));
         if (open) portraitFailed = false;
         syncPortrait();
-        if (open) { selection = selectedText() || selection; input.focus({preventScroll:true}); scrollToEnd(); }
-        else launch.focus({preventScroll:true});
+        if (open) {
+            selection = selectedText() || selection;
+            input.focus({preventScroll:true});
+            scroller.scrollTop = welcome.hidden ? scroller.scrollHeight : 0;
+        } else launch.focus({preventScroll:true});
     }
     launch.onclick = () => showPanel(true);
     $(".xs-close").onclick = () => showPanel(false);
