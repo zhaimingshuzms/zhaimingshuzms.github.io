@@ -4,10 +4,10 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 async function readPublished(path, fetchFile) {
   const response = await fetchFile(DATA + path, {
-    redirect: "error",
+    redirect: "manual",
     cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 120, "400-599": 0 } },
   });
-  if (!response.ok) throw new Error("Published content unavailable");
+  if (!response.ok) throw Object.assign(new Error("Published content unavailable"), { status: response.status });
   return response.json();
 }
 
@@ -34,16 +34,21 @@ function normalizePage(page) {
   return page.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
 }
 
+function normalizeQuote(text) {
+  return text.replace(/\s/g, "").replaceAll("$$", "$");
+}
+
 // Overlap windows so a selected sentence or a displayed equation can span a cut.
 function bestPassage(section, query, selection, historyTerms, isCurrent) {
   const headingScore = relevance(section.title, query) * 3;
+  const exact = Boolean(isCurrent && selection && normalizeQuote(section.title + "\n" + section.text).includes(selection));
   let best = null;
   for (let offset = 0; offset < section.text.length; offset += 800) {
     const snippet = section.text.slice(offset, offset + 1200);
-    const selected = isCurrent && selection && snippet.replace(/\s/g, "").includes(selection);
+    const selected = exact && normalizeQuote(snippet).includes(selection.slice(0, 120));
     const score = (selected ? 1000 : 0) + headingScore + relevance(snippet, query)
       + 0.2 * relevance(snippet, historyTerms) + (isCurrent ? 2 : 0);
-    if (!best || score > best.score) best = { score, text: snippet };
+    if (!best || score > best.score) best = { score, text: snippet, exact };
     if (offset + 1200 >= section.text.length) break;
   }
   return best;
@@ -80,10 +85,14 @@ export async function collectSources(input, fetchFile = fetch) {
     sources.push({ title: post.title, url: post.url, text: [post.project, post.date, "文章目录项"].join(" · ") });
   }
 
-  const selection = input.selection.replace(/\s/g, "").slice(0, 120);
+  const selection = normalizeQuote(input.selection);
   const directoryQuestion = /有哪些项目|哪些项目|有什么项目|博客目录|文章目录|项目目录|最近(更新|写了)|列出.*(文章|项目)/i;
   const profileQuestion = /明舒.*(是谁|哪里人|家乡|毕业|学校|读书|研究什么|研究方向|研究兴趣|教育背景)|介绍.{0,3}(翟?明舒|作者)|作者.*(是谁|哪里人)|who is (mingshu|the author)/i;
-  if (!selection && (directoryQuestion.test(input.question) || profileQuestion.test(input.question))) return sources;
+  if (!selection && (directoryQuestion.test(input.question) || profileQuestion.test(input.question))) {
+    const reference = profileQuestion.test(input.question) ? sources[0] : sources[1];
+    reference.fallback = Boolean(reference.text.trim());
+    return sources;
+  }
   const currentPost = posts.find(post => post.isCurrent);
   const asksAcrossPosts = /其他|其它|别的|另一篇|上一篇|上篇|下一篇|下篇|前一篇|后续文章|哪篇|哪些文章|全站|across|another|next article/i.test(input.question);
   const candidates = currentPost && selection && !asksAcrossPosts ? [currentPost] : posts.slice(0, 4);
@@ -103,8 +112,17 @@ export async function collectSources(input, fetchFile = fetch) {
       return { ...passage, title, url };
     }).filter(Boolean);
   }));
-  const passages = groups.flat().filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 5);
-  for (const { title, url, text } of passages) sources.push({ title, url, text });
+  const ranked = groups.flat().filter(item => item.score > 0)
+    .sort((a, b) => Number(b.exact) - Number(a.exact) || b.score - a.score);
+  // A short repeated phrase proves no particular section was the one selected.
+  const exactMatches = ranked.filter(item => item.exact);
+  if (exactMatches.length > 1) {
+    const article = sources.find(source => source.url === currentPost.url);
+    if (article) article.selected = true;
+  }
+  for (const passage of ranked.slice(0, 5)) {
+    const { title, url, text } = passage;
+    sources.push({ title, url, text, selected: exactMatches.length === 1 && passage === exactMatches[0] });
+  }
   return sources;
 }

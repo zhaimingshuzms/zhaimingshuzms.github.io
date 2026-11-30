@@ -101,3 +101,56 @@ test("missing current document and model failures are visible; other content rem
   env.AI.run = async () => { throw new Error("quota"); };
   assert.equal((await handle(request({ question: "介绍作者" }), env, fetching)).status, 503);
 });
+
+test("stage codes expose only safe diagnostics on upstream failures", async () => {
+  const env = bindings(() => ({answer:"demo",citations:[]}));
+  const prompt = { question: "PRIVATE TEST QUESTION" };
+  const cfFailure = Object.assign(new Error("3036: PRIVATE TEST QUESTION"), {status: 429});
+  env.AI.run = async () => { throw cfFailure; };
+  const inference = await (await handle(request(prompt), env, fetching)).json();
+  assert.equal(inference.code, "INFERENCE");
+  assert.equal(inference.providerCode, 3036);
+  assert.equal(inference.upstreamStatus, 429);
+  assert.doesNotMatch(JSON.stringify(inference), /PRIVATE/);
+  const catalog = await (await handle(request(prompt), env, async () => new Response(null,{status:404}))).json();
+  assert.equal(catalog.code, "CATALOG");
+  assert.equal(catalog.upstreamStatus, 404);
+  env.AI.run = async () => ({response:"PRIVATE INVALID OUTPUT"});
+  const invalid = await (await handle(request(prompt), env, fetching)).json();
+  assert.equal(invalid.code, "INVALID_MODEL_RESPONSE");
+  assert.equal(invalid.shape, "TEXT");
+  assert.doesNotMatch(JSON.stringify(invalid), /PRIVATE/);
+  env.CHAT_LIMITER.limit = async () => { throw new Error("PRIVATE"); };
+  assert.equal((await (await handle(request(prompt), env, fetching)).json()).code, "RATE_LIMIT_SERVICE");
+});
+
+test("verified current section survives absent or invalid model citations; invented quotations do not", async () => {
+  for (const citations of [[], [0, 9999, "4"]]) {
+    const env = bindings(() => ({answer:"解释。",citations}));
+    const question = "这一段为什么成立？";
+    const input = { question, selection:"上确界是所有上界里最小的。", page:foundation.url };
+    const good = await (await handle(request(input), env, fetching)).json();
+    assert.equal(good.sources[0].url, "/blog/foundations/#" + encodeURIComponent("定理-5"));
+    const bad = await (await handle(request({...input, selection:"这段文字是访客编造的。"}), env, fetching)).json();
+    assert.deepEqual(bad.sources, []);
+    const profile = await (await handle(request({question:"明舒是谁？"}), env, fetching)).json();
+    assert.equal(profile.sources[0].url, "/about/");
+    const directory = await (await handle(request({question:"博客有哪些项目？"}), env, fetching)).json();
+    assert.equal(directory.sources[0].url, "/blog/");
+    const greeting = await (await handle(request({question:"你好"}), env, fetching)).json();
+    assert.deepEqual(greeting.sources, []);
+  }
+});
+
+test("an exact quote appearing in multiple current sections points back to the article", async () => {
+  const loader = async url => {
+    if (!url.endsWith("/posts/foundations.json")) return fetching(url);
+    return Response.json({sections:[
+      {title:"甲",anchor:"a",text:"这是同一引文。"},
+      {title:"乙",anchor:"b",text:"这是同一引文。"},
+    ]});
+  };
+  const response = await handle(request({question:"为什么？", selection:"同一引文",page:foundation.url}),
+    bindings(() => ({answer:"据此解释。",citations:[]})), loader);
+  assert.deepEqual((await response.json()).sources, [{title:foundation.title,url:foundation.url}]);
+});
