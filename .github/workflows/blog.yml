@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '_blog/**'
+      - 'about/index.html'
       - '.github/workflows/blog.yml'
   workflow_dispatch:
     inputs:

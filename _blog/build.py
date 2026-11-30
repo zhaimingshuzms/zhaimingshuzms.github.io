@@ -13,6 +13,8 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from pypinyin import lazy_pinyin
 
+from knowledge import article_sections, public_profile
+
 
 SOURCE = Path(__file__).resolve().parent
 TEMPLATES = SOURCE / "templates"
@@ -172,6 +174,7 @@ def build(output: Path) -> None:
     origin = publisher_origin()
     projects = group_projects(posts)
     pages = {Path("index.html"): index.render(projects=projects)}
+    catalog = {"profile": public_profile(SOURCE.parent / "about" / "index.html"), "projects": []}
     for project in projects:
         orders = [
             ("", "最新在前", project.posts),
@@ -181,13 +184,24 @@ def build(output: Path) -> None:
         for suffix, label, ordered_posts in orders:
             pages[Path("projects", project.slug, suffix, "index.html")] = listing.render(
                 project=project, posts=ordered_posts, orders=orders, current_order=label)
+        entries = []
         for post in project.posts:
+            body = article_html(post)
             pages[Path(post.slug) / "index.html"] = article.render(
-                project=project, post=post, body=article_html(post), annotations=annotation_data(post.slug, origin))
-    for path, html in pages.items():
+                project=project, post=post, body=body, annotations=annotation_data(post.slug, origin))
+            entry = {"slug": post.slug, "title": post.title, "url": f"/blog/{post.slug}/",
+                     "date": post.date.isoformat()}
+            entries.append(entry)
+            document = {**entry, "sections": article_sections(body, post.title)}
+            path = Path("xiaoshu", "posts", f"{post.slug}.json")
+            pages[path] = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+        catalog["projects"].append({"slug": project.slug, "name": project.name,
+                                    "url": project.url, "posts": entries})
+    pages[Path("xiaoshu", "catalog.json")] = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+    for path, content in pages.items():
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html, encoding="utf-8")
+        target.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":
