@@ -46,12 +46,13 @@ test("the selection, previous turn and current article reach the model with veri
     assert.deepEqual(context.recentConversation, input.history);
     const section = context.publicSources.find(source => source.text.includes(input.selection));
     assert.ok(section);
-    return { answer: "每一个上界都大于或等于这个并集。", citations: [section.id, section.id, -1, 333, "https://invalid.example"] };
+    return { answer: "每一个上界都大于或等于这个并集。 [publicSources: 2, 3]", citations: [section.id, section.id, -1, 333, "https://invalid.example"] };
   });
   const response = await handle(request(input), env, fetching);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
   const reply = await response.json();
+  assert.equal(reply.answer, "每一个上界都大于或等于这个并集。");
   assert.deepEqual(reply.sources, [{ title: "从集合开始 · 并集", url: "/blog/foundations/#" + encodeURIComponent("定理-5") }]);
 });
 
