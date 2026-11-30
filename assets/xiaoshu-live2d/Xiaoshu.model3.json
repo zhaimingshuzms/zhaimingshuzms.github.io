@@ -1,0 +1,27 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Xiaoshu.moc3",
+		"Textures": [
+			"Xiaoshu.1024/texture_00.png"
+		],
+		"DisplayInfo": "Xiaoshu.cdi3.json",
+		"Motions": {
+			"Idle": [
+				{
+					"File": "Xiaoshu.idle.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		}
+	]
+}

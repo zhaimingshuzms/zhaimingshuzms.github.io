@@ -1,0 +1,41 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼开合"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼开合"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "PartXiaoshu",
+			"Name": "晓书"
+		}
+	],
+	"Drawables": [
+		{
+			"Id": "ArtMeshBody",
+			"Name": "晓书 · 立绘与手中的书"
+		},
+		{
+			"Id": "ArtMeshEyeR",
+			"Name": "右眼"
+		},
+		{
+			"Id": "ArtMeshEyeL",
+			"Name": "左眼"
+		}
+	]
+}

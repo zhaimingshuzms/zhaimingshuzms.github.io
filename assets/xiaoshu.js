@@ -17,7 +17,9 @@
             </header>
             <div class="xs-scroll">
                 <div class="xs-welcome">
-                    <img class="xs-illustration" src="/assets/xiaoshu.webp" alt="晓书捧着翻开的笔记本" width="440" height="660">
+                    <span class="xs-illustration" role="img" aria-label="晓书捧着翻开的笔记本">
+                        <img src="/assets/xiaoshu.webp" alt="" width="440" height="660">
+                    </span>
                     <p></p><div class="xs-prompts"></div>
                 </div>
                 <div class="xs-log" role="log" aria-label="与晓书的对话" aria-live="polite"></div>
@@ -35,6 +37,16 @@
     const input = $("textarea");
     const log = $(".xs-log");
     const status = $(".xs-status");
+    const welcome = $(".xs-welcome");
+    const illustration = $(".xs-illustration");
+    const avatar = $(".xs-head .xs-portrait");
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let portrait;
+    let loadingPortrait = false;
+    let portraitFailed = false;
+    let contextLost = false;
     const article = document.querySelector(".post-body");
     const readable = article || document.querySelector(".about-main, .hero-copy");
     const sessionKey = "xiaoshu:conversation:1";
@@ -43,6 +55,55 @@
     let selection = "";
     let busy = false;
     let activeRequest;
+
+    function syncPortrait() {
+        if (panel.hidden || document.hidden || reducedMotion.matches || contextLost) {
+            portrait?.stop();
+            canvas.parentElement?.classList.remove("xs-animated");
+            return;
+        }
+        // Keep one player. The same face moves into the header when a conversation starts.
+        const host = welcome.hidden ? avatar : illustration;
+        if (host !== canvas.parentElement) {
+            canvas.parentElement?.classList.remove("xs-animated");
+            host.append(canvas);
+        }
+        if (portrait) {
+            portrait.resize();
+            portrait.advance(0);
+            portrait.start();
+            host.classList.add("xs-animated");
+        } else if (!loadingPortrait && !portraitFailed) {
+            void loadPortrait();
+        }
+    }
+
+    async function loadPortrait() {
+        loadingPortrait = true;
+        let view;
+        try {
+            const { MochiView } = await import("/assets/vendor/mochi2d/mochi2d.min.js");
+            if (panel.hidden || document.hidden || reducedMotion.matches) return;
+            view = new MochiView(canvas, { autoStart: false, maxPixelRatio: 2, fit: 1, look: "off" });
+            view.on("contextlost", () => { contextLost = true; syncPortrait(); });
+            view.on("contextrestored", () => { contextLost = false; syncPortrait(); });
+            const model = await view.load("/assets/xiaoshu-live2d/Xiaoshu.model3.json");
+            // The exported Idle motion already animates both eyes and breathing.
+            for (const effect of ["eyeBlink", "breath", "look", "idle"]) model.setEffect(effect, false);
+            await model.startMotion("Idle", 0, { loop: true, priority: 3 });
+            portrait = view;
+        } catch {
+            view?.dispose();
+            contextLost = false;
+            portraitFailed = true;
+        } finally {
+            loadingPortrait = false;
+        }
+        syncPortrait();
+    }
+
+    reducedMotion.addEventListener("change", syncPortrait);
+    document.addEventListener("visibilitychange", syncPortrait);
 
     function localURL(value) {
         if (typeof value !== "string" || !value.trim()) return null;
@@ -130,7 +191,8 @@
     }
 
     function displayHistory() {
-        $(".xs-welcome").hidden = turns.length > 0;
+        welcome.hidden = turns.length > 0;
+        syncPortrait();
         log.replaceChildren();
         for (const turn of turns) {
             appendText("xs-question", turn.question);
@@ -164,6 +226,8 @@
         panel.hidden = !open;
         launch.hidden = open;
         launch.setAttribute("aria-expanded", String(open));
+        if (open) portraitFailed = false;
+        syncPortrait();
         if (open) { selection = selectedText() || selection; input.focus({preventScroll:true}); scrollToEnd(); }
         else launch.focus({preventScroll:true});
     }
@@ -248,7 +312,8 @@
         input.value = "";
         busy = true;
         syncControls();
-        $(".xs-welcome").hidden = true;
+        welcome.hidden = true;
+        syncPortrait();
         appendText("xs-question", question);
         status.textContent = "晓书在翻阅资料…";
         scrollToEnd();
