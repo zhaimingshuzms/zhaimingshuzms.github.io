@@ -791,12 +791,25 @@ a {
     letter-spacing: -.045em;
 }
 
-.offscreen-section > div:last-child > p:last-child {
+.offscreen-description {
     max-width: 650px;
     margin: 24px 0 0;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.9;
+}
+
+.offscreen-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 12px;
+}
+
+.offscreen-links a {
+    font-size: 1rem;
+    line-height: 1.65;
+    white-space: nowrap;
 }
 
 .orbit-emblem {
