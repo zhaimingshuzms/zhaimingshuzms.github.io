@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="从有序对、函数限制、相容性、替换公理及类函数出发，严格证明超限归纳原理与序数值超限递归定理，并区分极限阶段的函数合并与极限序数处的取值。">
+    <title>超限归纳与超限递归：从集合函数到序数上的类函数 · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/cardinal-arithmetic/">← 基数算术的抽象代数结构与公理化研究</a>
+<article>
+    <header class="post-heading">
+        <h1>超限归纳与超限递归：从集合函数到序数上的类函数</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-02">2026-12-02</time>
+<span>集合论 · 序数 · 基数算术 · 超限归纳 · 超限递归 · 数学基础</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#记号与前置结论" id="toc-记号与前置结论">1. 记号与前置结论</a></li>
+<li><a href="#有序对的集合论定义" id="toc-有序对的集合论定义">2. 有序对的集合论定义</a></li>
+<li><a href="#函数定义域与值域" id="toc-函数定义域与值域">3. 函数、定义域与值域</a></li>
+<li><a href="#函数的限制与合并" id="toc-函数的限制与合并">4. 函数的限制与合并</a></li>
+<li><a href="#替换公理如何收集无限多个对象" id="toc-替换公理如何收集无限多个对象">5. 替换公理：如何收集无限多个对象</a></li>
+<li><a href="#可定义类函数" id="toc-可定义类函数">6. 可定义类函数</a></li>
+<li><a href="#超限归纳原理" id="toc-超限归纳原理">7. 超限归纳原理</a></li>
+<li><a href="#超限递归究竟在构造什么" id="toc-超限递归究竟在构造什么">8. 超限递归究竟在构造什么？</a></li>
+<li><a href="#超限递归定理及证明" id="toc-超限递归定理及证明">9. 超限递归定理及证明</a></li>
+<li><a href="#总结与研究边界" id="toc-总结与研究边界">10. 总结与研究边界</a></li>
+</ul>
+</nav>
+</details>
+<p><em>基数算术的抽象代数结构与公理化研究 · 基础笔记 03</em></p>
+<p>在<a href="/blog/ordinal-numbers-foundations/">第一篇</a>中，我们建立了冯·诺依曼序数的定义及比较关系；在<a href="/blog/ordinal-limit-structure/">第二篇</a>中，我们研究了最小归纳集、序数上确界、后继与极限结构。现在需要回答一个更基础的问题：给出一条依赖此前函数值的规则，为什么一定存在唯一的函数满足它？</p>
+<p>本文按照有序对、集合函数、函数限制与合并、替换公理、类函数、超限归纳、超限递归的依赖顺序展开。暂不定义序数加法、乘法或指数运算。</p>
+<h2 id="记号与前置结论">1. 记号与前置结论</h2>
+<p>沿用前两篇的记号。自然数编号与有限序数的区分仅用于辅助理解，并非在 ZFC 中引入另一类基本对象。</p>
+<table>
+<thead>
+<tr class="header">
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n,m</annotation></semantics></math></td>
+<td>元语言中的自然数编号</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mi>m</mi><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline n,\underline m</annotation></semantics></math></td>
+<td>对应的冯·诺依曼有限序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>γ</mi><mo>,</mo><mi>δ</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta,\gamma,\delta,\theta,\xi</annotation></semantics></math></td>
+<td>任意序数</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></td>
+<td>非零极限序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+<td>最小无限序数</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math></td>
+<td>全体序数组成的真类</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\alpha)</annotation></semantics></math></td>
+<td>序数后继</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f,g,h</annotation></semantics></math></td>
+<td>函数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mo>,</mo><mo>ran</mo></mrow><annotation encoding="application/x-tex">\operatorname{dom},\operatorname{ran}</annotation></semantics></math></td>
+<td>定义域、值域</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">f\restriction A</annotation></semantics></math></td>
+<td>函数在集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 上的限制</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></td>
+<td>预先给定的递归规则</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>!</mi></mrow><annotation encoding="application/x-tex">\exists!</annotation></semantics></math></td>
+<td>存在且唯一</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∧</mo><mo>,</mo><mo>∨</mo><mo>,</mo><mo>¬</mo><mo>,</mo><mo>⟹</mo><mo>,</mo><mo>⇔</mo></mrow><annotation encoding="application/x-tex">\land,\lor,\neg,\implies,\iff</annotation></semantics></math></td>
+<td>且、或、非、蕴含、当且仅当</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>:=</mo><annotation encoding="application/x-tex">:=</annotation></semantics></math></td>
+<td>定义为</td>
+</tr>
+</tbody>
+</table>
+<p>此前已经证明：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>∈</mo><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>⊊</mo><mi>β</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>⊆</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha&lt;_{\mathrm{ord}}\beta
+\iff\alpha\in\beta
+\iff\alpha\subsetneq\beta,
+\qquad
+\alpha\leq_{\mathrm{ord}}\beta\iff\alpha\subseteq\beta.
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mo>sup</mo><mi>C</mi><mo>=</mo><mo>⋃</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">
+S(\alpha)=\alpha\cup\{\alpha\},
+\qquad
+\sup C=\bigcup C
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> 必须是由序数组成的集合。对于非零极限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mi>λ</mi><mo>=</mo><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bigcup\lambda=\lambda.
+</annotation></semantics></math></p>
+<p>任意序数恰好属于零序数、后继序数、非零极限序数三类。特别地，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 是极限序数，但 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\omega)</annotation></semantics></math> 是后继序数，并且以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 为最大元素。</p>
+<p>以下定义及定理的编号分别承接前两篇，从定义 10、定理 11 开始。</p>
+<h2 id="有序对的集合论定义">2. 有序对的集合论定义</h2>
+<p>普通集合不记录排列顺序，因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x,y\}=\{y,x\}</annotation></semantics></math>。为了描述函数中的输入和输出，需要构造可以恢复两个分量的集合结构。</p>
+<p><strong>定义 10（Kuratowski 有序对）.</strong> 对任意集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>，定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\langle x,y\rangle:=\{\{x\},\{x,y\}\}.
+</annotation></semantics></math></p>
+<p>配对公理保证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x\}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x,y\}</annotation></semantics></math> 存在，再使用一次配对公理即可得到有序对；外延公理保证这些集合唯一。</p>
+<p>例如，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo stretchy="false" form="prefix">⟨</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\langle\underline1,\underline2\rangle
+&amp;=\{\{\underline1\},\{\underline1,\underline2\}\},\\
+\langle\underline2,\underline1\rangle
+&amp;=\{\{\underline2\},\{\underline1,\underline2\}\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这两个集合并不相等。</p>
+<p><strong>定理 11（有序对的基本性质）.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>⇔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo>∧</mo><mi>y</mi><mo>=</mo><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\langle x,y\rangle=\langle u,v\rangle
+\iff x=u\land y=v.
+</annotation></semantics></math></p>
+<p>证明：从右向左直接由定义成立。反过来，假设两个有序对相等。由于</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋂</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mo>⋂</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\bigcap\langle x,y\rangle=\{x\},
+\qquad
+\bigcap\langle u,v\rangle=\{u\},
+</annotation></semantics></math></p>
+<p>得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">x=u</annotation></semantics></math>。这里的交集存在，因为有序对是非空集合，可以从其任一元素中通过分离公理筛选公共元素。</p>
+<p>再对两个有序对取并集，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\{x,y\}=\{u,v\}=\{x,v\}.
+</annotation></semantics></math></p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math>，则右侧只有一个元素，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">v=x=y</annotation></semantics></math>；若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\ne x</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">y\in\{x,v\}</annotation></semantics></math> 迫使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">y=v</annotation></semantics></math>。故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">x=u</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">y=v</annotation></semantics></math>。证毕。</p>
+<p>这说明有序对虽然仍然是集合，却能唯一编码第一分量和第二分量。</p>
+<h2 id="函数定义域与值域">3. 函数、定义域与值域</h2>
+<p><strong>定义 11（集合函数）.</strong> 一个集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 称为函数，当且仅当它的每个元素都是有序对，并且满足单值性：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∀</mo><mi>y</mi><mo>∀</mo><mi>z</mi><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo>∧</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⟹</mo><mi>y</mi><mo>=</mo><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall x\forall y\forall z,\quad
+(\langle x,y\rangle\in f\land\langle x,z\rangle\in f)
+\implies y=z.
+</annotation></semantics></math></p>
+<p>例如，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+f=\{\langle\underline0,\underline3\rangle,
+\langle\underline1,\underline5\rangle\}
+</annotation></semantics></math></p>
+<p>是函数，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\langle\underline0,\underline3\rangle,\langle\underline0,\underline5\rangle\}</annotation></semantics></math> 不是函数。</p>
+<p>对于函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，记号 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">f(x)=y</annotation></semantics></math> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">\langle x,y\rangle\in f</annotation></semantics></math>。只有当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 属于定义域时，才有这样的唯一 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>。</p>
+<p><strong>定义 12（定义域和值域）.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mo>∃</mo><mi>y</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo>:</mo><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\operatorname{dom}(f)&amp;:=\{x:\exists y\ (\langle x,y\rangle\in f)\},\\
+\operatorname{ran}(f)&amp;:=\{y:\exists x\ (\langle x,y\rangle\in f)\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>它们确实是集合：对集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 连续两次使用并集公理，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>:=</mo><mo>⋃</mo><mo>⋃</mo><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D:=\bigcup\bigcup f.
+</annotation></semantics></math></p>
+<p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\bigcup\langle x,y\rangle=\{x,y\}</annotation></semantics></math>，每个有序对的两个分量都属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>。所以定义域和值域可以分别从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 中使用分离公理筛选得到，不需要假设任意性质所描述的对象都构成集合。</p>
+<p>上述例子满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo>=</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mspace width="2.0em"></mspace><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{dom}(f)=\{\underline0,\underline1\}=\underline2,
+\qquad
+\operatorname{ran}(f)=\{\underline3,\underline5\}.
+</annotation></semantics></math></p>
+<p><strong>定义 13（序数值集合函数）.</strong> 若集合函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 的定义域为某个序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，且对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">x\in\theta</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math> 都是序数，则称它为定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 的序数值集合函数。</p>
+<p>这个定义不要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 单调，也不要求它满足某条递归规则。空函数同样满足定义，其定义域为零序数。</p>
+<h2 id="函数的限制与合并">4. 函数的限制与合并</h2>
+<p><strong>定义 14（函数限制）.</strong> 对任意集合函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 与集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>A</mi><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo>:</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f\restriction A:=\{\langle x,y\rangle\in f:x\in A\}.
+</annotation></semantics></math></p>
+<p>这里从已有集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 中筛选有序对，因而分离公理保证其存在。由于原函数满足单值性，限制后的集合也满足单值性。</p>
+<p>例如，设</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f=\{\langle\underline0,a\rangle,\langle\underline1,b\rangle,
+\langle\underline2,c\rangle\}.
+</annotation></semantics></math></p>
+<p>因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\underline2=\{\underline0,\underline1\}</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f\restriction\underline2=
+\{\langle\underline0,a\rangle,\langle\underline1,b\rangle\}.
+</annotation></semantics></math></p>
+<p>注意，限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math> 上不包含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math> 处的函数值。</p>
+<p><strong>定理 12（函数限制的性质）.</strong> 对任意集合函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 和集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mo>↾</mo><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>⊆</mo><mi>f</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>A</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↾</mo><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>f</mi><mo>↾</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+f\restriction A&amp;\subseteq f,\\
+\operatorname{dom}(f\restriction A)&amp;=\operatorname{dom}(f)\cap A,\\
+(f\restriction A)\restriction B&amp;=f\restriction(A\cap B).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>证明：第一式来自分离构造。第二式由</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>∈</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mo>∃</mo><mi>y</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo>↾</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∃</mo><mi>y</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mi>x</mi><mo>∈</mo><mi>A</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mi>x</mi><mo>∈</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>A</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+x\in\operatorname{dom}(f\restriction A)
+&amp;\iff\exists y\ (\langle x,y\rangle\in f\restriction A)\\
+&amp;\iff(\exists y\ (\langle x,y\rangle\in f))\land x\in A\\
+&amp;\iff x\in\operatorname{dom}(f)\cap A
+\end{aligned}
+</annotation></semantics></math></p>
+<p>及外延公理得到。第三式由</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↾</mo><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>f</mi><mo>:</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo>∧</mo><mi>x</mi><mo>∈</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>f</mi><mo>↾</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+(f\restriction A)\restriction B
+&amp;=\{\langle x,y\rangle\in f:x\in A\land x\in B\}\\
+&amp;=f\restriction(A\cap B)
+\end{aligned}
+</annotation></semantics></math></p>
+<p>得到。证毕。</p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>δ</mi><mo>=</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma\leq_{\mathrm{ord}}\delta=\operatorname{dom}(f)</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>⊆</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\gamma\subseteq\delta</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\operatorname{dom}(f\restriction\gamma)=\gamma</annotation></semantics></math>。序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> 的元素恰好是严格小于它的序数，所以该限制记录了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> 之前的全部函数值。</p>
+<p><strong>定义 15（相容函数）.</strong> 两个函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f,g</annotation></semantics></math> 相容，当且仅当</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall x\in\operatorname{dom}(f)\cap\operatorname{dom}(g),
+\quad f(x)=g(x).
+</annotation></semantics></math></p>
+<p>例如，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">f=\{\langle\underline0,a\rangle\}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">g=\{\langle\underline0,a\rangle,\langle\underline1,b\rangle\}</annotation></semantics></math> 相容。但若将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 的第一个输出改成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≠</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">c\ne a</annotation></semantics></math>，两个函数便不相容，其并集也不再是函数。定义域之间存在包含关系并不足以保证相容性。</p>
+<p><strong>定理 13（相容函数的合并）.</strong> 若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math> 是一个由两两相容的集合函数组成的集合，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>:=</mo><mo>⋃</mo><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">
+F:=\bigcup\mathcal C
+</annotation></semantics></math></p>
+<p>仍是集合函数，且</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>⋃</mo><mrow><mi>g</mi><mo>∈</mo><mi>𝒞</mi></mrow></munder><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{dom}(F)=\bigcup_{g\in\mathcal C}\operatorname{dom}(g).
+</annotation></semantics></math></p>
+<p>证明：由并集公理，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 是集合，其中每个元素均为有序对。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">\langle x,y\rangle,\langle x,z\rangle\in F</annotation></semantics></math>，则存在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>,</mo><mi>h</mi><mo>∈</mo><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">g,h\in\mathcal C</annotation></semantics></math> 使得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>g</mi><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\langle x,y\rangle\in g,\qquad \langle x,z\rangle\in h.
+</annotation></semantics></math></p>
+<p>由相容性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y=g(x)=h(x)=z</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 满足单值性。再利用并集定义：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>∈</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mo>∃</mo><mi>g</mi><mo>∈</mo><mi>𝒞</mi><mspace width="0.222em"></mspace><mo>∃</mo><mi>y</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇔</mo><mo>∃</mo><mi>g</mi><mo>∈</mo><mi>𝒞</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>∈</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+x\in\operatorname{dom}(F)
+&amp;\iff\exists g\in\mathcal C\ \exists y\ (\langle x,y\rangle\in g)\\
+&amp;\iff\exists g\in\mathcal C\ (x\in\operatorname{dom}(g)).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>右侧正是所述定义域并集的成员条件。该定义域族可由替换公理（下一节）构成集合，也可用已有的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{dom}(F)</annotation></semantics></math> 及分离公理验证。证毕。</p>
+<p>特别地，若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math> 中任意两个函数均满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>⊆</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g\subseteq h</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>⊆</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">h\subseteq g</annotation></semantics></math>，则它们相容。这将在极限阶段使用。</p>
+<h2 id="替换公理如何收集无限多个对象">5. 替换公理：如何收集无限多个对象</h2>
+<p>配对公理与并集公理足以构造有限多个给定集合的集合。例如，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo>⋃</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\{a,b,c\}=\bigcup\{\{a,b\},\{c\}\}.
+</annotation></semantics></math></p>
+<p>但一个有限证明不能通过无限次配对公理来构造无限集合。即使我们证明了对于每个输入都存在唯一的输出，也需要解释这些输出何以形成一个集合。</p>
+<p><strong>替换公理模式（Axiom Schema of Replacement）.</strong> 设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 为集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi(x,y)</annotation></semantics></math> 为一个 ZFC 一阶公式（允许固定的集合参数）。若</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>∃</mo><mi>!</mi><mi>y</mi><mspace width="0.222em"></mspace><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\forall x\in A,\quad\exists!y\ \varphi(x,y),
+</annotation></semantics></math></p>
+<p>则存在集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>，满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>y</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>∈</mo><mi>B</mi><mo>⇔</mo><mo>∃</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mspace width="0.222em"></mspace><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall y,\quad y\in B\iff\exists x\in A\ \varphi(x,y).
+</annotation></semantics></math></p>
+<p>即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 是所有对应输出组成的集合。这是替换公理的像集形式。之所以称为公理模式，是因为每个公式对应一个公理实例。</p>
+<p>注意：输入范围必须是已存在的集合；公式必须唯一确定输出；不同输入允许对应同一输出；不需要事先存在一个记录该对应关系的集合函数。</p>
+<h3 id="例子构造无穷多个有序对的集合">5.1 例子：构造无穷多个有序对的集合</h3>
+<p>希望证明</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>:</mo><mi>x</mi><mo>∈</mo><mi>ω</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+F=\{\langle x,S(x)\rangle:x\in\omega\}
+</annotation></semantics></math></p>
+<p>是一个集合。取已知集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">A=\omega</annotation></semantics></math>，定义公式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\varphi(x,p)\iff p=\langle x,S(x)\rangle.
+</annotation></semantics></math></p>
+<p>这不依赖待构造的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>。由配对公理、并集公理及外延公理，每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">x\in\omega</annotation></semantics></math> 唯一确定一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(x)</annotation></semantics></math> 及有序对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>ω</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>∃</mo><mi>!</mi><mi>p</mi><mspace width="0.222em"></mspace><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall x\in\omega,\quad\exists!p\ \varphi(x,p).
+</annotation></semantics></math></p>
+<p>由替换公理，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>:</mo><mi>x</mi><mo>∈</mo><mi>ω</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+F=\{\langle x,S(x)\rangle:x\in\omega\}
+</annotation></semantics></math></p>
+<p>存在。它满足单值性，因为若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">\langle x,y\rangle,\langle x,z\rangle\in F</annotation></semantics></math>，由定理 11 可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y=S(x)=z</annotation></semantics></math>。其定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，且后继封闭性保证其值均属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。</p>
+<p>这个例子中还可以借助幂集与分离公理构造有界的函数图像；替换公理的关键价值在于一般情形下无须预先给出包含全部输出的集合。</p>
+<h2 id="可定义类函数">6. 可定义类函数</h2>
+<p>在 ZFC 中，所有量化变量均表示集合。写作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒜</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal A=\{x:P(x)\}</annotation></semantics></math> 的可定义类只是用公式描述满足条件的集合，并不保证它本身是集合。</p>
+<p>全体序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math> 是真类。若它是集合，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sup</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">\sup\mathrm{Ord}</annotation></semantics></math> 是序数，而其后继又是一个严格大于该上确界的序数，矛盾。</p>
+<p>因此，不可能存在一个定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math> 的集合函数，否则由定义域的集合存在性可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><annotation encoding="application/x-tex">\mathrm{Ord}</annotation></semantics></math> 是集合。</p>
+<p><strong>定义 16（可定义类函数）.</strong> 对给定的可定义类 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒜</mi><mo>,</mo><mi>ℬ</mi></mrow><annotation encoding="application/x-tex">\mathcal A,\mathcal B</annotation></semantics></math>，若某个 ZFC 公式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi(x,y)</annotation></semantics></math> 满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>𝒜</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>∃</mo><mi>!</mi><mi>y</mi><mo>∈</mo><mi>ℬ</mi><mspace width="0.222em"></mspace><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\forall x\in\mathcal A,\quad\exists!y\in\mathcal B\ \varphi(x,y),
+</annotation></semantics></math></p>
+<p>则用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>:</mo><mi>𝒜</mi><mo>→</mo><mi>ℬ</mi></mrow><annotation encoding="application/x-tex">F:\mathcal A\longrightarrow\mathcal B</annotation></semantics></math> 表示由该公式确定的对应关系，并记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">F(x)=y</annotation></semantics></math> 当且仅当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi(x,y)</annotation></semantics></math>（在指定定义域和值域范围内成立）。</p>
+<p>这里的类函数记号只是公式的简写；不是把真类作为集合元素或量化变量。</p>
+<p>例如，序数后继 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>:</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">S:\mathrm{Ord}\longrightarrow\mathrm{Ord}</annotation></semantics></math> 可以由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">y=x\cup\{x\}</annotation></semantics></math> 定义，但其完整函数图像不可能是集合。</p>
+<p><strong>定理 14（类函数的集合限制）.</strong> 若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 是可定义类函数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 是包含于其定义域的集合，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>↾</mo><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>:</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+F\restriction A=\{\langle x,F(x)\rangle:x\in A\}
+</annotation></semantics></math></p>
+<p>是定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 的集合函数。</p>
+<p>证明：对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">x\in A</annotation></semantics></math>，由定义公式唯一确定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math>，进而唯一确定有序对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle x,F(x)\rangle</annotation></semantics></math>。替换公理保证这些有序对组成集合；由定理 11 和对应关系的单值性，所得集合是函数，定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>。证毕。</p>
+<p>所以定义在全体序数上的可定义类函数在任意固定序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 上的限制均为集合函数。这并不意味着全体序数上的函数图像也是集合。</p>
+<h2 id="超限归纳原理">7. 超限归纳原理</h2>
+<p>归纳用于证明命题，递归用于定义函数。前者是后者证明的基础。</p>
+<p><strong>定理 15（超限归纳原理）.</strong> 设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\alpha)</annotation></semantics></math> 为关于序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的 ZFC 公式。若</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>α</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∀</mo><mi>β</mi><mo>∈</mo><mi>α</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⟹</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\forall\alpha\in\mathrm{Ord},\quad
+\left[(\forall\beta\in\alpha,\ P(\beta))\implies P(\alpha)\right],
+</annotation></semantics></math></p>
+<p>则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>α</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\alpha\in\mathrm{Ord},\quad P(\alpha).
+</annotation></semantics></math></p>
+<p>证明：假设归纳条件成立，但结论不成立。取一个反例序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\neg P(\theta)</annotation></semantics></math>。从已存在的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\theta)</annotation></semantics></math> 中使用分离公理构造</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\{\beta\in S(\theta):\neg P(\beta)\}.
+</annotation></semantics></math></p>
+<p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\theta\in A</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 非空。又因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\theta)</annotation></semantics></math> 是序数，成员关系在其上为严格良序，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 有最小元 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\neg P(\mu)</annotation></semantics></math>。</p>
+<p>任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\gamma\in\mu</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\theta)</annotation></semantics></math> 的传递性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma\in S(\theta)</annotation></semantics></math>。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\neg P(\gamma)</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\gamma\in A</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>μ</mi></mrow><annotation encoding="application/x-tex">\gamma&lt;_{\mathrm{ord}}\mu</annotation></semantics></math>，与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> 为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 的最小元矛盾。</p>
+<p>所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>γ</mi><mo>∈</mo><mi>μ</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\gamma\in\mu,\quad P(\gamma).
+</annotation></semantics></math></p>
+<p>应用归纳条件得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\mu)</annotation></semantics></math>，与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\neg P(\mu)</annotation></semantics></math> 矛盾。证毕。</p>
+<p>注意，反例集合被限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\theta)</annotation></semantics></math> 内，避免了未经论证地将所有反例组成集合。</p>
+<h3 id="零后继与极限三种情况">7.1 零、后继与极限三种情况</h3>
+<p>由序数三分类定理，以下三个条件足以证明归纳条件：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>情况</th>
+<th>需要证明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>零序数</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\underline0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>后继序数</td>
+<td>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⟹</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\gamma)\implies P(S(\gamma))</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>非零极限序数</td>
+<td>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>∀</mo><mi>γ</mi><mo>∈</mo><mi>λ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⟹</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\forall\gamma\in\lambda,\ P(\gamma))\implies P(\lambda)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>后继阶段也可以采用更一般的强归纳假设，即假设所有小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\gamma)</annotation></semantics></math> 的序数均满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>。</p>
+<p>极限阶段允许假设所有严格小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 的序数都满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，并不是因为我们已经实际执行了无限多次证明，而是因为我们正在证明一个逻辑蕴含式：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mo>∀</mo><mi>γ</mi><mo>∈</mo><mi>λ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">假设</mtext></munder><mo>⟹</mo><munder><munder><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">结论</mtext></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underbrace{\forall\gamma\in\lambda,\ P(\gamma)}_{\text{假设}}
+\implies
+\underbrace{P(\lambda)}_{\text{结论}}.
+</annotation></semantics></math></p>
+<p>例如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\lambda=\omega</annotation></semantics></math> 时，这一假设覆盖每个有限序数上的命题，却不包含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\omega)</annotation></semantics></math> 本身。整个超限归纳仍然是有限的逻辑证明，良序性排除了最小反例。</p>
+<h2 id="超限递归究竟在构造什么">8. 超限递归究竟在构造什么？</h2>
+<p>普通的初始值与后继规则可以确定有限序数上的函数值，但 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 没有直接前驱。一个更一般的规则应当允许根据当前序数之前的全部函数值，唯一确定当前值。</p>
+<h3 id="输入函数与递归规则">8.1 输入函数与递归规则</h3>
+<p>定义可定义类</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℱ</mi><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo>:</mo><mi>g</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 是定义域为序数的序数值集合函数</mtext></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal F:=\{g:g\text{ 是定义域为序数的序数值集合函数}\}.
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 只是一个任意合法输入，与尚待构造的函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 不必有任何关系。例如空函数，以及</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+g=\{\langle\underline0,\underline3\rangle,
+\langle\underline1,\underline5\rangle\}
+</annotation></semantics></math></p>
+<p>均属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math>。</p>
+<p><strong>定义 17（递归规则）.</strong> 本文所说的递归规则是一个预先给定的可定义类函数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>:</mo><mi>ℱ</mi><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi:\mathcal F\longrightarrow\mathrm{Ord}.
+</annotation></semantics></math></p>
+<p>即给定任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∈</mo><mi>ℱ</mi></mrow><annotation encoding="application/x-tex">g\in\mathcal F</annotation></semantics></math>，其输出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi(g)</annotation></semantics></math> 是唯一确定的序数。</p>
+<p>例如，可以定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(g):=S\left(\bigcup\operatorname{ran}(g)\right).
+</annotation></semantics></math></p>
+<p>对上面的具体输入，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\operatorname{ran}(g)=\{\underline3,\underline5\}</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>⊆</mo><munder><mn>5</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline3\subseteq\underline5</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋃</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>5</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>6</mn><mo accent="true">_</mo></munder><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\Phi(g)&amp;=S(\bigcup\{\underline3,\underline5\})\\
+&amp;=S(\underline5)=\underline6.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>对空函数则有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>1</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\Phi(\varnothing)=S(\varnothing)=\underline1</annotation></semantics></math>。值域是集合，且其每个元素均为序数，故上确界及其后继存在且唯一，说明该规则确实合法。</p>
+<h3 id="目标函数与递归规则的关系">8.2 目标函数与递归规则的关系</h3>
+<p>我们希望构造 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">f:\mathrm{Ord}\longrightarrow\mathrm{Ord}</annotation></semantics></math>，满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(\alpha)=\Phi(f\restriction\alpha).
+</annotation></semantics></math></p>
+<p>三个核心符号必须区分：</p>
+<table>
+<thead>
+<tr class="header">
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> 的任意合法输入，一个集合函数</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></td>
+<td>已经定义的规则，输入函数，输出序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+<td>尚待证明存在的目标类函数，输入序数，输出序数</td>
+</tr>
+</tbody>
+</table>
+<p>对于给定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，选择 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>f</mi><mo>↾</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">g=f\restriction\alpha</annotation></semantics></math> 作为输入，再要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\alpha)=\Phi(g)</annotation></semantics></math>。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> 本身始终不变，只是每个阶段输入的集合函数不同。</p>
+<h3 id="从有限序数到无限序数的例子">8.3 从有限序数到无限序数的例子</h3>
+<p>仍取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi(g)=S(\bigcup\operatorname{ran}(g))</annotation></semantics></math>。暂时假设满足规则的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 存在，可以推导：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+f(\underline0)&amp;=\Phi(\varnothing)=\underline1,\\
+f(\underline1)&amp;=\Phi(\{\langle\underline0,\underline1\rangle\})=\underline2,\\
+f(\underline2)&amp;=\Phi(\{\langle\underline0,\underline1\rangle,
+\langle\underline1,\underline2\rangle\})=\underline3.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>通过普通归纳得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">f(\underline n)=\underline{n+1}</annotation></semantics></math>：零序数情况已证；若有限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mi>n</mi><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline n</annotation></semantics></math> 处及之前的函数值均符合该公式，则限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\underline n)</annotation></semantics></math> 上的值域有最大元 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{n+1}</annotation></semantics></math>，其并集为该最大元，再取后继即得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline{n+2}</annotation></semantics></math>。这是一项关于此前全部有限序数的归纳。</p>
+<p>到了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，输入是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>f</mi><mo>↾</mo><mi>ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g=f\restriction\omega
+=\{\langle\underline0,\underline1\rangle,
+\langle\underline1,\underline2\rangle,\ldots\}.
+</annotation></semantics></math></p>
+<p>其值域为所有非零有限序数，故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(g)=S(\bigcup\operatorname{ran}(g))=S(\omega).
+</annotation></semantics></math></p>
+<p>但是以上只是推导假定存在的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 必须满足的取值，并未证明它存在。特别是，必须保证无限历史 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">f\restriction\omega</annotation></semantics></math> 可以作为合法集合函数存在。超限递归定理解决的正是存在性与唯一性问题，而不是某个特定的计算结果。</p>
+<h2 id="超限递归定理及证明">9. 超限递归定理及证明</h2>
+<p><strong>定理 16（超限递归定理，序数值版本）.</strong> 给定一个由 ZFC 公式定义的类函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>:</mo><mi>ℱ</mi><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">\Phi:\mathcal F\longrightarrow\mathrm{Ord}</annotation></semantics></math>，存在唯一的可定义类函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">f:\mathrm{Ord}\longrightarrow\mathrm{Ord}</annotation></semantics></math>，满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>α</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\alpha\in\mathrm{Ord},\quad f(\alpha)=\Phi(f\restriction\alpha).
+</annotation></semantics></math></p>
+<p>每个限制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">f\restriction\alpha</annotation></semantics></math> 都是集合函数。</p>
+<p>严格来说，这是对每个定义 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> 的合法一阶公式（允许固定集合参数）的定理模式，而不是在 ZFC 内部直接量化任意类函数。本文只证明序数值版本。</p>
+<h3 id="证明策略构造局部函数">9.1 证明策略：构造局部函数</h3>
+<p>定义公式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\theta,g)</annotation></semantics></math> 表示下列条件同时成立：</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 是序数值集合函数；</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\operatorname{dom}(g)=\theta</annotation></semantics></math>；</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>ξ</mi><mo>∈</mo><mi>θ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\forall\xi\in\theta,\ g(\xi)=\Phi(g\restriction\xi)</annotation></semantics></math>。</li>
+</ol>
+<p>令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mo>∃</mo><mi>!</mi><mi>g</mi><mspace width="0.222em"></mspace><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\theta):=\exists!g\ \psi(\theta,g).
+</annotation></semantics></math></p>
+<p>如果这样的函数存在且唯一，就把它记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">f_\theta</annotation></semantics></math>。这只是记号约定，不是提前假设它存在。</p>
+<table>
+<thead>
+<tr class="header">
+<th>记号</th>
+<th>数学对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">f_\theta</annotation></semantics></math></td>
+<td>定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 的局部集合函数</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\theta)</annotation></semantics></math></td>
+<td>目标类函数在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 处的取值，是一个序数</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>ω</mi></msub><annotation encoding="application/x-tex">f_\omega</annotation></semantics></math></td>
+<td>包含所有有限序数处的有序对，不包含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 处的值</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">f_{S(\omega)}</annotation></semantics></math></td>
+<td>包含所有有限序数处及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 处的有序对</td>
+</tr>
+</tbody>
+</table>
+<p>我们的第一目标是利用定理 15 证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>θ</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\forall\theta\in\mathrm{Ord},\ P(\theta)</annotation></semantics></math>。</p>
+<h3 id="辅助引理限制保留递归条件">9.2 辅助引理：限制保留递归条件</h3>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\delta,g)</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>δ</mi></mrow><annotation encoding="application/x-tex">\gamma\leq_{\mathrm{ord}}\delta</annotation></semantics></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>g</mi><mo>↾</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">h=g\restriction\gamma</annotation></semantics></math>。则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\gamma,h)</annotation></semantics></math>。</p>
+<p>证明：由定理 12，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\operatorname{dom}(h)=\gamma</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 的值仍为序数。任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\xi\in\gamma</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>⊆</mo><mi>γ</mi><mo>⊆</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\xi\subseteq\gamma\subseteq\delta</annotation></semantics></math>，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>h</mi><mo>↾</mo><mi>ξ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↾</mo><mi>ξ</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>g</mi><mo>↾</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>∩</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mo>↾</mo><mi>ξ</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+h\restriction\xi
+&amp;=(g\restriction\gamma)\restriction\xi\\
+&amp;=g\restriction(\gamma\cap\xi)=g\restriction\xi.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 的递归条件，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h(\xi)=g(\xi)=\Phi(g\restriction\xi)=\Phi(h\restriction\xi).
+</annotation></semantics></math></p>
+<p>故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 满足三个条件。证毕。</p>
+<h3 id="零序数阶段">9.3 零序数阶段</h3>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><munder><mn>0</mn><mo accent="true">_</mo></munder></msub><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">f_{\underline0}=\varnothing</annotation></semantics></math>。空集是定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math> 的函数，其递归条件因定义域为空而自动成立。任何定义域为空的集合函数都不包含有序对，只能是空集，所以它存在且唯一，即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\underline0)</annotation></semantics></math> 成立。</p>
+<p>注意此时并未确定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\underline0)</annotation></semantics></math>，只构造了空历史。</p>
+<h3 id="后继阶段">9.4 后继阶段</h3>
+<p>任取序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>，假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\gamma)</annotation></semantics></math> 成立。于是存在唯一满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\gamma,f_\gamma)</annotation></semantics></math> 的集合函数。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>γ</mi></msub><mo>∈</mo><mi>ℱ</mi></mrow><annotation encoding="application/x-tex">f_\gamma\in\mathcal F</annotation></semantics></math>，可以取唯一序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\Phi(f_\gamma)</annotation></semantics></math>。</p>
+<p>定义候选函数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>γ</mi><mo>,</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H=f_\gamma\cup\{\langle\gamma,\Phi(f_\gamma)\rangle\}.
+</annotation></semantics></math></p>
+<p>由配对与并集公理，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 是集合。因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∉</mo><mi>γ</mi><mo>=</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma\notin\gamma=\operatorname{dom}(f_\gamma)</annotation></semantics></math>，新增有序对不与旧有序对冲突，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 是序数值函数，且</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>γ</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{dom}(H)=\gamma\cup\{\gamma\}=S(\gamma).
+</annotation></semantics></math></p>
+<p>任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\xi\in S(\gamma)</annotation></semantics></math>。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\xi\in\gamma</annotation></semantics></math>，则新增有序对不影响 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\xi)</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>↾</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">H\restriction\xi</annotation></semantics></math>，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(\xi)=f_\gamma(\xi)
+=\Phi(f_\gamma\restriction\xi)=\Phi(H\restriction\xi).
+</annotation></semantics></math></p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\xi=\gamma</annotation></semantics></math>，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>↾</mo><mi>γ</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub></mrow><annotation encoding="application/x-tex">H\restriction\gamma=f_\gamma</annotation></semantics></math> 得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(\gamma)=\Phi(f_\gamma)=\Phi(H\restriction\gamma).
+</annotation></semantics></math></p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(S(\gamma),H)</annotation></semantics></math>。</p>
+<p>为证明唯一性，设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(S(\gamma),h)</annotation></semantics></math>。由辅助引理，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>h</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\gamma,h\restriction\gamma)</annotation></semantics></math>，故归纳假设的唯一性推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>↾</mo><mi>γ</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub></mrow><annotation encoding="application/x-tex">h\restriction\gamma=f_\gamma</annotation></semantics></math>。再由递归条件，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h(\gamma)=\Phi(h\restriction\gamma)=\Phi(f_\gamma).
+</annotation></semantics></math></p>
+<p>于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">h=H</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(S(\gamma))</annotation></semantics></math> 成立，且可以记</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>γ</mi><mo>,</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_{S(\gamma)}=f_\gamma\cup\{\langle\gamma,\Phi(f_\gamma)\rangle\}.
+</annotation></semantics></math></p>
+<h3 id="非零极限阶段">9.5 非零极限阶段</h3>
+<p>任取非零极限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>。为了证明归纳条件，暂时假设</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>γ</mi><mo>∈</mo><mi>λ</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\gamma\in\lambda,\quad P(\gamma).
+</annotation></semantics></math></p>
+<p>我们的任务是推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\lambda)</annotation></semantics></math>，不是提前假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">f_\lambda</annotation></semantics></math> 存在。</p>
+<p><strong>第一步：收集局部函数。</strong></p>
+<p>由归纳假设，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>γ</mi><mo>∈</mo><mi>λ</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>∃</mo><mi>!</mi><mi>g</mi><mspace width="0.222em"></mspace><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\gamma\in\lambda,\quad \exists!g\ \psi(\gamma,g).
+</annotation></semantics></math></p>
+<p>因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 是集合，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 是唯一确定输出的公式，替换公理保证</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒞</mi><mi>λ</mi></msub><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>f</mi><mi>γ</mi></msub><mo>:</mo><mi>γ</mi><mo>∈</mo><mi>λ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+\mathcal C_\lambda:=\{f_\gamma:\gamma\in\lambda\}
+</annotation></semantics></math></p>
+<p>是集合。这一步不需要预先构造全局函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>。</p>
+<p><strong>第二步：证明相容性。</strong></p>
+<p>任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>δ</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>λ</mi></mrow><annotation encoding="application/x-tex">\gamma&lt;_{\mathrm{ord}}\delta&lt;_{\mathrm{ord}}\lambda</annotation></semantics></math>。由归纳假设，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>γ</mi></msub><mo>,</mo><msub><mi>f</mi><mi>δ</mi></msub></mrow><annotation encoding="application/x-tex">f_\gamma,f_\delta</annotation></semantics></math> 均存在且唯一。定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:=</mo><msub><mi>f</mi><mi>δ</mi></msub><mo>↾</mo><mi>γ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h:=f_\delta\restriction\gamma.
+</annotation></semantics></math></p>
+<p>辅助引理保证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\gamma,h)</annotation></semantics></math>，即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 的定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>，值为序数，并满足同一递归条件。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>γ</mi></msub><annotation encoding="application/x-tex">f_\gamma</annotation></semantics></math> 也是满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\gamma,g)</annotation></semantics></math> 的函数，而这种函数根据归纳假设唯一，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>δ</mi></msub><mo>↾</mo><mi>γ</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_\delta\restriction\gamma=f_\gamma.
+</annotation></semantics></math></p>
+<p>根据限制的定义，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>γ</mi></msub><mo>⊆</mo><msub><mi>f</mi><mi>δ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_\gamma\subseteq f_\delta.
+</annotation></semantics></math></p>
+<p>例如在前述具体规则下，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><munder><mn>2</mn><mo accent="true">_</mo></munder></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><munder><mn>3</mn><mo accent="true">_</mo></munder></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>f</mi><munder><mn>2</mn><mo accent="true">_</mo></munder></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+f_{\underline2}&amp;=\{\langle\underline0,\underline1\rangle,
+\langle\underline1,\underline2\rangle\},\\
+f_{\underline3}&amp;=f_{\underline2}\cup
+\{\langle\underline2,\underline3\rangle\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>较大的局部函数保留较小函数的全部有序对。一般情形下，这不是仅凭定义域包含关系得出的，而是由递归条件及唯一性保证的。因为任意两个序数可比较，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒞</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">\mathcal C_\lambda</annotation></semantics></math> 中的函数两两相容。</p>
+<p><strong>第三步：构造极限函数。</strong></p>
+<p>令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>:=</mo><mo>⋃</mo><msub><mi>𝒞</mi><mi>λ</mi></msub><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><msub><mi>f</mi><mi>γ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H:=\bigcup\mathcal C_\lambda=\bigcup_{\gamma\in\lambda}f_\gamma.
+</annotation></semantics></math></p>
+<p>由并集公理及定理 13，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 是集合函数；其所有值均来自序数值函数，所以仍为序数。其定义域满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>γ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><mi>γ</mi><mo>=</mo><mo>⋃</mo><mi>λ</mi><mo>=</mo><mi>λ</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\operatorname{dom}(H)
+&amp;=\bigcup_{\gamma\in\lambda}\operatorname{dom}(f_\gamma)\\
+&amp;=\bigcup_{\gamma\in\lambda}\gamma
+=\bigcup\lambda=\lambda.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>最后一个等号是第二篇证明的极限序数性质。</p>
+<p><strong>第四步：验证递归条件。</strong></p>
+<p>任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\xi\in\lambda</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 是极限序数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">S(\xi)\in\lambda</annotation></semantics></math>：事实上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>λ</mi></mrow><annotation encoding="application/x-tex">\xi&lt;_{\mathrm{ord}}\lambda</annotation></semantics></math> 推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>λ</mi></mrow><annotation encoding="application/x-tex">S(\xi)\leq_{\mathrm{ord}}\lambda</annotation></semantics></math>，等号会使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 成为后继序数，故严格小于。</p>
+<p>所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>∈</mo><msub><mi>𝒞</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">f_{S(\xi)}\in\mathcal C_\lambda</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>⊆</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">f_{S(\xi)}\subseteq H</annotation></semantics></math>。二者都是函数，故在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\xi)</annotation></semantics></math> 上的取值一致，并且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>↾</mo><mi>ξ</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>↾</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">H\restriction\xi=f_{S(\xi)}\restriction\xi</annotation></semantics></math>。由归纳假设，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>↾</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+H(\xi)&amp;=f_{S(\xi)}(\xi)\\
+&amp;=\Phi(f_{S(\xi)}\restriction\xi)\\
+&amp;=\Phi(H\restriction\xi).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 任意，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\lambda,H)</annotation></semantics></math> 成立。</p>
+<p><strong>第五步：验证唯一性。</strong></p>
+<p>设另一函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(\lambda,h)</annotation></semantics></math>。任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\gamma\in\lambda</annotation></semantics></math>，由辅助引理及归纳假设的唯一性，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>↾</mo><mi>γ</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h\restriction\gamma=f_\gamma.
+</annotation></semantics></math></p>
+<p>对于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 的任一有序对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>ξ</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\xi,y\rangle</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\xi\in\lambda</annotation></semantics></math>，于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">S(\xi)\in\lambda</annotation></semantics></math>，且该有序对属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>↾</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h\restriction S(\xi)</annotation></semantics></math>。反向包含显然成立，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>↾</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><msub><mi>f</mi><mi>γ</mi></msub><mo>=</mo><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h=\bigcup_{\gamma\in\lambda}(h\restriction\gamma)
+=\bigcup_{\gamma\in\lambda}f_\gamma=H.
+</annotation></semantics></math></p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\lambda)</annotation></semantics></math> 成立，并可以记</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>λ</mi></msub><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>λ</mi></mrow></munder><msub><mi>f</mi><mi>γ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_\lambda=\bigcup_{\gamma\in\lambda}f_\gamma.
+</annotation></semantics></math></p>
+<h3 id="例子为什么在后继阶段才计算极限序数处的值">9.6 例子：为什么在后继阶段才计算极限序数处的值？</h3>
+<p>仍用第 8 节的具体递归规则。有限阶段有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><munder><mn>0</mn><mo accent="true">_</mo></munder></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>⌀</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><munder><mn>1</mn><mo accent="true">_</mo></munder></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><munder><mn>2</mn><mo accent="true">_</mo></munder></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+f_{\underline0}&amp;=\varnothing,\\
+f_{\underline1}&amp;=\{\langle\underline0,\underline1\rangle\},\\
+f_{\underline2}&amp;=\{\langle\underline0,\underline1\rangle,
+\langle\underline1,\underline2\rangle\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>在极限阶段，由替换公理、相容性与并集公理构造</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>ω</mi></msub><mo>=</mo><munder><mo>⋃</mo><mrow><mi>γ</mi><mo>∈</mo><mi>ω</mi></mrow></munder><msub><mi>f</mi><mi>γ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_\omega=\bigcup_{\gamma\in\omega}f_\gamma
+=\{\langle\underline0,\underline1\rangle,
+\langle\underline1,\underline2\rangle,\ldots\}.
+</annotation></semantics></math></p>
+<p>其定义域为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>∉</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega\notin\omega</annotation></semantics></math>，其中还没有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 处的函数值。</p>
+<p>接下来，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\omega)</annotation></semantics></math> 是后继序数。现在可以对整个已经存在的局部集合函数应用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>ω</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>ω</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(f_\omega)=S\left(\bigcup\operatorname{ran}(f_\omega)\right)
+=S(\omega).
+</annotation></semantics></math></p>
+<p>所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>f</mi><mi>ω</mi></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ω</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_{S(\omega)}=f_\omega\cup\{\langle\omega,S(\omega)\rangle\}.
+</annotation></semantics></math></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>局部函数的阶段</th>
+<th>数学操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>：极限阶段</td>
+<td>合并全部有限历史，不计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 处的值</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\omega)</annotation></semantics></math>：后继阶段</td>
+<td>将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>ω</mi></msub><annotation encoding="application/x-tex">f_\omega</annotation></semantics></math> 输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>，再加入以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 为第一分量的有序对</td>
+</tr>
+</tbody>
+</table>
+<p>这里的后继阶段指局部函数定义域的后继，而不是说被计算的输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 自身是后继序数。计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 处的值不需要寻找不存在的直接前驱，而是使用整个历史 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>ω</mi></msub><annotation encoding="application/x-tex">f_\omega</annotation></semantics></math>。</p>
+<h3 id="构造全局类函数并证明唯一性">9.7 构造全局类函数并证明唯一性</h3>
+<p>由定理 15 及以上三种情况，已经证明</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>θ</mi><mo>∈</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mo>∃</mo><mi>!</mi><mi>g</mi><mspace width="0.222em"></mspace><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\theta\in\mathrm{Ord},\quad\exists!g\ \psi(\theta,g).
+</annotation></semantics></math></p>
+<p>现在利用辅助引理和全体局部函数的唯一性，可以得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><msub><mo>≤</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>δ</mi><mo>⟹</mo><msub><mi>f</mi><mi>δ</mi></msub><mo>↾</mo><mi>γ</mi><mo>=</mo><msub><mi>f</mi><mi>γ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gamma\leq_{\mathrm{ord}}\delta
+\implies f_\delta\restriction\gamma=f_\gamma.
+</annotation></semantics></math></p>
+<p>定义全局对应关系：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi><mo>⇔</mo><mo>∃</mo><mi>g</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mo stretchy="false" form="prefix">⟨</mo><mi>α</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mo>∈</mo><mi>g</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(\alpha)=y
+\iff\exists g\,[\psi(S(\alpha),g)\land\langle\alpha,y\rangle\in g].
+</annotation></semantics></math></p>
+<p>因为满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(S(\alpha),g)</annotation></semantics></math> 的函数存在且唯一，并且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\in S(\alpha)</annotation></semantics></math>，所以该公式为每个序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 唯一确定一个序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>，从而定义可定义类函数。简记为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(\alpha):=f_{S(\alpha)}(\alpha).
+</annotation></semantics></math></p>
+<p>由定理 14，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">f\restriction\alpha</annotation></semantics></math> 是集合函数。任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\xi\in\alpha</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">S(\xi)\subseteq\alpha</annotation></semantics></math>，局部相容性给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(\xi)=f_{S(\xi)}(\xi)=f_\alpha(\xi).
+</annotation></semantics></math></p>
+<p>二者定义域均为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，由外延公理，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>↾</mo><mi>α</mi><mo>=</mo><msub><mi>f</mi><mi>α</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f\restriction\alpha=f_\alpha.
+</annotation></semantics></math></p>
+<p>于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>↾</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>α</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>↾</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+f(\alpha)&amp;=f_{S(\alpha)}(\alpha)\\
+&amp;=\Phi(f_{S(\alpha)}\restriction\alpha)\\
+&amp;=\Phi(f_\alpha)=\Phi(f\restriction\alpha).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这证明了全局递归条件。</p>
+<p>最后，若另一可定义类函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 满足同样的规则，则由定理 14，其限制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>↾</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F\restriction S(\alpha)</annotation></semantics></math> 是集合函数。对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\xi\in S(\alpha)</annotation></semantics></math>，该限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 之前的历史与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>↾</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">F\restriction\xi</annotation></semantics></math> 一致，故它满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>F</mi><mo>↾</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(S(\alpha),F\restriction S(\alpha))</annotation></semantics></math>。由局部函数唯一性，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>↾</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F\restriction S(\alpha)=f_{S(\alpha)}.
+</annotation></semantics></math></p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(\alpha)=f_{S(\alpha)}(\alpha)=f(\alpha)</annotation></semantics></math>。对所有序数都成立，即两个类函数描述同一对应关系。定理证毕。</p>
+<h2 id="总结与研究边界">10. 总结与研究边界</h2>
+<p>本文的逻辑路线为：</p>
+<blockquote>
+<p>有序对 → 集合函数及限制 → 相容函数的并集 → 替换公理与可定义类函数 → 超限归纳 → 局部递归函数 → 全局超限递归定理。</p>
+</blockquote>
+<p>超限归纳和超限递归的区别如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>超限归纳</th>
+<th>超限递归</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>研究对象</td>
+<td>命题 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\alpha)</annotation></semantics></math></td>
+<td>函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\alpha)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>目的</td>
+<td>证明命题对所有序数成立</td>
+<td>证明满足规则的函数存在且唯一</td>
+</tr>
+<tr class="odd">
+<td>基本依据</td>
+<td>序数的严格良序性</td>
+<td>超限归纳、替换与并集等公理</td>
+</tr>
+</tbody>
+</table>
+<p>本篇直接使用外延、配对、并集、分离及替换公理；空集、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 和序数的相关性质来自前置理论。选择公理并非本篇证明所需。超限归纳和超限递归都是定理，而不是新加入的公理。</p>
+<p>本文只建立经典超限递归的序数值版本，不讨论一般集合值递归、任意良基关系上的递归或最弱公理系统，不主张原创性。</p>
+<p>下一篇将利用本篇已经建立的超限递归定理定义序数加法，研究它与有限自然数加法、良序拼接的关系以及其抽象代数性质。本文不提前引入任何序数二元算术运算。</p>
+<p>上一篇：<a href="/blog/ordinal-limit-structure/">序数的极限结构：从实无限到超限递归</a>。</p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "ordinal-transfinite-recursion", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/cardinal-arithmetic/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>

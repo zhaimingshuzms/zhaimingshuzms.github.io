@@ -11,6 +11,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-transfinite-recursion",
+          "title": "超限归纳与超限递归：从集合函数到序数上的类函数",
+          "url": "/blog/ordinal-transfinite-recursion/",
+          "date": "2026-12-02"
+        },
+        {
           "slug": "ordinal-limit-structure",
           "title": "序数的极限结构：从实无限到超限递归",
           "url": "/blog/ordinal-limit-structure/",
