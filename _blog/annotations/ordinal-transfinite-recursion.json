@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "87c41759-2710-49f7-8a00-6587f0a2def8",
+      "anchor": {
+        "block": "b-9ecc70de",
+        "kind": "text",
+        "quote": "集合函数",
+        "prefix": "定义 11（",
+        "suffix": "）. 一个集合 $f$ 称为函数，当且仅当它的每个元素都是有序对",
+        "start": 6
+      },
+      "body": "这么定义确实挺严谨"
+    },
+    {
+      "id": "cf06da1c-76de-49c3-b084-9c5c0248cab5",
+      "anchor": {
+        "block": "b-756a6248",
+        "kind": "text",
+        "quote": "替换公理",
+        "prefix": "5. ",
+        "suffix": "：如何收集无限多个对象",
+        "start": 3
+      },
+      "body": "从定义域集合到值域集合；不过好像一阶公式都行"
+    },
+    {
+      "id": "1b7c52b0-f335-4962-b812-a874b3878fc7",
+      "anchor": {
+        "block": "b-e0490e64",
+        "kind": "text",
+        "quote": "超限归纳原理",
+        "prefix": "定理 15（",
+        "suffix": "）. 设 $P(\\alpha)$ 为关于序数 $\\alpha$ ",
+        "start": 6
+      },
+      "body": "妙啊，数学归纳法的推广，前面每点前面全满足等价于每点满足"
+    },
+    {
+      "id": "f7412632-9709-4c30-a8fe-bbb8a1339860",
+      "anchor": {
+        "block": "b-acae45b5",
+        "kind": "math",
+        "quote": "\n\\Phi:\\mathcal F\\longrightarrow\\mathrm{Ord}.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "从函数类到叙述类的一个规则"
+    },
+    {
+      "id": "1ae72d0d-9d11-4c15-b257-f7d0fe55e5a8",
+      "anchor": {
+        "block": "b-ce700f3c",
+        "kind": "text",
+        "quote": "超限递归定理",
+        "prefix": "定理 16（",
+        "suffix": "，序数值版本）. 给定一个由 ZFC 公式定义的类函数 $\\Ph",
+        "start": 6
+      },
+      "body": "这定理是真难证"
+    },
+    {
+      "id": "680a383a-d0c6-4093-be47-4df39dd1f30c",
+      "anchor": {
+        "block": "b-e6a7b535",
+        "kind": "text",
+        "quote": "限制保留递归条件",
+        "prefix": "9.2 辅助引理：",
+        "suffix": "",
+        "start": 9
+      },
+      "body": "这个东西好像是在说，$g$截一段还是满足$\\psi$的"
+    },
+    {
+      "id": "70beefdc-0c71-4077-92da-27ff45d8a407",
+      "anchor": {
+        "block": "b-c445e4f4",
+        "kind": "text",
+        "quote": "10. 总结与研究边界",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "如果一个数学对象满足某种局部条件，并且满足该条件的对象具有唯一性，那么不同规模的对象在公共部分上必然一致。\n局部构造 到 局部相容性 全局极限构造 再用局部相容性证明 全局相容性 最后得到全局结构 这涉及 有向完备偏序DCPO\n这个定理的证明虽然又臭又长，但是大部分时间只是在处理集合论语言罢了，真正非平凡的是取上确界界构造满足全局相容性的结构（哪个神人想的这么神的抽象严谨证明，我只能靠感觉了）"
+    }
+  ]
+}
