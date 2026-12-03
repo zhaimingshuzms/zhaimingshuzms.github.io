@@ -5,7 +5,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 
-def public_profile(about: Path) -> dict:
+def public_profile(about: Path, url: str) -> dict:
     page = BeautifulSoup(about.read_text(encoding="utf-8"), "html.parser")
     main = page.find("main")
     if main is None:
@@ -14,8 +14,9 @@ def public_profile(about: Path) -> dict:
     # not part of the author's self-description.
     for node in main.select("script, style, [hidden], [aria-hidden=true], .contact-panel"):
         node.decompose()
-    lines = [" ".join(node.get_text().split()) for node in main.select("h1, h2, h3, p, li")]
-    return {"title": page.title.get_text(strip=True), "url": "/about/",
+    lines = [" ".join(node.stripped_strings) for node in main.select("h1, h2, h3, p, li, .signal-strip > div")]
+    intro = "\n".join(node.get_text(" ", strip=True) for node in main.select(".about-intro p"))
+    return {"title": page.title.get_text(strip=True), "url": url, "intro": intro,
             "text": "\n".join(line for line in lines if line)}
 
 

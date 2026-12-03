@@ -1,33 +1,37 @@
 (() => {
+    const english = document.documentElement.lang === "en";
+    const label = (en, zh) => english ? en : zh;
+    const unavailable = label("The AI service is temporarily unavailable.", "AI 暂时无法连接。");
+    const readingLinks = label("You can continue with the links below.", "可以从下面的站内入口继续阅读。");
     const root = document.createElement("aside");
     root.id = "xiaoshu";
-    root.setAttribute("aria-label", "晓书 · 站内阅读助手");
+    root.setAttribute("aria-label", label("Xiaoshu, site reading assistant", "晓书 · 站内阅读助手"));
     // All dynamic content, including model replies, is added as text or checked local links.
     root.innerHTML = `
-        <button type="button" class="xs-launch" aria-controls="xs-panel" aria-expanded="false">
+        <button type="button" class="xs-launch" aria-label="${label("Ask Xiaoshu", "问晓书")}" aria-controls="xs-panel" aria-expanded="false">
             <span class="xs-portrait"><img src="/assets/xiaoshu.webp" alt="" width="440" height="660"></span>
-            <span>问晓书</span>
+            <span>${label("Xiaoshu", "问晓书")}</span>
         </button>
         <section id="xs-panel" aria-labelledby="xs-name" hidden>
             <header class="xs-head">
                 <span class="xs-portrait"><img src="/assets/xiaoshu.webp" alt="" width="440" height="660"></span>
-                <div><h2 id="xs-name">晓书</h2><p>明舒的阅读助手</p></div>
-                <button type="button" class="xs-reset" hidden>新对话</button>
-                <button type="button" class="xs-close" aria-label="收起晓书">×</button>
+                <div><h2 id="xs-name">${label("Xiaoshu", "晓书")}</h2><p>${label("Mingshu’s reading assistant", "明舒的阅读助手")}</p></div>
+                <button type="button" class="xs-reset" hidden>${label("New chat", "新对话")}</button>
+                <button type="button" class="xs-close" aria-label="${label("Close Xiaoshu", "收起晓书")}">×</button>
             </header>
             <div class="xs-scroll">
                 <div class="xs-welcome">
-                    <span class="xs-illustration" role="img" aria-label="晓书捧着翻开的笔记本">
+                    <span class="xs-illustration" role="img" aria-label="${label("Xiaoshu holding an open notebook", "晓书捧着翻开的笔记本")}">
                         <img src="/assets/xiaoshu.webp" alt="" width="440" height="660">
                     </span>
                     <p></p><div class="xs-prompts"></div>
                 </div>
-                <div class="xs-log" role="log" aria-label="与晓书的对话" aria-live="polite"></div>
+                <div class="xs-log" role="log" aria-label="${label("Conversation with Xiaoshu", "与晓书的对话")}" aria-live="polite"></div>
                 <p class="xs-status" role="status"></p>
             </div>
             <form class="xs-form">
-                <textarea rows="2" maxlength="1500" aria-label="给晓书的提问" placeholder="问晓书…" required></textarea>
-                <button type="submit" class="xs-send" aria-label="发送提问" disabled>↑</button>
+                <textarea rows="2" maxlength="1500" aria-label="${label("Question for Xiaoshu", "给晓书的提问")}" placeholder="${label("Ask Xiaoshu…", "问晓书…")}" required></textarea>
+                <button type="submit" class="xs-send" aria-label="${label("Send question", "发送提问")}" disabled>↑</button>
             </form>
         </section>`;
     document.body.append(root);
@@ -211,10 +215,10 @@
     } catch { /* A new tab can start without history. */ }
 
     const intro = article ? "读到哪一步了？选中正文，再把你的问题告诉我。"
-        : "你好，我是晓书。想找明舒写过的文章，或是想认识他？";
+        : label("Hi, I’m Xiaoshu. I can help you find Mingshu’s writing or learn about his research.", "你好，我是晓书。想找明舒写过的文章，或是想认识他？");
     $(".xs-welcome p").textContent = intro;
     const prompts = article ? ["这篇文章从哪里开始读？", "这篇文章和哪篇相关？"]
-        : ["博客里有哪些项目？", "明舒在研究什么？"];
+        : label(["What projects are on the blog?", "What does Mingshu research?"], ["博客里有哪些项目？", "明舒在研究什么？"]);
     for (const question of prompts) {
         const button = document.createElement("button");
         button.type = "button";
@@ -262,28 +266,30 @@
     async function chatURL(signal) {
         if (endpoint !== undefined) return endpoint;
         const response = await fetch("/assets/xiaoshu-config.json", {signal, cache:"no-cache"});
-        if (!response.ok) throw new Error("AI 暂时无法连接。");
+        if (!response.ok) throw new Error(unavailable);
         const {endpoint: configured} = await response.json();
         if (!configured) return "";
         const url = new URL(configured, location.origin);
         if (url.protocol !== "https:" && !(url.origin === location.origin && url.protocol === "http:"))
-            throw new Error("AI 暂时无法连接。");
+            throw new Error(unavailable);
         return (endpoint = url.href);
     }
 
-    const siteLinks = [{title:"博客项目目录",url:"/blog/"},{title:"关于明舒",url:"/about/"}];
+    const siteLinks = [{title:label("Blog projects", "博客项目目录"),url:"/blog/"},
+        {title:label("About Mingshu", "关于明舒"),url:document.querySelector(".site-nav a[href$='/about/']")?.pathname || "/about/"}];
     async function publicReading(question, signal) {
         const response = await fetch("/blog/xiaoshu/catalog.json", {signal});
         if (!response.ok) throw new Error();
-        const {projects, profile} = await response.json();
-        if (/明舒|研究方向|作者简介|个人经历/u.test(question) && profile.text) {
-            const intro = profile.text.split("\n").filter(line => /我是|我的兴趣|研究兴趣/.test(line));
-            const excerpt = intro.slice(0,2).join("\n") || profile.text.trim().slice(0,170);
-            return {text:"个人介绍原文\n" + excerpt, sources:[{title:profile.title,url:profile.url}]};
+        const catalog = await response.json();
+        const projects = catalog.projects;
+        const profile = (english && catalog.profile.en) || catalog.profile;
+        if (/明舒|研究方向|作者简介|个人经历|mingshu|the author/iu.test(question) && profile.text) {
+            const excerpt = profile.intro || profile.text.trim().slice(0,170);
+            return {text:label("From Mingshu’s profile\n", "个人介绍原文\n") + excerpt, sources:[{title:profile.title,url:profile.url}]};
         }
-        if (/项目|目录|有哪些文章/u.test(question)) {
-            return {text:"公开项目目录（" + projects.length + " 个项目）",
-                sources:projects.map(p => ({title:p.name + " · " + p.posts.length + " 篇",url:p.url}))};
+        if (/项目|目录|有哪些文章|\bprojects?\b/iu.test(question)) {
+            return {text:label("Blog projects", "公开项目目录（" + projects.length + " 个项目）"),
+                sources:projects.map(p => ({title:p.name + " · " + p.posts.length + label(p.posts.length === 1 ? " post" : " posts", " 篇"),url:p.url}))};
         }
         const pieces = question.toLowerCase().match(/[a-z0-9]{2,}/g) || [];
         // Match Chinese titles by overlapping character pairs as well as Latin words.
@@ -294,7 +300,7 @@
             score:pieces.filter(part => post.title.toLowerCase().includes(part)).length}))
             .filter(post => post.score).sort((a,b) => b.score - a.score);
         const found = [...(current ? [current] : []), ...matches.filter(post => post.url !== current?.url)].slice(0,3);
-        return {text:found.length ? "可以先读这些原文。" : "可以从下面的站内入口继续阅读。",
+        return {text:found.length ? label("Start with these articles.", "可以先读这些原文。") : readingLinks,
             sources:found.length ? found : siteLinks};
     }
 
@@ -320,18 +326,18 @@
         welcome.hidden = true;
         syncPortrait();
         appendText("xs-question", question);
-        status.textContent = "晓书在翻阅资料…";
+        status.textContent = label("Xiaoshu is looking through the site…", "晓书在翻阅资料…");
         scrollToEnd();
         activeRequest = new AbortController();
         const timer = setTimeout(() => activeRequest.abort(), 45000);
-        let serviceMessage = "AI 暂时无法连接。";
+        let serviceMessage = unavailable;
         try {
             const url = await chatURL(activeRequest.signal);
-            if (!url) { serviceMessage = "AI 问答尚未连接。"; throw new Error(); }
+            if (!url) { serviceMessage = label("AI chat is not connected yet.", "AI 问答尚未连接。"); throw new Error(); }
             const response = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
                 body:JSON.stringify({question,page:pagePath,selection:turn.selection,history:recentHistory()}),
                 signal:activeRequest.signal, credentials:"omit"});
-            if (response.status === 429) serviceMessage = "提问有些频繁，请稍后再试。";
+            if (response.status === 429) serviceMessage = label("Please wait a moment before asking again.", "提问有些频繁，请稍后再试。");
             if (!response.ok) throw new Error();
             const body = await response.json();
             if (typeof body.answer !== "string" || !body.answer.trim()) throw new Error();
@@ -340,9 +346,9 @@
         } catch {
             turn.offline = true;
             const reading = await publicReading(question, AbortSignal.timeout(4000)).catch(() => ({
-                text:"可以从下面的站内入口继续阅读。", sources:siteLinks
+                text:readingLinks, sources:siteLinks
             }));
-            turn.answer = serviceMessage + "\n站内资料 · " + reading.text;
+            turn.answer = serviceMessage + label("\nFrom the site · ", "\n站内资料 · ") + reading.text;
             turn.sources = reading.sources;
         } finally {
             clearTimeout(timer);

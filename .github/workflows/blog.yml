@@ -6,6 +6,7 @@ on:
     paths:
       - '_blog/**'
       - 'about/index.html'
+      - 'zh/about/index.html'
       - '.github/workflows/blog.yml'
   workflow_dispatch:
     inputs:

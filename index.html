@@ -1,29 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="翟明舒的个人主页，关注计算机视觉、多模态学习、智能体应用与 AI 系统。">
+    <meta name="description" content="Mingshu Zhai’s personal website. Explore his work on computer vision, embodied AI, and efficient model adaptation, and read his research notes.">
     <meta name="theme-color" content="#0b1428">
-    <title>翟明舒 · Mingshu Zhai</title>
+    <title>Mingshu Zhai · Computer Science &amp; Embodied AI</title>
+    <link rel="canonical" href="https://zhaimingshuzms.github.io/">
+    <link rel="alternate" hreflang="en" href="https://zhaimingshuzms.github.io/">
+    <link rel="alternate" hreflang="zh-CN" href="https://zhaimingshuzms.github.io/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://zhaimingshuzms.github.io/">
+    <script src="/assets/profile-language.js"></script>
     <link rel="stylesheet" href="/assets/site.css?v=celestial">
-    <script src="/assets/land-data.js" defer></script>
-    <script src="/assets/globe.js" defer></script>
+    <link rel="stylesheet" href="/assets/profile.css">
     <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
-    <script defer src="/assets/xiaoshu.js?v=2"></script>
+    <script defer src="/assets/land-data.js"></script>
+    <script defer src="/assets/globe.js"></script>
+    <script defer src="/assets/xiaoshu.js?v=3"></script>
 </head>
 <body class="home-page">
     <header class="site-header">
-        <a class="brand" href="/" aria-label="回到首页">
-            <span class="brand-mark">MZ</span>
+        <a class="brand" href="/" aria-label="Home">
+            <span class="brand-mark" aria-hidden="true">MZ</span>
             <span class="brand-name">Mingshu Zhai</span>
         </a>
-        <nav class="site-nav" aria-label="主导航">
-            <a class="active" href="/">Home</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="active" aria-current="page" href="/">Home</a>
             <a href="/about/">About Me</a>
             <a href="/blog/">Blog</a>
             <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
             <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+        <nav class="language-switch" aria-label="Page language">
+            <a lang="en" hreflang="en" href="/?lang=en" aria-current="true" aria-label="English">EN</a>
+            <a lang="zh-CN" hreflang="zh-CN" href="/zh/" aria-label="简体中文">中文</a>
         </nav>
     </header>
 
@@ -31,47 +41,34 @@
         <section class="hero-copy" aria-labelledby="hero-title">
             <p class="eyebrow"><span></span>Hello, I’m</p>
             <h1 id="hero-title">
-                <span class="name-cn">翟明舒</span>
-                <span class="name-en">Mingshu Zhai</span>
+                <span class="profile-name">Mingshu Zhai</span>
+                <span class="other-name" lang="zh-CN">翟明舒</span>
             </h1>
             <p class="hero-lead">
-                探索模型、智能体与真实世界的交汇处，
-                <span>让想法从研究走向可运行的系统。</span>
+                I study how models and agents work <span>in the physical world.</span>
             </p>
             <p class="hero-description">
-                关注计算机视觉、多模态学习、Agent 应用设计、仿真与高效模型微调。
-                我喜欢把复杂问题拆解成清晰结构，再用代码构建出来。
+                I studied computer science in Shanghai Jiao Tong University’s ACM Class. I like turning a problem into something I can test in code, from detecting objects in video to programming a robot arm in simulation.
             </p>
-            <div class="topic-row" aria-label="研究兴趣">
-                <span>Computer Vision</span>
-                <span>Multimodal AI</span>
-                <span>Agent Systems</span>
+            <div class="topic-row" aria-label="Research interests">
+                <span>Computer vision</span>
+                <span>Agent systems</span>
+                <span>Multimodal learning</span>
             </div>
             <div class="hero-actions">
-                <a class="button button-primary" href="/about/">
-                    About Me
-                    <span aria-hidden="true">↗</span>
-                </a>
-                <a class="button button-secondary" href="https://github.com/zhaimingshuzms" target="_blank" rel="noopener">
-                    GitHub
-                    <span aria-hidden="true">⌁</span>
-                </a>
+                <a class="button button-primary" href="/about/">About Me</a>
+                <a class="button button-secondary" href="https://github.com/zhaimingshuzms" target="_blank" rel="noopener">GitHub</a>
             </div>
         </section>
 
-        <section class="globe-stage" aria-label="交互式三维地球">
+        <section class="globe-stage" aria-label="Interactive globe">
             <div class="celestial-chart" aria-hidden="true">
                 <span class="sky-meridian"></span>
                 <span class="sky-ecliptic"></span>
             </div>
             <div class="globe-shell">
-                <canvas
-                    id="globe"
-                    class="globe-canvas"
-                    tabindex="0"
-                    role="img"
-                    aria-label="可拖动旋转的三维地球。使用鼠标或触摸拖动，也可使用方向键旋转。"
-                ></canvas>
+                <canvas id="globe" class="globe-canvas" tabindex="0" role="img"
+                    aria-label="Globe showing Hangzhou. Drag or use the arrow keys to rotate."></canvas>
                 <div class="globe-fallback" aria-hidden="true"></div>
             </div>
             <div class="globe-hint">
@@ -79,14 +76,14 @@
                 Drag to rotate
             </div>
             <div class="coordinate-card" aria-hidden="true">
-                <span>HOME BASE</span>
-                <strong>HANGZHOU · 30.3°N</strong>
+                <span>Hometown</span>
+                <strong>Hangzhou · 30.3°N</strong>
             </div>
         </section>
     </main>
 
     <footer class="home-footer">
-        <p>Based in Hangzhou · Exploring intelligent systems</p>
+        <p>Hangzhou, China</p>
         <a href="mailto:zhaimingshuzms@outlook.com">zhaimingshuzms@outlook.com</a>
     </footer>
 </body>

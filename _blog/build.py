@@ -174,7 +174,9 @@ def build(output: Path) -> None:
     origin = publisher_origin()
     projects = group_projects(posts)
     pages = {Path("index.html"): index.render(projects=projects)}
-    catalog = {"profile": public_profile(SOURCE.parent / "about" / "index.html"), "projects": []}
+    profile = public_profile(SOURCE.parent / "zh/about/index.html", "/zh/about/")
+    profile["en"] = public_profile(SOURCE.parent / "about/index.html", "/about/")
+    catalog = {"profile": profile, "projects": []}
     for project in projects:
         orders = [
             ("", "最新在前", project.posts),
