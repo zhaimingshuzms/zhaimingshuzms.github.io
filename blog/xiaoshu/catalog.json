@@ -11,6 +11,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-limit-construction",
+          "title": "Side Quest 01：超越 ω——非零极限序数的构造",
+          "url": "/blog/ordinal-limit-construction/",
+          "date": "2026-12-03"
+        },
+        {
           "slug": "ordinal-transfinite-recursion",
           "title": "超限归纳与超限递归：从集合函数到序数上的类函数",
           "url": "/blog/ordinal-transfinite-recursion/",

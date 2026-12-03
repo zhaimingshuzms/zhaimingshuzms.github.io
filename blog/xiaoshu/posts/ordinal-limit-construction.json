@@ -1,0 +1,63 @@
+{
+  "slug": "ordinal-limit-construction",
+  "title": "Side Quest 01：超越 ω——非零极限序数的构造",
+  "url": "/blog/ordinal-limit-construction/",
+  "date": "2026-12-03",
+  "sections": [
+    {
+      "title": "Side Quest 01：超越 ω——非零极限序数的构造",
+      "anchor": "",
+      "text": "基数算术的抽象代数结构与公理化研究 · Side Quest 01\n\nBeyond ω: Construction of Nonzero Limit Ordinals"
+    },
+    {
+      "title": "1. 研究动机",
+      "anchor": "研究动机",
+      "text": "在第一篇与第二篇中，我们建立了序数的集合论基础，构造了最小归纳集 $\\omega$，并证明了它是最小的非零极限序数。然而，在第三篇的超限归纳与超限递归定理中，我们讨论的是任意非零极限序数 $\\lambda$，而非仅仅是 $\\omega$。\n\n因此，一个自然的问题是：\n\n在尚未定义序数加法、乘法以及超限递归的情况下，我们能否直接构造严格大于 $\\omega$ 的极限序数？\n\n本篇将利用后继运算、普通自然数递归及序数并集定理回答这一问题。作为独立的补充笔记，本文不承接主线文章的定理编号。\n\n沿用主线记号：$n,m$ 是元语言中的自然数编号，$\\underline n,\\underline m$ 为对应的冯·诺依曼有限序数。记 $\\operatorname{Lim}(\\lambda)$ 为“$\\lambda$ 是非零极限序数”。对于序数 $\\alpha,\\beta$，\n\n$$\\alpha<_{\\mathrm{ord}}\\beta\\iff\\alpha\\in\\beta,\n\\qquad\n\\alpha\\leq_{\\mathrm{ord}}\\beta\\iff\\alpha\\subseteq\\beta.$$"
+    },
+    {
+      "title": "2. 极限序数与最大元",
+      "anchor": "极限序数与最大元",
+      "text": "定理 SQ1.1（后继序数与最大元）. 序数 $\\alpha$ 是后继序数，当且仅当 $\\alpha$ 存在最大元。\n\n即：\n\n$$\\exists\\beta\\in\\mathrm{Ord},\\quad \\alpha=S(\\beta)$$\n\n当且仅当\n\n$$\\exists m\\in\\alpha,\\quad\n\\forall x\\in\\alpha,\\quad x\\leq_{\\mathrm{ord}}m.$$\n\n证明。 首先，假设 $\\alpha=S(\\beta)$。根据后继序数的定义：\n\n$$\\alpha=\\beta\\cup\\{\\beta\\}.$$\n\n显然 $\\beta\\in\\alpha$。对于任意 $x\\in\\alpha$，都有\n\n$$x\\in\\beta\\lor x=\\beta.$$\n\n因此：\n\n$$x\\leq_{\\mathrm{ord}}\\beta.$$\n\n所以 $\\beta$ 是 $\\alpha$ 的最大元。\n\n反过来，假设 $\\alpha$ 存在最大元 $m$。由于序数的元素仍为序数，$m\\in\\mathrm{Ord}$。\n\n对于任意 $x\\in\\alpha$，根据最大元的定义：\n\n$$x\\leq_{\\mathrm{ord}}m.$$\n\n即：\n\n$$x\\in m\\lor x=m.$$\n\n因此：\n\n$$\\alpha\\subseteq m\\cup\\{m\\}.$$\n\n另一方面，由于 $m\\in\\alpha$，且 $\\alpha$ 是传递集合，根据传递性的定义：\n\n$$m\\subseteq\\alpha.$$\n\n同时：\n\n$$\\{m\\}\\subseteq\\alpha.$$\n\n所以：\n\n$$m\\cup\\{m\\}\\subseteq\\alpha.$$\n\n由外延公理：\n\n$$\\alpha=m\\cup\\{m\\}=S(m).$$\n\n定理得证。$\\square$\n\n对定理两侧取逻辑否定，可得：\n\n$$\\alpha\\text{ 不是后继序数}\n\\iff\n\\alpha\\text{ 不存在最大元}.$$\n\n排除零序数后，得到非零极限序数的等价刻画。\n\n定义 SQ1.1（非零极限序数的等价刻画）. 对于序数 $\\lambda$，\n\n$$\\operatorname{Lim}(\\lambda)\n\\iff\n\\lambda\\neq\\underline 0\n\\land\n\\forall x\\in\\lambda,\\\n\\exists y\\in\\lambda,\\ x\\in y.$$\n\n这里利用了序数上的全序性：不存在最大元，等价于每个元素都严格小于某个其他元素。因此，非零极限序数恰好是所有非空且不存在最大元的序数。"
+    },
+    {
+      "title": "3. 构造严格大于 ω 的极限序数",
+      "anchor": "构造严格大于-ω-的极限序数",
+      "text": ""
+    },
+    {
+      "title": "3.1 有限次后继运算",
+      "anchor": "有限次后继运算",
+      "text": "以 $\\omega$ 为初始序数，通过普通自然数递归定义序列：\n\n$$\\begin{cases}\na_0=\\omega,\\\\\na_{n+1}=S(a_n).\n\\end{cases}$$\n\n这里，下标 $n$ 是自然数编号，而 $a_n$ 是序数。在 ZFC 内部，序列的索引集合为 $\\omega$，下标 $n$ 对应 $\\underline n\\in\\omega$。\n\n展开递归定义：\n\n$$\\begin{aligned}\na_0&=\\omega,\\\\\na_1&=\\omega\\cup\\{\\omega\\},\\\\\na_2&=a_1\\cup\\{a_1\\},\\\\\na_3&=a_2\\cup\\{a_2\\},\\\\\n&\\vdots\n\\end{aligned}$$\n\n根据后继序数定理及普通数学归纳原理：\n\n$$\\forall n\\in\\mathbb N,\\quad a_n\\in\\mathrm{Ord}.$$\n\n同时，根据后继运算的定义：\n\n$$a_n\\in a_{n+1}.$$\n\n因此：\n\n$$a_0<_{\\mathrm{ord}}a_1\n<_{\\mathrm{ord}}a_2\n<_{\\mathrm{ord}}\\cdots.$$\n\n普通自然数递归保证每个 $a_n$ 存在且唯一，再利用替换公理，可以得到序数集合：\n\n$$A=\\{a_n:n\\in\\mathbb N\\}.$$\n\n这里依赖的是普通自然数递归定理，而不是一般的超限递归定理。普通递归也可以通过有限递归序列的存在唯一性、相容性及替换公理独立建立。"
+    },
+    {
+      "title": "3.2 对所有有限次后继取并集",
+      "anchor": "对所有有限次后继取并集",
+      "text": "定义：\n\n$$\\boxed{\n\\lambda=\\bigcup A\n=\\bigcup_{n\\in\\mathbb N}a_n.\n}$$\n\n接下来证明 $\\lambda$ 是严格大于 $\\omega$ 的非零极限序数。\n\n命题 SQ1.1：$\\lambda$ 是序数。\n\n由于 $A$ 是一个由序数组成的集合，根据序数并集定理：\n\n$$\\lambda=\\bigcup A\\in\\mathrm{Ord}.$$\n\n并且：\n\n$$\\lambda=\\sup A.$$\n\n$\\square$\n\n命题 SQ1.2：$\\omega<_{\\mathrm{ord}}\\lambda$。\n\n由于：\n\n$$a_1=S(\\omega)=\\omega\\cup\\{\\omega\\},$$\n\n所以：\n\n$$\\omega\\in a_1.$$\n\n又因为 $a_1\\in A$，根据并集的定义：\n\n$$\\omega\\in\\bigcup A=\\lambda.$$\n\n因此：\n\n$$\\omega<_{\\mathrm{ord}}\\lambda.$$\n\n特别地，$\\lambda\\neq\\underline 0$。$\\square$\n\n命题 SQ1.3：$\\lambda$ 不存在最大元。\n\n任取 $x\\in\\lambda$。根据并集的定义：\n\n$$x\\in\\bigcup A\n\\implies\n\\exists n\\in\\mathbb N,\\quad x\\in a_n.$$\n\n根据后继运算的定义：\n\n$$a_n\\in a_{n+1}.$$\n\n又由于 $a_{n+1}\\in A$，可得：\n\n$$a_n\\in\\bigcup A=\\lambda.$$\n\n因此：\n\n$$x\\in a_n\\land a_n\\in\\lambda.$$\n\n所以：\n\n$$\\forall x\\in\\lambda,\\\n\\exists y\\in\\lambda,\\quad x\\in y.$$\n\n即 $\\lambda$ 不存在最大元。$\\square$\n\n综合以上三个命题：\n\n$$\\boxed{\n\\lambda\\in\\mathrm{Ord}\n\\land\n\\omega<_{\\mathrm{ord}}\\lambda\n\\land\n\\operatorname{Lim}(\\lambda).\n}$$\n\n我们成功构造了一个严格大于 $\\omega$ 的非零极限序数。"
+    },
+    {
+      "title": "3.3 这个极限序数究竟包含什么？",
+      "anchor": "这个极限序数究竟包含什么",
+      "text": "根据后继序数的定义，通过普通数学归纳可以得到：\n\n$$a_n=\\omega\\cup\\{a_k:k<n\\}.$$\n\n归纳起点为 $a_0=\\omega$；如果等式对 $n$ 成立，则\n\n$$\\begin{aligned}\na_{n+1}\n&=a_n\\cup\\{a_n\\}\\\\\n&=\\omega\\cup\\{a_k:k<n\\}\\cup\\{a_n\\}\\\\\n&=\\omega\\cup\\{a_k:k<n+1\\}.\n\\end{aligned}$$\n\n因此：\n\n$$\\lambda\n=\\omega\\cup\\{a_n:n\\in\\mathbb N\\}.$$\n\n这里，任意 $a_n$ 都属于 $a_{n+1}$，故属于 $\\lambda$；反过来，任取 $x\\in\\lambda$，必存在 $n$ 使得 $x\\in a_n$，故 $x\\in\\omega$ 或 $x=a_k$（某个 $k<n$）。又因为 $\\omega=a_0\\subseteq\\lambda$，两个包含关系均成立。\n\n直观地写成：\n\n$$\\lambda=\n\\{\n\\underline 0,\\underline 1,\\underline 2,\\ldots,\n\\omega,S(\\omega),S(S(\\omega)),\\ldots\n\\}.$$\n\n这里的省略号仅用于展示集合结构，其严格定义仍然是前面的并集构造。\n\n事实上，$\\lambda$ 是严格大于 $\\omega$ 的最小极限序数。这是下一节更一般的结论的一个特例。"
+    },
+    {
+      "title": "4. 推广：任意序数之后的最小极限序数",
+      "anchor": "推广任意序数之后的最小极限序数",
+      "text": "上述构造并不依赖于初始序数必须是 $\\omega$。\n\n定义 SQ1.2. 对于任意序数 $\\alpha$，定义：\n\n$$\\begin{cases}\na_0=\\alpha,\\\\\na_{n+1}=S(a_n).\n\\end{cases}$$\n\n并令：\n\n$$\\boxed{\nL(\\alpha)=\\bigcup_{n\\in\\mathbb N}a_n.\n}$$\n\n定理 SQ1.2. $L(\\alpha)$ 是严格大于 $\\alpha$ 的最小非零极限序数。\n\n证明。 将上一节证明中的初始序数 $\\omega$ 替换为任意序数 $\\alpha$，立即得到：\n\n$$L(\\alpha)\\in\\mathrm{Ord},$$\n\n$$\\alpha<_{\\mathrm{ord}}L(\\alpha),$$\n\n以及：\n\n$$\\operatorname{Lim}(L(\\alpha)).$$\n\n下面证明最小性。\n\n设 $\\mu$ 是任意满足\n\n$$\\alpha<_{\\mathrm{ord}}\\mu$$\n\n的非零极限序数。\n\n通过普通数学归纳证明：\n\n$$\\forall n\\in\\mathbb N,\\quad\na_n<_{\\mathrm{ord}}\\mu.$$\n\n当 $n=0$ 时：\n\n$$a_0=\\alpha<_{\\mathrm{ord}}\\mu.$$\n\n假设 $a_n<_{\\mathrm{ord}}\\mu$。\n\n由于 $S(a_n)$ 是严格大于 $a_n$ 的最小序数，因此：\n\n$$S(a_n)\\leq_{\\mathrm{ord}}\\mu.$$\n\n但 $\\mu$ 不是后继序数，所以：\n\n$$S(a_n)\\neq\\mu.$$\n\n因此：\n\n$$a_{n+1}=S(a_n)<_{\\mathrm{ord}}\\mu.$$\n\n归纳完成。\n\n于是 $\\mu$ 是集合 $\\{a_n:n\\in\\mathbb N\\}$ 的一个上界。根据上确界的最小性：\n\n$$L(\\alpha)\n=\\sup_{n\\in\\mathbb N}a_n\n\\leq_{\\mathrm{ord}}\\mu.$$\n\n所以 $L(\\alpha)$ 是严格大于 $\\alpha$ 的最小非零极限序数。$\\square$\n\n特别地，由最小性及 $\\omega$ 是最小非零极限序数可知：\n\n$$L(\\underline 0)=\\omega,$$\n\n而 $L(\\omega)$ 就是第二小的非零极限序数。"
+    },
+    {
+      "title": "5. 推论",
+      "anchor": "推论",
+      "text": "由定理 SQ1.2，可以立即得到以下结论。\n\n推论 SQ1.1：不存在最大的非零极限序数。\n\n对于任意非零极限序数 $\\lambda$，总可以构造严格大于它的非零极限序数 $L(\\lambda)$。\n\n推论 SQ1.2：非零极限序数在 $\\mathrm{Ord}$ 中无界。\n\n$$\\forall\\alpha\\in\\mathrm{Ord},\\\n\\exists\\lambda\\in\\mathrm{Ord},\\quad\n\\operatorname{Lim}(\\lambda)\n\\land\n\\alpha<_{\\mathrm{ord}}\\lambda.$$\n\n推论 SQ1.3：所有非零极限序数构成一个真类。\n\n假设所有非零极限序数组成一个集合 $B$。\n\n根据序数并集定理：\n\n$$\\theta=\\bigcup B$$\n\n是一个序数，且是 $B$ 的上确界。\n\n然而，根据定理 SQ1.2，存在非零极限序数 $L(\\theta)$，满足：\n\n$$\\theta<_{\\mathrm{ord}}L(\\theta).$$\n\n按照 $B$ 的定义：\n\n$$L(\\theta)\\in B.$$\n\n这与 $\\theta$ 是 $B$ 的上界矛盾。\n\n因此，全体非零极限序数不能构成集合。$\\square$"
+    },
+    {
+      "title": "6. 与序数算术的联系",
+      "anchor": "与序数算术的联系",
+      "text": "本节仅为后续序数算术的前瞻，不参与此前的任何证明。\n\n在后续定义序数加法之后，根据其递归规则，通过普通数学归纳可以得到：\n\n$$a_n=\\alpha+_{\\mathrm{ord}}\\underline n.$$\n\n因此：\n\n$$\\begin{aligned}\nL(\\alpha)\n&=\\sup_{n\\in\\mathbb N}a_n\\\\\n&=\\sup_{n\\in\\mathbb N}\n(\\alpha+_{\\mathrm{ord}}\\underline n)\\\\\n&=\\alpha+_{\\mathrm{ord}}\\omega.\n\\end{aligned}$$\n\n特别地，第二小的非零极限序数可以表示为：\n\n$$L(\\omega)=\\omega+_{\\mathrm{ord}}\\omega.$$\n\n但需要强调的是，序数加法在这里仅仅为已经构造出的序数提供了一种更简洁的表达方式，而不是这些序数存在的前提。"
+    },
+    {
+      "title": "7. 总结",
+      "anchor": "总结",
+      "text": "本篇在不依赖序数算术与超限递归定理的情况下，建立了以下结论：\n\n• 序数是后继序数，当且仅当它存在最大元。\n• 非零极限序数恰好是非空且不存在最大元的序数。\n• 通过有限次后继运算与集合并集，可以构造严格大于任意给定序数的最小极限序数。\n• 非零极限序数在整个序数真类中无界。\n• 全体非零极限序数构成真类。\n\n这些结论填补了从具体的最小无限序数 $\\omega$ 过渡到一般极限序数理论之间的知识缺口。\n\n序数的存在性来自集合论公理与集合构造，而超限递归定理则允许我们在这些已经存在的序数上定义新的类函数。两者应当在逻辑上明确区分。"
+    }
+  ]
+}
