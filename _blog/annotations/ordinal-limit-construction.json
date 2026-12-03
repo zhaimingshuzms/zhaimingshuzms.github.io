@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "14f3134b-5906-4599-bb40-276767094371",
+      "anchor": {
+        "block": "b-1c4c3a85",
+        "kind": "text",
+        "quote": "$\\lambda$ 不存在最大元",
+        "prefix": "命题 SQ1.3：",
+        "suffix": "。",
+        "start": 9
+      },
+      "body": "找一个中间商"
+    },
+    {
+      "id": "29df1960-56a4-4aac-af73-c2deef219a42",
+      "anchor": {
+        "block": "b-67c018a1",
+        "kind": "math",
+        "quote": "\n\\lambda=\n\\{\n\\underline 0,\\underline 1,\\underline 2,\\ldots,\n\\omega,S(\\omega),S(S(\\omega)),\\ldots\n\\}.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "很直观了，好东西"
+    },
+    {
+      "id": "65a7c550-5673-4049-9007-ebb734928fe9",
+      "anchor": {
+        "block": "b-bb1303d1",
+        "kind": "math",
+        "quote": "\na_n=\\omega\\cup\\{a_k:k<n\\}.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "这里$k$从$0$开始，$a_0=\\omega$"
+    },
+    {
+      "id": "6ecaa8ba-ba22-4a4b-8158-74f678ee9239",
+      "anchor": {
+        "block": "b-a21990bc",
+        "kind": "text",
+        "quote": "普通数学归纳原理",
+        "prefix": "根据后继序数定理及",
+        "suffix": "：",
+        "start": 9
+      },
+      "body": "自然数上直接用普通数学归纳法"
+    },
+    {
+      "id": "96039636-b562-4768-a9a3-f8a71072ee49",
+      "anchor": {
+        "block": "b-465da0ca",
+        "kind": "text",
+        "quote": "在尚未定义序数加法、乘法以及超限递归的情况下，我们能否直接构造严格大于 $\\omega$ 的极限序数？",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "非常有价值的问题，有助于理解非零极限序数"
+    },
+    {
+      "id": "03d7791a-b588-4578-9ee0-9fd3eaa06ee3",
+      "anchor": {
+        "block": "b-1d13aea3",
+        "kind": "math",
+        "quote": "\n\\forall\\alpha\\in\\mathrm{Ord},\\\n\\exists\\lambda\\in\\mathrm{Ord},\\quad\n\\operatorname{Lim}(\\lambda)\n\\land\n\\alpha<_{\\mathrm{ord}}\\lambda.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "这里$Lim(\\lambda)$表示$\\lambda$是极限序数"
+    }
+  ]
+}
