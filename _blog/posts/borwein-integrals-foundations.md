@@ -257,7 +257,7 @@ $$
 
 <figure>
   <img src="/assets/blog/borwein/damped-sinc-family.svg" alt="阻尼 sinc 函数族 e 的负 t x 次方乘以 sinc x 的图像，对比 t 等于零、零点二和零点五时振荡尾部的衰减速度。" loading="lazy" decoding="async">
-  <figcaption>图 3. 阻尼参数对振荡尾部的影响。青色曲线对应 t = 0，紫色与橙色曲线分别对应 t = 0.2 和 t = 0.5；$t$ 越大，指数阻尼越强，尾部衰减越快。</figcaption>
+  <figcaption>图 3. 阻尼参数对振荡尾部的影响。青色曲线对应 t = 0，紫色与橙色曲线分别对应 t = 0.2 和 t = 0.5；t 越大，指数阻尼越强，尾部衰减越快。</figcaption>
 </figure>
 
 ### 3.1 为什么可以对参数求导？
