@@ -69,10 +69,7 @@ $$
 
 因此，sinc 在原点附近有界，在无穷远处则以至多 $1/|x|$ 的量级衰减。它并不单调趋于零，而是在振荡的同时逐渐减小振幅。
 
-<figure>
-  <img src="/assets/blog/borwein/sinc-function.svg" alt="sinc 函数在负二十到正二十之间的图像，展示其偶对称性、原点处的连续延拓以及振荡衰减的尾部。" loading="lazy" decoding="async">
-  <figcaption>图 1. sinc 函数的图像。它在原点处连续取值为 1，关于纵轴对称，并在两侧振荡衰减；虚线给出 min(1, 1/|x|) 的振幅包络。</figcaption>
-</figure>
+![图 1. sinc 函数的图像。它在原点处连续取值为 1，关于纵轴对称，并在两侧振荡衰减；虚线给出 min(1, 1/|x|) 的振幅包络。](/assets/blog/borwein/sinc-function.svg){loading=lazy decoding=async}
 
 ### 1.3 Borwein 积分族
 
@@ -226,10 +223,7 @@ $$
 
 这里的关键是振荡带来的正负抵消。取绝对值后，抵消消失，积分便发散。
 
-<figure>
-  <img src="/assets/blog/borwein/dirichlet-signed-area.svg" alt="从零到六倍圆周率的 sinc 函数图像，曲线与横轴之间的正区域以青绿色填充，负区域以紫色填充。" loading="lazy" decoding="async">
-  <figcaption>图 2. Dirichlet 积分的带符号面积示意。横轴上方的区间贡献正值，下方的区间贡献负值；原积分依赖振荡抵消，而绝对值积分会把两类贡献都变成正值。</figcaption>
-</figure>
+![图 2. Dirichlet 积分的带符号面积示意。横轴上方的区间贡献正值，下方的区间贡献负值；原积分依赖振荡抵消，而绝对值积分会把两类贡献都变成正值。](/assets/blog/borwein/dirichlet-signed-area.svg){loading=lazy decoding=async}
 
 ## 3. Dirichlet 积分的计算：引入阻尼参数
 
@@ -255,10 +249,7 @@ $$
 
 所以对每个 $t>0$，$F(t)$ 都是绝对收敛的。
 
-<figure>
-  <img src="/assets/blog/borwein/damped-sinc-family.svg" alt="阻尼 sinc 函数族 e 的负 t x 次方乘以 sinc x 的图像，对比 t 等于零、零点二和零点五时振荡尾部的衰减速度。" loading="lazy" decoding="async">
-  <figcaption>图 3. 阻尼参数对振荡尾部的影响。青色曲线对应 t = 0，紫色与橙色曲线分别对应 t = 0.2 和 t = 0.5；t 越大，指数阻尼越强，尾部衰减越快。</figcaption>
-</figure>
+![图 3. 阻尼 sinc 函数族的图像。比较 t = 0、t = 0.2 和 t = 0.5 时的振荡尾部；t 越大，指数阻尼越强，尾部衰减越快。](/assets/blog/borwein/damped-sinc-family.svg){loading=lazy decoding=async}
 
 ### 3.1 为什么可以对参数求导？
 
