@@ -57,7 +57,32 @@
     {
       "title": "3.1 为什么可以对参数求导？",
       "anchor": "为什么可以对参数求导",
-      "text": "我们希望证明\n\n$$F'(t)=\n-\\int_0^\\infty e^{-tx}\\sin x\\,\\mathrm dx.$$\n\n这一步不能仅凭形式运算完成。下面给出一个适用于本例的严格论证。\n\n令\n\n$$f(t,x)=\n\\begin{cases}\ne^{-tx}\\dfrac{\\sin x}{x},&x>0,\\\\[4pt]\n1,&x=0.\n\\end{cases}$$\n\n则\n\n$$\\frac{\\partial f}{\\partial t}(t,x)\n=-e^{-tx}\\sin x.$$\n\n固定任意 $t_0>0$，取 $|h|<t_0/2$，定义差商\n\n$$Q_h(x)=\n\\frac{f(t_0+h,x)-f(t_0,x)}h.$$\n\n由关于参数 $t$ 的微积分基本定理，\n\n$$Q_h(x)=\n\\frac1h\\int_{t_0}^{t_0+h}\n\\frac{\\partial f}{\\partial s}(s,x)\\,\\mathrm ds.$$\n\n在积分路径上的每个 $s$ 都满足 $s\\geq t_0/2$，于是\n\n$$\\boxed{\n|Q_h(x)|\\leq e^{-t_0x/2}.\n}$$\n\n右侧是与 $h$ 无关的可积函数：\n\n$$\\int_0^\\infty e^{-t_0x/2}\\,\\mathrm dx\n=\\frac2{t_0}<\\infty.$$\n\n为了看清这个控制条件如何发挥作用，可以把积分区间拆成有限部分与尾部。\n\n• 在任意固定的有限区间 $[0,R]$ 上，$\\partial_t f$ 连续，因而在紧集上一致连续。由差商的积分表达式，$Q_h$ 当 $h\\to0$ 时一致收敛到 $\\partial_t f(t_0,\\cdot)$，所以可以在该有限区间上交换极限与积分。\n• 在尾部 $[R,\\infty)$ 上，差商积分满足\n\n$$\\int_R^\\infty |Q_h(x)|\\,\\mathrm dx\n\\leq\\frac2{t_0}e^{-t_0R/2}.$$\n\n同时，\n\n$$\\int_R^\\infty\n\\left|\\frac{\\partial f}{\\partial t}(t_0,x)\\right|\n\\,\\mathrm dx\n\\leq\\frac1{t_0}e^{-t_0R}.$$\n\n两项都可以通过增大 $R$ 而一致地变小，与 $h$ 无关。\n\n因此，先控制尾部，再在有限区间上取极限，就能严格得到\n\n$$\\begin{aligned}\nF'(t_0)\n&=\\lim_{h\\to0}\\int_0^\\infty Q_h(x)\\,\\mathrm dx\\\\\n&=\\int_0^\\infty\n\\lim_{h\\to0}Q_h(x)\\,\\mathrm dx\\\\\n&=-\\int_0^\\infty e^{-t_0x}\\sin x\\,\\mathrm dx.\n\\end{aligned}$$\n\n由于 $t_0>0$ 任意，所需等式对所有 $t>0$ 成立。\n\n这就是参数积分法在本例中的依据。测度论中的控制收敛定理（Dominated Convergence Theorem）可以把这种“统一控制尾部、在有限区间取极限”的论证抽象成一个通用定理。"
+      "text": "我们希望证明\n\n$$F'(t)=-\\int_0^\\infty e^{-tx}\\sin x\\,\\mathrm dx,\\qquad t>0.$$\n\n这一节真正要解决的不是偏导数如何计算，而是为什么可以交换求导与积分。下面从导数和广义积分的定义出发，直接估计误差，不需要预先使用勒贝格积分或控制收敛定理。"
+    },
+    {
+      "title": "3.1.1 从导数定义出发",
+      "anchor": "从导数定义出发",
+      "text": "令\n\n$$f(t,x)=e^{-tx}\\operatorname{sinc}(x),\\qquad\nF(t)=\\int_0^\\infty f(t,x)\\,\\mathrm dx.$$\n\n其中 $f$ 是二元函数，而 $F$ 是对 $x$ 积分后得到的关于 $t$ 的一元函数。固定任意 $t_0>0$，取非零增量 $h$，且 $t_0+h>0$。\n\n由导数定义及积分的线性性质（此处两个积分均绝对收敛），有\n\n$$\\begin{aligned}\nF'(t_0)\n&=\\lim_{h\\to0}\\frac{F(t_0+h)-F(t_0)}h\\\\\n&=\\lim_{h\\to0}\\int_0^\\infty\n\\frac{f(t_0+h,x)-f(t_0,x)}h\\,\\mathrm dx,\n\\end{aligned}$$\n\n前提是该极限存在。定义差商函数\n\n$$Q_h(x):=\\frac{f(t_0+h,x)-f(t_0,x)}h.$$\n\n对每个固定的 $x\\geq0$，由偏导数的定义，\n\n$$\\lim_{h\\to0}Q_h(x)\n=\\partial_t f(t_0,x)\n=-e^{-t_0x}\\sin x.$$\n\n当 $x=0$ 时，$f(t,0)=1$，两侧均为零。现在的问题是：能否把上述逐点极限移入积分号？\n\n$$\\lim_{h\\to0}\\int_0^\\infty Q_h(x)\\,\\mathrm dx\n\\stackrel{?}{=}\n\\int_0^\\infty\\lim_{h\\to0}Q_h(x)\\,\\mathrm dx.$$"
+    },
+    {
+      "title": "3.1.2 为什么逐点收敛还不够？",
+      "anchor": "为什么逐点收敛还不够",
+      "text": "考虑一列定义在 $[0,\\infty)$ 上的函数：\n\n$$g_n(x)=\n\\begin{cases}\n1,&n\\leq x\\leq n+1,\\\\\n0,&\\text{其他情况},\n\\end{cases}\n\\qquad n=1,2,\\ldots$$\n\n对任意固定的 $x$，当 $n$ 足够大时，$g_n(x)=0$，因此 $g_n(x)\\to0$。但是每个函数的非零部分都是宽度为 $1$、高度为 $1$ 的矩形，所以\n\n$$\\int_0^\\infty g_n(x)\\,\\mathrm dx=1.$$\n\n由此得到\n\n$$\\lim_{n\\to\\infty}\\int_0^\\infty g_n(x)\\,\\mathrm dx\n=1\\ne0\n=\\int_0^\\infty\\lim_{n\\to\\infty}g_n(x)\\,\\mathrm dx.$$\n\n矩形不断向右移动，每个固定位置最终都看不到它，但整个无穷区间上的积分始终为 $1$。这说明逐点收敛并不保证积分收敛。\n\n因此，对于 $Q_h$，我们还需要控制整个积分区间上的误差，而不只是每一个固定点上的误差。"
+    },
+    {
+      "title": "3.1.3 将差商改写为导数的平均值",
+      "anchor": "将差商改写为导数的平均值",
+      "text": "固定 $x$，把 $f(t,x)$ 看作关于 $t$ 的一元函数。由微积分基本定理，\n\n$$f(t_0+h,x)-f(t_0,x)\n=\\int_{t_0}^{t_0+h}\\partial_t f(s,x)\\,\\mathrm ds.$$\n\n除以 $h$，再作变量替换 $s=t_0+\\theta h$，得到\n\n$$\\begin{aligned}\nQ_h(x)\n&=\\frac1h\\int_{t_0}^{t_0+h}\\partial_t f(s,x)\\,\\mathrm ds\\\\\n&=\\int_0^1\\partial_t f(t_0+\\theta h,x)\\,\\mathrm d\\theta\\\\\n&=-\\sin x\\int_0^1e^{-(t_0+\\theta h)x}\\,\\mathrm d\\theta.\n\\end{aligned}$$\n\n这一表达式对正负 $h$ 都成立。它表明差商是参数区间内导数的平均值，而不是某个固定位置的导数。\n\n为了统一控制所有足够小的增量，我们限制\n\n$$0<|h|<\\frac{t_0}{2}.$$\n\n那么对任意 $\\theta\\in[0,1]$，\n\n$$t_0+\\theta h\\geq t_0-|h|>\\frac{t_0}{2}.$$\n\n因为 $x\\geq0$，所以\n\n$$e^{-(t_0+\\theta h)x}\\leq e^{-t_0x/2}.$$\n\n再由 $|\\sin x|\\leq1$，有\n\n$$\\begin{aligned}\n|Q_h(x)|\n&\\leq\\int_0^1 e^{-(t_0+\\theta h)x}\\,\\mathrm d\\theta\\\\\n&\\leq\\int_0^1 e^{-t_0x/2}\\,\\mathrm d\\theta\\\\\n&=e^{-t_0x/2}.\n\\end{aligned}$$\n\n因此我们找到一个与 $h$ 无关的统一控制函数：\n\n$$G(x)=e^{-t_0x/2},\\qquad\n\\int_0^\\infty G(x)\\,\\mathrm dx=\\frac2{t_0}<\\infty.$$\n\n这里的关键是 $t_0$ 固定为正数，允许变化的只有 $h$。无论 $h$ 如何趋于零，所有差商都受同一个可积函数控制。\n\n在测度论中，上述逐点收敛与统一可积控制已经足以应用控制收敛定理。不过本例还可以利用二阶导数直接给出更明确的误差估计。"
+    },
+    {
+      "title": "3.1.4 直接估计差商与偏导数的误差",
+      "anchor": "直接估计差商与偏导数的误差",
+      "text": "记\n\n$$q(x):=\\partial_t f(t_0,x)=-e^{-t_0x}\\sin x.$$\n\n我们希望证明 $\\int_0^\\infty Q_h(x)\\,\\mathrm dx$ 趋于 $\\int_0^\\infty q(x)\\,\\mathrm dx$。根据积分的三角不等式，只需证明\n\n$$\\lim_{h\\to0}\\int_0^\\infty |Q_h(x)-q(x)|\\,\\mathrm dx=0.$$\n\n利用上一小节得到的平均值表达式，\n\n$$Q_h(x)-q(x)\n=\\int_0^1\n\\bigl[\\partial_t f(t_0+\\theta h,x)\n-\\partial_t f(t_0,x)\\bigr]\\,\\mathrm d\\theta.$$\n\n再次对参数求偏导：\n\n$$\\partial_t^2 f(t,x)=xe^{-tx}\\sin x.$$\n\n对任意位于 $t_0$ 和 $t_0+\\theta h$ 之间的参数 $s$，仍有 $s\\geq t_0/2$，因此\n\n$$|\\partial_t^2 f(s,x)|\\leq xe^{-t_0x/2}.$$\n\n由中值定理，\n\n$$\\left|\\partial_t f(t_0+\\theta h,x)\n-\\partial_t f(t_0,x)\\right|\n\\leq\\theta|h|xe^{-t_0x/2}.$$\n\n当 $\\theta=0$ 时该不等式也显然成立。将此估计代入差商的积分表达式，得到\n\n$$\\begin{aligned}\n|Q_h(x)-q(x)|\n&\\leq |h|xe^{-t_0x/2}\n\\int_0^1\\theta\\,\\mathrm d\\theta\\\\\n&=\\frac{|h|}{2}xe^{-t_0x/2}.\n\\end{aligned}$$\n\n这个不等式对所有 $x\\geq0$ 和 $0<|h|<t_0/2$ 同时成立。与单纯的逐点收敛相比，我们现在有了一个可以对整个无穷区间积分的误差上界。"
+    },
+    {
+      "title": "3.1.5 对误差积分并取极限",
+      "anchor": "对误差积分并取极限",
+      "text": "两边关于 $x$ 积分：\n\n$$\\int_0^\\infty |Q_h(x)-q(x)|\\,\\mathrm dx\n\\leq\\frac{|h|}{2}\\int_0^\\infty xe^{-t_0x/2}\\,\\mathrm dx.$$\n\n右侧的辅助积分可以在有限区间上分部积分后取极限。令 $a=t_0/2>0$，则\n\n$$\\begin{aligned}\n\\int_0^\\infty xe^{-ax}\\,\\mathrm dx\n&=\\left[-\\frac{xe^{-ax}}a\\right]_0^\\infty\n+\\frac1a\\int_0^\\infty e^{-ax}\\,\\mathrm dx\\\\\n&=\\frac1{a^2}=\\frac4{t_0^2}.\n\\end{aligned}$$\n\n因此，\n\n$$\\boxed{\n\\int_0^\\infty |Q_h(x)-q(x)|\\,\\mathrm dx\n\\leq\\frac{2|h|}{t_0^2}.\n}$$\n\n由于 $t_0>0$ 固定，右侧随 $h\\to0$ 趋于零。结合积分的线性性质与三角不等式，\n\n$$\\begin{aligned}\n\\left|\\frac{F(t_0+h)-F(t_0)}h\n-\\int_0^\\infty q(x)\\,\\mathrm dx\\right|\n&=\\left|\\int_0^\\infty (Q_h(x)-q(x))\\,\\mathrm dx\\right|\\\\\n&\\leq\\frac{2|h|}{t_0^2}\\to0.\n\\end{aligned}$$\n\n这就证明了导数确实存在，并且\n\n$$\\boxed{\nF'(t_0)=\\int_0^\\infty\\partial_t f(t_0,x)\\,\\mathrm dx\n=-\\int_0^\\infty e^{-t_0x}\\sin x\\,\\mathrm dx.\n}$$\n\n由于 $t_0>0$ 任意，等式对所有 $t>0$ 成立。证毕。\n\n证明的核心： 从导数定义得到差商，逐点求极限并不足以交换求导与积分；真正保证交换合法的是整个积分区间上的误差趋于零。在本例中，我们甚至得到明确的误差上界 $2|h|/t_0^2$。\n\n注意，该证明不适用于 $t_0=0$。此时指数控制函数不再可积，误差上界也失去意义。因此，第 3.4 节去除阻尼参数时仍需要单独的证明。"
     },
     {
       "title": "3.2 用分部积分计算辅助积分",
