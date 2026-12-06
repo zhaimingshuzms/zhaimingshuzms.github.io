@@ -69,447 +69,447 @@
 <h2 id="sinc-函数与研究对象">1. sinc 函数与研究对象</h2>
 <h3 id="定义与连续延拓">1.1 定义与连续延拓</h3>
 <p>定义 sinc 函数：</p>
-<p><span class="math display">$$
-\\operatorname{sinc}(x)=
-\\begin{cases}
-\\dfrac{\\sin x}{x},&amp;x\\ne 0,\\\\[6pt]
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mfrac displaystyle="true"><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{sinc}(x)=
+\begin{cases}
+\dfrac{\sin x}{x},&amp;x\ne 0,\\[6pt]
 1,&amp;x=0.
-\\end{cases}
-$$</span></p>
-<p>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> 处，分式 <span class="math inline">$\\sin x/x$</span> 原本没有定义，但由基本极限</p>
-<p><span class="math display">$$
-\\lim_{x\\to0}\\frac{\\sin x}{x}=1
-$$</span></p>
-<p>可知，将 <span class="math inline">$\\operatorname{sinc}(0)$</span> 定义为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>，恰好使 sinc 函数在整个实数轴上连续。这是对原函数在一个可去间断点处作连续延拓。</p>
+\end{cases}
+</annotation></semantics></math></p>
+<p>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> 处，分式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x/x</annotation></semantics></math> 原本没有定义，但由基本极限</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
+\lim_{x\to0}\frac{\sin x}{x}=1
+</annotation></semantics></math></p>
+<p>可知，将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{sinc}(0)</annotation></semantics></math> 定义为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>，恰好使 sinc 函数在整个实数轴上连续。这是对原函数在一个可去间断点处作连续延拓。</p>
 <h3 id="基本性质">1.2 基本性质</h3>
 <p>首先，sinc 是偶函数：</p>
-<p><span class="math display">$$
-\\operatorname{sinc}(-x)
-=\\frac{\\sin(-x)}{-x}
-=\\operatorname{sinc}(x).
-$$</span></p>
-<p>其次，由 <span class="math inline">$|\\sin x|\\leq |x|$</span>，得到</p>
-<p><span class="math display">$$
-|\\operatorname{sinc}(x)|\\leq 1.
-$$</span></p>
-<p>而由 <span class="math inline">$|\\sin x|\\leq1$</span>，对 <span class="math inline">$x\\ne0$</span> 有</p>
-<p><span class="math display">$$
-|\\operatorname{sinc}(x)|\\leq\\frac1{|x|}.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{sinc}(-x)
+=\frac{\sin(-x)}{-x}
+=\operatorname{sinc}(x).
+</annotation></semantics></math></p>
+<p>其次，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|\sin x|\leq |x|</annotation></semantics></math>，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|\operatorname{sinc}(x)|\leq 1.
+</annotation></semantics></math></p>
+<p>而由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\sin x|\leq1</annotation></semantics></math>，对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math> 有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|\operatorname{sinc}(x)|\leq\frac1{|x|}.
+</annotation></semantics></math></p>
 <p>合并可写成</p>
-<p><span class="math display">$$
-\\boxed{
-|\\operatorname{sinc}(x)|
-\\leq \\min\\left(1,\\frac1{|x|}\\right)
-\\quad (x\\ne0).
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>≠</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+|\operatorname{sinc}(x)|
+\leq \min\left(1,\frac1{|x|}\right)
+\quad (x\ne0).
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>因此，sinc 在原点附近有界，在无穷远处则以至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">1/|x|</annotation></semantics></math> 的量级衰减。它并不单调趋于零，而是在振荡的同时逐渐减小振幅。</p>
 <h3 id="borwein-积分族">1.3 Borwein 积分族</h3>
 <p>对非负整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，定义</p>
-<p><span class="math display">$$
-\\boxed{
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
 I_n=
-\\int_0^\\infty
-\\prod_{k=0}^{n}
-\\operatorname{sinc}\\left(\\frac{x}{2k+1}\\right)
-\\,\\mathrm dx.
+\int_0^\infty
+\prod_{k=0}^{n}
+\operatorname{sinc}\left(\frac{x}{2k+1}\right)
+\,\mathrm dx.
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>展开前几项：</p>
-<p><span class="math display">$$
-\\begin{aligned}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>I</mi><mn>0</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>I</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>I</mi><mn>2</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mn>5</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
 I_0
-&amp;=\\int_0^\\infty\\operatorname{sinc}(x)\\,\\mathrm dx,\\\\
+&amp;=\int_0^\infty\operatorname{sinc}(x)\,\mathrm dx,\\
 I_1
-&amp;=\\int_0^\\infty
-\\operatorname{sinc}(x)
-\\operatorname{sinc}\\left(\\frac{x}{3}\\right)\\,\\mathrm dx,\\\\
+&amp;=\int_0^\infty
+\operatorname{sinc}(x)
+\operatorname{sinc}\left(\frac{x}{3}\right)\,\mathrm dx,\\
 I_2
-&amp;=\\int_0^\\infty
-\\operatorname{sinc}(x)
-\\operatorname{sinc}\\left(\\frac{x}{3}\\right)
-\\operatorname{sinc}\\left(\\frac{x}{5}\\right)\\,\\mathrm dx.
-\\end{aligned}
-$$</span></p>
-<p>这里 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 表示乘积中除首项外又加入了多少层因子：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>n</mi></msub><annotation encoding="application/x-tex">I_n</annotation></semantics></math> 一共有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> 个 sinc 因子，分母依次为 <span class="math inline">$1,3,5,\\ldots,2n+1$</span>。</p>
+&amp;=\int_0^\infty
+\operatorname{sinc}(x)
+\operatorname{sinc}\left(\frac{x}{3}\right)
+\operatorname{sinc}\left(\frac{x}{5}\right)\,\mathrm dx.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这里 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 表示乘积中除首项外又加入了多少层因子：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>n</mi></msub><annotation encoding="application/x-tex">I_n</annotation></semantics></math> 一共有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> 个 sinc 因子，分母依次为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,3,5,\ldots,2n+1</annotation></semantics></math>。</p>
 <h2 id="广义积分与收敛">2. 广义积分与收敛</h2>
 <h3 id="无穷区间积分的定义">2.1 无穷区间积分的定义</h3>
 <p>黎曼积分首先定义在有限区间上。对无穷区间，我们使用广义积分（improper integral）：</p>
-<p><span class="math display">$$
-\\int_a^\\infty f(x)\\,\\mathrm dx
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>∞</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>:=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><msubsup><mo>∫</mo><mi>a</mi><mi>R</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\int_a^\infty f(x)\,\mathrm dx
 :=
-\\lim_{R\\to\\infty}
-\\int_a^R f(x)\\,\\mathrm dx,
-$$</span></p>
+\lim_{R\to\infty}
+\int_a^R f(x)\,\mathrm dx,
+</annotation></semantics></math></p>
 <p>前提是右侧极限存在且有限。</p>
 <p>等价地，广义积分收敛的 Cauchy 准则是：</p>
-<p><span class="math display">$$
-\\forall\\varepsilon&gt;0,\\ \\exists R&gt; a,\\
-\\forall T&gt;S\\geq R,\\quad
-\\left|\\int_S^T f(x)\\,\\mathrm dx\\right|&lt;\\varepsilon.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∃</mo><mi>R</mi><mo>&gt;</mo><mi>a</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>T</mi><mo>&gt;</mo><mi>S</mi><mo>≥</mo><mi>R</mi><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mo>∫</mo><mi>S</mi><mi>T</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\forall\varepsilon&gt;0,\ \exists R&gt; a,\ 
+\forall T&gt;S\geq R,\quad
+\left|\int_S^T f(x)\,\mathrm dx\right|&lt;\varepsilon.
+</annotation></semantics></math></p>
 <p>这个条件强调的是：无论尾部区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[S,T]</annotation></semantics></math> 如何选取，只要它整体位于足够远的地方，尾部积分就必须足够小。</p>
 <h3 id="dirichlet-积分的收敛性">2.2 Dirichlet 积分的收敛性</h3>
 <p>我们先研究最简单的一项：</p>
-<p><span class="math display">$$
-D=\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx.
-$$</span></p>
-<p>对任意 <span class="math inline">$T&gt;R\\geq1$</span>，在有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[R,T]</annotation></semantics></math> 上分部积分：</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\int_R^T\\frac{\\sin x}{x}\\,\\mathrm dx
-&amp;=\\left[-\\frac{\\cos x}{x}\\right]_R^T
--\\int_R^T\\frac{\\cos x}{x^2}\\,\\mathrm dx.
-\\end{aligned}
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\int_0^\infty\frac{\sin x}{x}\,\mathrm dx.
+</annotation></semantics></math></p>
+<p>对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mi>R</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T&gt;R\geq1</annotation></semantics></math>，在有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[R,T]</annotation></semantics></math> 上分部积分：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mfrac><mrow><mo>cos</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mi>R</mi><mi>T</mi></msubsup><mo>−</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><mfrac><mrow><mo>cos</mo><mi>x</mi></mrow><msup><mi>x</mi><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\int_R^T\frac{\sin x}{x}\,\mathrm dx
+&amp;=\left[-\frac{\cos x}{x}\right]_R^T
+-\int_R^T\frac{\cos x}{x^2}\,\mathrm dx.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>因此</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\left|\\int_R^T\\frac{\\sin x}{x}\\,\\mathrm dx\\right|
-&amp;\\leq\\frac1T+\\frac1R
-+\\int_R^T\\frac1{x^2}\\,\\mathrm dx\\\\
-&amp;=\\frac1T+\\frac1R+
-\\left(\\frac1R-\\frac1T\\right)\\\\
-&amp;=\\frac2R.
-\\end{aligned}
-$$</span></p>
-<p>右侧与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 无关，并且当 <span class="math inline">$R\\to\\infty$</span> 时趋于零。因此满足广义积分的 Cauchy 收敛准则：</p>
-<p><span class="math display">$$
-\\boxed{
-\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx
-\\text{ 收敛。}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>+</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>2</mn><mi>R</mi></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\left|\int_R^T\frac{\sin x}{x}\,\mathrm dx\right|
+&amp;\leq\frac1T+\frac1R
++\int_R^T\frac1{x^2}\,\mathrm dx\\
+&amp;=\frac1T+\frac1R+
+\left(\frac1R-\frac1T\right)\\
+&amp;=\frac2R.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>右侧与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 无关，并且当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">R\to\infty</annotation></semantics></math> 时趋于零。因此满足广义积分的 Cauchy 收敛准则：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 收敛。</mtext></mrow></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\int_0^\infty\frac{\sin x}{x}\,\mathrm dx
+\text{ 收敛。}
 }
-$$</span></p>
-<p>这也是 Dirichlet 判别法在本例中的直接体现：<span class="math inline">$\\sin x$</span> 的原函数 <span class="math inline">$-\\cos x$</span> 有界，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1/x</annotation></semantics></math> 单调趋于零。</p>
+</annotation></semantics></math></p>
+<p>这也是 Dirichlet 判别法在本例中的直接体现：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> 的原函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-\cos x</annotation></semantics></math> 有界，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1/x</annotation></semantics></math> 单调趋于零。</p>
 <h3 id="它不是绝对收敛的">2.3 它不是绝对收敛的</h3>
 <p>收敛并不意味着绝对收敛。我们进一步考察</p>
-<p><span class="math display">$$
-\\int_0^\\infty\\frac{|\\sin x|}{x}\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^\infty\frac{|\sin x|}{x}\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>对每个正整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，在区间</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>m</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>m</mi><mi>π</mi><mo>+</mo><mfrac><mi>π</mi><mn>6</mn></mfrac><mo>,</mo><mspace width="0.167em"></mspace><mi>m</mi><mi>π</mi><mo>+</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
 A_m=
-\\left[m\\pi+\\frac\\pi6,\\,
-m\\pi+\\frac{5\\pi}6\\right]
-$$</span></p>
-<p>内有 <span class="math inline">$|\\sin x|\\geq1/2$</span>。又因为区间长度为 <span class="math inline">$2\\pi/3$</span>，且其中 <span class="math inline">$x\\leq(m+5/6)\\pi$</span>，所以</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\int_{A_m}\\frac{|\\sin x|}{x}\\,\\mathrm dx
-&amp;\\geq
-\\frac12\\cdot
-\\frac{2\\pi/3}{(m+5/6)\\pi}\\\\
-&amp;=\\frac1{3(m+5/6)}.
-\\end{aligned}
-$$</span></p>
+\left[m\pi+\frac\pi6,\,
+m\pi+\frac{5\pi}6\right]
+</annotation></semantics></math></p>
+<p>内有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|\sin x|\geq1/2</annotation></semantics></math>。又因为区间长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2\pi/3</annotation></semantics></math>，且其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">x\leq(m+5/6)\pi</annotation></semantics></math>，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mo>∫</mo><msub><mi>A</mi><mi>m</mi></msub></msub><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>≥</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>π</mi></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\int_{A_m}\frac{|\sin x|}{x}\,\mathrm dx
+&amp;\geq
+\frac12\cdot
+\frac{2\pi/3}{(m+5/6)\pi}\\
+&amp;=\frac1{3(m+5/6)}.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>这些区间两两不相交，故</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\int_0^\\infty\\frac{|\\sin x|}{x}\\,\\mathrm dx
-&amp;\\geq
-\\sum_{m=1}^\\infty
-\\frac1{3(m+5/6)}
-=\\infty.
-\\end{aligned}
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>≥</mo><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mfrac><mn>1</mn><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>∞</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\int_0^\infty\frac{|\sin x|}{x}\,\mathrm dx
+&amp;\geq
+\sum_{m=1}^\infty
+\frac1{3(m+5/6)}
+=\infty.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>因此</p>
-<p><span class="math display">$$
-\\boxed{
-\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx
-\\text{ 条件收敛，但不绝对收敛。}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 条件收敛，但不绝对收敛。</mtext></mrow></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\int_0^\infty\frac{\sin x}{x}\,\mathrm dx
+\text{ 条件收敛，但不绝对收敛。}
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>这里的关键是振荡带来的正负抵消。取绝对值后，抵消消失，积分便发散。</p>
 <h2 id="dirichlet-积分的计算引入阻尼参数">3. Dirichlet 积分的计算：引入阻尼参数</h2>
 <p>收敛性已经得到证明，但我们还没有计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 的值。直接处理振荡积分并不方便，因此引入一个正参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>，定义</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 F(t)=
-\\int_0^\\infty
-e^{-tx}\\frac{\\sin x}{x}\\,\\mathrm dx,
-\\qquad t&gt;0.
-$$</span></p>
-<p>因 <span class="math inline">$|\\sin x/x|\\leq1$</span>，有</p>
-<p><span class="math display">$$
-\\int_0^\\infty
-\\left|e^{-tx}\\frac{\\sin x}{x}\\right|
-\\,\\mathrm dx
-\\leq
-\\int_0^\\infty e^{-tx}\\,\\mathrm dx
-=\\frac1t.
-$$</span></p>
+\int_0^\infty
+e^{-tx}\frac{\sin x}{x}\,\mathrm dx,
+\qquad t&gt;0.
+</annotation></semantics></math></p>
+<p>因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>x</mi><mi>/</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\sin x/x|\leq1</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>≤</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^\infty
+\left|e^{-tx}\frac{\sin x}{x}\right|
+\,\mathrm dx
+\leq
+\int_0^\infty e^{-tx}\,\mathrm dx
+=\frac1t.
+</annotation></semantics></math></p>
 <p>所以对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math> 都是绝对收敛的。</p>
 <h3 id="为什么可以对参数求导">3.1 为什么可以对参数求导？</h3>
 <p>我们希望证明</p>
-<p><span class="math display">$$
-F'(t)=
--\\int_0^\\infty e^{-tx}\\sin x\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F&#39;(t)=
+-\int_0^\infty e^{-tx}\sin x\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>这一步不能仅凭形式运算完成。下面给出一个适用于本例的严格论证。</p>
 <p>令</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mfrac displaystyle="true"><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
 f(t,x)=
-\\begin{cases}
-e^{-tx}\\dfrac{\\sin x}{x},&amp;x&gt;0,\\\\[4pt]
+\begin{cases}
+e^{-tx}\dfrac{\sin x}{x},&amp;x&gt;0,\\[4pt]
 1,&amp;x=0.
-\\end{cases}
-$$</span></p>
+\end{cases}
+</annotation></semantics></math></p>
 <p>则</p>
-<p><span class="math display">$$
-\\frac{\\partial f}{\\partial t}(t,x)
-=-e^{-tx}\\sin x.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\partial f}{\partial t}(t,x)
+=-e^{-tx}\sin x.
+</annotation></semantics></math></p>
 <p>固定任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math>，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><msub><mi>t</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|h|&lt;t_0/2</annotation></semantics></math>，定义差商</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 Q_h(x)=
-\\frac{f(t_0+h,x)-f(t_0,x)}h.
-$$</span></p>
+\frac{f(t_0+h,x)-f(t_0,x)}h.
+</annotation></semantics></math></p>
 <p>由关于参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 的微积分基本定理，</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>h</mi></mfrac><msubsup><mo>∫</mo><msub><mi>t</mi><mn>0</mn></msub><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi></mrow></msubsup><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>s</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 Q_h(x)=
-\\frac1h\\int_{t_0}^{t_0+h}
-\\frac{\\partial f}{\\partial s}(s,x)\\,\\mathrm ds.
-$$</span></p>
-<p>在积分路径上的每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 都满足 <span class="math inline">$s\\geq t_0/2$</span>，于是</p>
-<p><span class="math display">$$
-\\boxed{
-|Q_h(x)|\\leq e^{-t_0x/2}.
+\frac1h\int_{t_0}^{t_0+h}
+\frac{\partial f}{\partial s}(s,x)\,\mathrm ds.
+</annotation></semantics></math></p>
+<p>在积分路径上的每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 都满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><msub><mi>t</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s\geq t_0/2</annotation></semantics></math>，于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mi>x</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+|Q_h(x)|\leq e^{-t_0x/2}.
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>右侧是与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 无关的可积函数：</p>
-<p><span class="math display">$$
-\\int_0^\\infty e^{-t_0x/2}\\,\\mathrm dx
-=\\frac2{t_0}&lt;\\infty.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mi>x</mi><mi>/</mi><mn>2</mn></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mfrac><mn>2</mn><msub><mi>t</mi><mn>0</mn></msub></mfrac><mo>&lt;</mo><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^\infty e^{-t_0x/2}\,\mathrm dx
+=\frac2{t_0}&lt;\infty.
+</annotation></semantics></math></p>
 <p>为了看清这个控制条件如何发挥作用，可以把积分区间拆成有限部分与尾部。</p>
 <ul>
-<li>在任意固定的有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,R]</annotation></semantics></math> 上，<span class="math inline">$\\partial_t f$</span> 连续，因而在紧集上一致连续。由差商的积分表达式，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>h</mi></msub><annotation encoding="application/x-tex">Q_h</annotation></semantics></math> 当 <span class="math inline">$h\\to0$</span> 时一致收敛到 <span class="math inline">$\\partial_t f(t_0,\\cdot)$</span>，所以可以在该有限区间上交换极限与积分。</li>
-<li>在尾部 <span class="math inline">$[R,\\infty)$</span> 上，差商积分满足</li>
+<li>在任意固定的有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,R]</annotation></semantics></math> 上，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">\partial_t f</annotation></semantics></math> 连续，因而在紧集上一致连续。由差商的积分表达式，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>h</mi></msub><annotation encoding="application/x-tex">Q_h</annotation></semantics></math> 当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\to0</annotation></semantics></math> 时一致收敛到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><mo>⋅</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\partial_t f(t_0,\cdot)</annotation></semantics></math>，所以可以在该有限区间上交换极限与积分。</li>
+<li>在尾部 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[R,\infty)</annotation></semantics></math> 上，差商积分满足</li>
 </ul>
-<p><span class="math display">$$
-\\int_R^\\infty |Q_h(x)|\\,\\mathrm dx
-\\leq\\frac2{t_0}e^{-t_0R/2}.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>R</mi><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>≤</mo><mfrac><mn>2</mn><msub><mi>t</mi><mn>0</mn></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mi>R</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_R^\infty |Q_h(x)|\,\mathrm dx
+\leq\frac2{t_0}e^{-t_0R/2}.
+</annotation></semantics></math></p>
 <p>同时，</p>
-<p><span class="math display">$$
-\\int_R^\\infty
-\\left|\\frac{\\partial f}{\\partial t}(t_0,x)\\right|
-\\,\\mathrm dx
-\\leq\\frac1{t_0}e^{-t_0R}.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>R</mi><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>≤</mo><mfrac><mn>1</mn><msub><mi>t</mi><mn>0</mn></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mi>R</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_R^\infty
+\left|\frac{\partial f}{\partial t}(t_0,x)\right|
+\,\mathrm dx
+\leq\frac1{t_0}e^{-t_0R}.
+</annotation></semantics></math></p>
 <p>两项都可以通过增大 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 而一致地变小，与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 无关。</p>
 <p>因此，先控制尾部，再在有限区间上取极限，就能严格得到</p>
-<p><span class="math display">$$
-\\begin{aligned}
-F'(t_0)
-&amp;=\\lim_{h\\to0}\\int_0^\\infty Q_h(x)\\,\\mathrm dx\\\\
-&amp;=\\int_0^\\infty
-\\lim_{h\\to0}Q_h(x)\\,\\mathrm dx\\\\
-&amp;=-\\int_0^\\infty e^{-t_0x}\\sin x\\,\\mathrm dx.
-\\end{aligned}
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><msub><mi>Q</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+F&#39;(t_0)
+&amp;=\lim_{h\to0}\int_0^\infty Q_h(x)\,\mathrm dx\\
+&amp;=\int_0^\infty
+\lim_{h\to0}Q_h(x)\,\mathrm dx\\
+&amp;=-\int_0^\infty e^{-t_0x}\sin x\,\mathrm dx.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math> 任意，所需等式对所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math> 成立。</p>
 <p>这就是参数积分法在本例中的依据。测度论中的控制收敛定理（Dominated Convergence Theorem）可以把这种“统一控制尾部、在有限区间取极限”的论证抽象成一个通用定理。</p>
 <h3 id="用分部积分计算辅助积分">3.2 用分部积分计算辅助积分</h3>
 <p>记</p>
-<p><span class="math display">$$
-J(t)=\\int_0^\\infty e^{-tx}\\sin x\\,\\mathrm dx,
-$$</span></p>
-<p><span class="math display">$$
-K(t)=\\int_0^\\infty e^{-tx}\\cos x\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+J(t)=\int_0^\infty e^{-tx}\sin x\,\mathrm dx,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K(t)=\int_0^\infty e^{-tx}\cos x\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>，两个积分都绝对收敛。先在有限区间上分部积分，再令上限趋于无穷。</p>
 <p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(t)</annotation></semantics></math>，取</p>
-<p><span class="math display">$$
-u=\\sin x,\\qquad
-\\mathrm dv=e^{-tx}\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>sin</mo><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u=\sin x,\qquad
+\mathrm dv=e^{-tx}\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>于是</p>
-<p><span class="math display">$$
-\\mathrm du=\\cos x\\,\\mathrm dx,\\qquad
-v=-\\frac{e^{-tx}}t.
-$$</span></p>
-<p>边界项在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> 与 <span class="math inline">$x\\to\\infty$</span> 时都为零，因此</p>
-<p><span class="math display">$$
-J(t)=\\frac1tK(t).
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>u</mi><mo>=</mo><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mi>t</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm du=\cos x\,\mathrm dx,\qquad
+v=-\frac{e^{-tx}}t.
+</annotation></semantics></math></p>
+<p>边界项在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to\infty</annotation></semantics></math> 时都为零，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J(t)=\frac1tK(t).
+</annotation></semantics></math></p>
 <p>接着对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(t)</annotation></semantics></math> 分部积分，取</p>
-<p><span class="math display">$$
-u=\\cos x,\\qquad
-\\mathrm dv=e^{-tx}\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>cos</mo><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u=\cos x,\qquad
+\mathrm dv=e^{-tx}\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>这次有</p>
-<p><span class="math display">$$
-\\mathrm du=-\\sin x\\,\\mathrm dx.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>u</mi><mo>=</mo><mo>−</mo><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm du=-\sin x\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>边界项为</p>
-<p><span class="math display">$$
-\\left[-\\frac{e^{-tx}\\cos x}{t}\\right]_0^\\infty
-=\\frac1t.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi></mrow><mi>t</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mi>∞</mi></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left[-\frac{e^{-tx}\cos x}{t}\right]_0^\infty
+=\frac1t.
+</annotation></semantics></math></p>
 <p>所以</p>
-<p><span class="math display">$$
-K(t)=\\frac1t-\\frac1tJ(t).
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K(t)=\frac1t-\frac1tJ(t).
+</annotation></semantics></math></p>
 <p>联立两个等式：</p>
-<p><span class="math display">$$
-J(t)=\\frac1{t^2}-\\frac1{t^2}J(t),
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msup><mi>t</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>1</mn><msup><mi>t</mi><mn>2</mn></msup></mfrac><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+J(t)=\frac1{t^2}-\frac1{t^2}J(t),
+</annotation></semantics></math></p>
 <p>从而</p>
-<p><span class="math display">$$
-\\boxed{
-J(t)=\\frac1{1+t^2}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+J(t)=\frac1{1+t^2}.
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>结合参数求导结果，得到</p>
-<p><span class="math display">$$
-\\boxed{
-F'(t)=-\\frac1{1+t^2}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+F&#39;(t)=-\frac1{1+t^2}.
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <h3 id="恢复参数函数">3.3 恢复参数函数</h3>
 <p>积分得到</p>
-<p><span class="math display">$$
-F(t)=-\\arctan t+C.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mo>arctan</mo><mi>t</mi><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(t)=-\arctan t+C.
+</annotation></semantics></math></p>
 <p>为了确定常数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>，注意</p>
-<p><span class="math display">$$
-\\begin{aligned}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
 |F(t)|
-&amp;\\leq\\int_0^\\infty
-e^{-tx}\\left|\\frac{\\sin x}{x}\\right|\\,\\mathrm dx\\\\
-&amp;\\leq\\int_0^\\infty e^{-tx}\\,\\mathrm dx
-=\\frac1t.
-\\end{aligned}
-$$</span></p>
+&amp;\leq\int_0^\infty
+e^{-tx}\left|\frac{\sin x}{x}\right|\,\mathrm dx\\
+&amp;\leq\int_0^\infty e^{-tx}\,\mathrm dx
+=\frac1t.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>所以</p>
-<p><span class="math display">$$
-\\lim_{t\\to\\infty}F(t)=0.
-$$</span></p>
-<p>代入可得 <span class="math inline">$C=\\pi/2$</span>，因此</p>
-<p><span class="math display">$$
-\\boxed{
-F(t)=\\frac\\pi2-\\arctan t.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{t\to\infty}F(t)=0.
+</annotation></semantics></math></p>
+<p>代入可得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">C=\pi/2</annotation></semantics></math>，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>−</mo><mo>arctan</mo><mi>t</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+F(t)=\frac\pi2-\arctan t.
 }
-$$</span></p>
-<h3 id="去掉阻尼为什么可以令-tto0">3.4 去掉阻尼：为什么可以令 <span class="math inline">$t\\to0^+$</span>？</h3>
+</annotation></semantics></math></p>
+<h3 id="去掉阻尼为什么可以令-tto0">3.4 去掉阻尼：为什么可以令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">t\to0^+</annotation></semantics></math>？</h3>
 <p>还需要证明</p>
-<p><span class="math display">$$
-\\lim_{t\\to0^+}F(t)
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{t\to0^+}F(t)
 =
-\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx.
-$$</span></p>
+\int_0^\infty\frac{\sin x}{x}\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>不能直接在无穷区间上把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{-tx}</annotation></semantics></math> 替换为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>。我们需要控制尾部，并且控制必须对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 一致。</p>
 <p>令</p>
-<p><span class="math display">$$
-g_t(x)=\\frac{e^{-tx}}x,\\qquad x\\geq R\\geq1,\\quad t\\geq0.
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mi>x</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>≥</mo><mi>R</mi><mo>≥</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>t</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_t(x)=\frac{e^{-tx}}x,\qquad x\geq R\geq1,\quad t\geq0.
+</annotation></semantics></math></p>
 <p>函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>t</mi></msub><annotation encoding="application/x-tex">g_t</annotation></semantics></math> 非负且单调递减。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">T&gt;R</annotation></semantics></math> 分部积分：</p>
-<p><span class="math display">$$
-\\int_R^Tg_t(x)\\sin x\\,\\mathrm dx
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>R</mi><mi>T</mi></msubsup><mo>+</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><msub><mi>g</mi><mi>t</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_R^Tg_t(x)\sin x\,\mathrm dx
 =
-[-g_t(x)\\cos x]_R^T
+[-g_t(x)\cos x]_R^T
 +
-\\int_R^Tg_t'(x)\\cos x\\,\\mathrm dx.
-$$</span></p>
+\int_R^Tg_t&#39;(x)\cos x\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>利用单调性：</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\left|\\int_R^Tg_t(x)\\sin x\\,\\mathrm dx\\right|
-&amp;\\leq g_t(T)+g_t(R)
-+\\int_R^T|g_t'(x)|\\,\\mathrm dx\\\\
-&amp;=g_t(T)+g_t(R)+g_t(R)-g_t(T)\\\\
-&amp;=2g_t(R)\\\\
-&amp;\\leq\\frac2R.
-\\end{aligned}
-$$</span></p>
-<p>这个估计对所有 <span class="math inline">$t\\geq0$</span> 都成立。</p>
-<p>另一方面，在任意固定的有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,R]</annotation></semantics></math> 上，<span class="math inline">$e^{-tx}\\to1$</span> 一致收敛。因此有限区间上的积分可以直接取极限；尾部又由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">2/R</annotation></semantics></math> 一致控制。先令 <span class="math inline">$t\\to0^+$</span>，再令 <span class="math inline">$R\\to\\infty$</span>，便得到</p>
-<p><span class="math display">$$
-\\lim_{t\\to0^+}F(t)
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∫</mo><mi>R</mi><mi>T</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mi>t</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mfrac><mn>2</mn><mi>R</mi></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\left|\int_R^Tg_t(x)\sin x\,\mathrm dx\right|
+&amp;\leq g_t(T)+g_t(R)
++\int_R^T|g_t&#39;(x)|\,\mathrm dx\\
+&amp;=g_t(T)+g_t(R)+g_t(R)-g_t(T)\\
+&amp;=2g_t(R)\\
+&amp;\leq\frac2R.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这个估计对所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\geq0</annotation></semantics></math> 都成立。</p>
+<p>另一方面，在任意固定的有限区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,R]</annotation></semantics></math> 上，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>x</mi></mrow></msup><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^{-tx}\to1</annotation></semantics></math> 一致收敛。因此有限区间上的积分可以直接取极限；尾部又由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">2/R</annotation></semantics></math> 一致控制。先令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">t\to0^+</annotation></semantics></math>，再令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">R\to\infty</annotation></semantics></math>，便得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{t\to0^+}F(t)
 =
-\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx.
-$$</span></p>
+\int_0^\infty\frac{\sin x}{x}\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>结合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math> 的表达式：</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\int_0^\\infty\\frac{\\sin x}{x}\\,\\mathrm dx
-&amp;=\\lim_{t\\to0^+}
-\\left(\\frac\\pi2-\\arctan t\\right)\\\\
-&amp;=\\boxed{\\frac\\pi2}.
-\\end{aligned}
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>−</mo><mo>arctan</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><menclose notation="box"><mfrac><mi>π</mi><mn>2</mn></mfrac></menclose><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\int_0^\infty\frac{\sin x}{x}\,\mathrm dx
+&amp;=\lim_{t\to0^+}
+\left(\frac\pi2-\arctan t\right)\\
+&amp;=\boxed{\frac\pi2}.
+\end{aligned}
+</annotation></semantics></math></p>
 <p>这就严格计算了 Dirichlet 积分。</p>
 <h2 id="borwein-积分族的收敛性">4. Borwein 积分族的收敛性</h2>
 <p>现在回到</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 I_n=
-\\int_0^\\infty
-\\prod_{k=0}^{n}
-\\operatorname{sinc}\\left(\\frac{x}{2k+1}\\right)
-\\,\\mathrm dx.
-$$</span></p>
+\int_0^\infty
+\prod_{k=0}^{n}
+\operatorname{sinc}\left(\frac{x}{2k+1}\right)
+\,\mathrm dx.
+</annotation></semantics></math></p>
 <p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 位于有限区间时，被积函数是连续函数的有限乘积，因此没有局部奇异性。只需考察无穷远处。</p>
-<p>对 <span class="math inline">$x\\geq1$</span>，利用 <span class="math inline">$|\\sin u|\\leq1$</span>：</p>
-<p><span class="math display">$$
-\\left|
-\\operatorname{sinc}\\left(\\frac{x}{2k+1}\\right)
-\\right|
-\\leq\\frac{2k+1}{x}.
-$$</span></p>
+<p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x\geq1</annotation></semantics></math>，利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\sin u|\leq1</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mfrac><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mi>x</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left|
+\operatorname{sinc}\left(\frac{x}{2k+1}\right)
+\right|
+\leq\frac{2k+1}{x}.
+</annotation></semantics></math></p>
 <p>所以</p>
-<p><span class="math display">$$
-\\begin{aligned}
-\\left|
-\\prod_{k=0}^{n}
-\\operatorname{sinc}\\left(\\frac{x}{2k+1}\\right)
-\\right|
-&amp;\\leq
-\\frac{1\\cdot3\\cdot5\\cdots(2n+1)}
-{x^{n+1}}\\\\
-&amp;=\\frac{(2n+1)!!}{x^{n+1}},
-\\end{aligned}
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">|</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo>sinc</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mfrac><mrow><mn>1</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mi>⋯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mi>!</mi></mrow><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\left|
+\prod_{k=0}^{n}
+\operatorname{sinc}\left(\frac{x}{2k+1}\right)
+\right|
+&amp;\leq
+\frac{1\cdot3\cdot5\cdots(2n+1)}
+{x^{n+1}}\\
+&amp;=\frac{(2n+1)!!}{x^{n+1}},
+\end{aligned}
+</annotation></semantics></math></p>
 <p>其中</p>
-<p><span class="math display">$$
-(2n+1)!!=1\\cdot3\\cdot5\\cdots(2n+1)
-$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mi>!</mi><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mi>⋯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+(2n+1)!!=1\cdot3\cdot5\cdots(2n+1)
+</annotation></semantics></math></p>
 <p>称为奇数双阶乘。</p>
-<p>当 <span class="math inline">$n\\geq1$</span> 时，</p>
-<p><span class="math display">$$
-\\int_1^\\infty
-\\frac{(2n+1)!!}{x^{n+1}}\\,\\mathrm dx
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\geq1</annotation></semantics></math> 时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>∞</mi></msubsup><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mi>!</mi></mrow><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mi>!</mi></mrow><mi>n</mi></mfrac><mo>&lt;</mo><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_1^\infty
+\frac{(2n+1)!!}{x^{n+1}}\,\mathrm dx
 =
-\\frac{(2n+1)!!}{n}&lt;\\infty.
-$$</span></p>
+\frac{(2n+1)!!}{n}&lt;\infty.
+</annotation></semantics></math></p>
 <p>由比较判别法：</p>
-<p><span class="math display">$$
-\\boxed{
-I_n\\text{ 对所有 }n\\geq1\\text{ 绝对收敛。}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>I</mi><mi>n</mi></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 对所有 </mtext><mspace width="0.333em"></mspace></mrow><mi>n</mi><mo>≥</mo><mn>1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 绝对收敛。</mtext></mrow></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+I_n\text{ 对所有 }n\geq1\text{ 绝对收敛。}
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>0</mn></msub><annotation encoding="application/x-tex">I_0</annotation></semantics></math> 就是刚才计算的 Dirichlet 积分，它条件收敛但不绝对收敛。</p>
 <p>因此，整个积分族都有明确的数学定义。</p>
 <h2 id="经典现象规律在哪里失效">5. 经典现象：规律在哪里失效？</h2>
 <p>现在可以正式提出本专题要解释的现象。</p>
 <p>对于上述积分族，经典结果是</p>
-<p><span class="math display">$$
-\\boxed{
-I_0=I_1=\\cdots=I_6=\\frac\\pi2.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mi>⋯</mi><mo>=</mo><msub><mi>I</mi><mn>6</mn></msub><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+I_0=I_1=\cdots=I_6=\frac\pi2.
 }
-$$</span></p>
+</annotation></semantics></math></p>
 <p>但是加入第八个因子，也就是分母为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math> 的 sinc 函数后，结果发生变化：</p>
-<p><span class="math display">$$
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>7</mn></msub><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>467807924713440738696537864469</mn><mn>467807924720320453655260875000</mn></mfrac><mo>&lt;</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 I_7=
-\\frac\\pi2\\cdot
-\\frac{
+\frac\pi2\cdot
+\frac{
 467807924713440738696537864469
 }{
 467807924720320453655260875000
 }
-&lt;\\frac\\pi2.
-$$</span></p>
-<p>这个有理数与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 极其接近，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>7</mn></msub><annotation encoding="application/x-tex">I_7</annotation></semantics></math> 与 <span class="math inline">$\\pi/2$</span> 的差非常小。</p>
+&lt;\frac\pi2.
+</annotation></semantics></math></p>
+<p>这个有理数与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 极其接近，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>7</mn></msub><annotation encoding="application/x-tex">I_7</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math> 的差非常小。</p>
 <p>但这里真正值得研究的不是小数差值，而是：</p>
 <ul>
 <li>为什么前七个积分恰好相等？</li>
