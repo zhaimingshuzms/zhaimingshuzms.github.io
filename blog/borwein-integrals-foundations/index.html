@@ -289,6 +289,10 @@ Q_h(x):=\frac{f(t_0+h,x)-f(t_0,x)}h.
 \stackrel{?}{=}
 \int_0^\infty\lim_{h\to0}Q_h(x)\,\mathrm dx.
 </annotation></semantics></math></p>
+<figure>
+<img src="/assets/blog/borwein/difference-quotient-paths.svg" loading="lazy" decoding="async" alt="图 4. 参数求导的两条运算路径：从同一个差商函数出发，先积分再取极限得到原积分函数的导数；先取极限再积分得到偏导数的积分。两者相等并非定义，而是需要证明的交换关系。" />
+<figcaption aria-hidden="true">图 4. 参数求导的两条运算路径：从同一个差商函数出发，先积分再取极限得到原积分函数的导数；先取极限再积分得到偏导数的积分。两者相等并非定义，而是需要证明的交换关系。</figcaption>
+</figure>
 <h4 id="为什么逐点收敛还不够">3.1.2 为什么逐点收敛还不够？</h4>
 <p>考虑一列定义在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math> 上的函数：</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>n</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">其他情况</mtext><mo>,</mo></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">
