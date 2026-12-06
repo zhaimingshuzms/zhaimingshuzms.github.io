@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">参数求导的两条运算路径</title>
+  <desc id="desc">从同一个差商函数 Q_h(x) 出发，左侧先对 x 积分，再令 h 趋于零，得到 F 的导数；右侧先令 h 趋于零，得到偏导函数，再对 x 积分。两条路径的结果是否相等，需要证明。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#9aafcc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="618" rx="22" fill="#0d1327" stroke="#263651" stroke-width="2"/>
+  <g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+    <text x="480" y="39" fill="#eaf1ff" font-size="23" font-weight="600">参数求导的两条运算路径</text>
+    <rect x="220" y="58" width="520" height="110" rx="13" fill="#152038" stroke="#455674"/>
+    <text x="480" y="86" font-size="17" fill="#adbedb">共同起点：差商函数</text>
+    <g font-family="STIX Two Math, Cambria Math, Times New Roman, serif" font-size="25" fill="#f1f6ff">
+      <text x="317" y="128" text-anchor="end">Q<tspan baseline-shift="sub" font-size="16">h</tspan>(x) =</text>
+      <text x="493" y="111">f(t₀+h, x) − f(t₀, x)</text>
+      <line x1="332" x2="654" y1="119" y2="119" stroke="#e1eafa" stroke-width="1.3"/>
+      <text x="493" y="148">h</text>
+    </g>
+    <g fill="none" stroke="#9aafcc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M480 168 V185 H250 V204" marker-end="url(#arrow)"/>
+      <path d="M480 185 H710 V204" marker-end="url(#arrow)"/>
+      <path d="M250 308 V334" marker-end="url(#arrow)"/>
+      <path d="M710 308 V334" marker-end="url(#arrow)"/>
+      <path d="M250 438 V460" marker-end="url(#arrow)"/>
+      <path d="M710 438 V460" marker-end="url(#arrow)"/>
+    </g>
+    <g fill="#122039" stroke="#365775">
+      <rect x="45" y="208" width="410" height="100" rx="12"/>
+      <rect x="45" y="338" width="410" height="100" rx="12"/>
+      <rect x="45" y="464" width="410" height="65" rx="12"/>
+    </g>
+    <g fill="#1c1b37" stroke="#584c7e">
+      <rect x="505" y="208" width="410" height="100" rx="12"/>
+      <rect x="505" y="338" width="410" height="100" rx="12"/>
+      <rect x="505" y="464" width="410" height="65" rx="12"/>
+    </g>
+    <g font-size="19" font-weight="600">
+      <text x="250" y="232" fill="#7bd5f5">先积分</text>
+      <text x="710" y="232" fill="#bcb0ff">先取极限</text>
+      <text x="250" y="362" fill="#7bd5f5">再取极限</text>
+      <text x="710" y="362" fill="#bcb0ff">再积分</text>
+    </g>
+    <g font-family="STIX Two Math, Cambria Math, Times New Roman, serif" fill="#f3f7ff" font-size="25">
+      <text x="250" y="268">∫₀<tspan baseline-shift="super" font-size="17">∞</tspan> Q<tspan baseline-shift="sub" font-size="17">h</tspan>(x) dx</text>
+      <text x="710" y="268">lim<tspan baseline-shift="sub" font-size="17">h→0</tspan> Q<tspan baseline-shift="sub" font-size="17">h</tspan>(x)</text>
+      <text x="250" y="405">lim<tspan baseline-shift="sub" font-size="17">h→0</tspan> ∫₀<tspan baseline-shift="super" font-size="17">∞</tspan> Q<tspan baseline-shift="sub" font-size="17">h</tspan>(x) dx</text>
+      <text x="710" y="405">∫₀<tspan baseline-shift="super" font-size="17">∞</tspan> lim<tspan baseline-shift="sub" font-size="17">h→0</tspan> Q<tspan baseline-shift="sub" font-size="17">h</tspan>(x) dx</text>
+      <text x="250" y="505" font-size="29">F′(t₀)</text>
+      <text x="710" y="505">∫₀<tspan baseline-shift="super" font-size="17">∞</tspan> ∂<tspan baseline-shift="sub" font-size="17">t</tspan>f(t₀, x) dx</text>
+    </g>
+    <g font-size="15" fill="#aab9d4">
+      <text x="250" y="293">得到关于 h 的函数</text>
+      <text x="710" y="293">得到关于 x 的偏导函数</text>
+    </g>
+    <path d="M455 496 H505" stroke="#f6bd72" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <rect x="463" y="480" width="34" height="32" rx="5" fill="#0d1327"/>
+    <text x="480" y="503" fill="#f6bd72" font-size="25" font-family="Times New Roman, serif">?</text>
+    <text x="480" y="562" font-size="20" font-weight="600" fill="#f6d39f">两条路径的结果是否相等？</text>
+    <text x="480" y="590" font-size="16" fill="#b8c5db">逐点极限不足以保证交换成立，需要对积分误差进行控制。</text>
+  </g>
+</svg>
