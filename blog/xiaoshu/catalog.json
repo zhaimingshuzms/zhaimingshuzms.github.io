@@ -13,6 +13,19 @@
   },
   "projects": [
     {
+      "slug": "borwein-integrals",
+      "name": "Borwein Integrals：从振荡积分到概率与高维几何",
+      "url": "/blog/projects/borwein-integrals/",
+      "posts": [
+        {
+          "slug": "borwein-integrals-foundations",
+          "title": "Borwein 积分的起点：sinc 函数、广义积分与 Dirichlet 积分",
+          "url": "/blog/borwein-integrals-foundations/",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
       "slug": "cardinal-arithmetic",
       "name": "基数算术的抽象代数结构与公理化研究",
       "url": "/blog/projects/cardinal-arithmetic/",
