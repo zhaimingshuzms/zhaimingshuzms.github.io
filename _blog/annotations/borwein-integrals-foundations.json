@@ -48,6 +48,54 @@
         "start": 0
       },
       "body": "加了一个阻尼参数搞成了绝对收敛"
+    },
+    {
+      "id": "3c2b0383-7b2d-4b40-a16d-4d991e12acdb",
+      "anchor": {
+        "block": "b-cda20603",
+        "kind": "text",
+        "quote": "3. Dirichlet 积分的计算：引入阻尼参数",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "参数积分法，证明的核心在于两次极限和积分的交换，这两种运算的交换并不是平凡的，之后会深入探讨"
+    },
+    {
+      "id": "64b80758-706d-4998-acae-fcdb79900f9c",
+      "anchor": {
+        "block": "b-7039bff0",
+        "kind": "math",
+        "quote": "\n\\lim_{h\\to0}Q_h(x)\n=\\partial_t f(t_0,x)\n=-e^{-t_0x}\\sin x.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "逐点收敛"
+    },
+    {
+      "id": "91ef3595-368a-4d6c-9f36-bcb0149dac3e",
+      "anchor": {
+        "block": "b-b33954de",
+        "kind": "text",
+        "quote": "控制收敛定理",
+        "prefix": "在测度论中，上述逐点收敛与统一可积控制已经足以应用",
+        "suffix": "。不过本例还可以利用二阶导数直接给出更明确的误差估计。",
+        "start": 25
+      },
+      "body": "控制收敛定理在side quest"
+    },
+    {
+      "id": "cd08eb1b-0a65-4dfb-923b-5b7f6a424ce4",
+      "anchor": {
+        "block": "b-e1b3bdec",
+        "kind": "text",
+        "quote": "去掉阻尼：为什么可以令 $t\\to0^+$？",
+        "prefix": "3.4 ",
+        "suffix": "",
+        "start": 4
+      },
+      "body": "振荡抵消与尾部控制"
     }
   ]
 }
