@@ -74,7 +74,7 @@ jobs:
           exit 1
       # Pushes made by GITHUB_TOKEN do not trigger a branch-based Pages build.
       - name: Publish from the Pages source branch
-        if: steps.generate.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.generate.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --silent --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
