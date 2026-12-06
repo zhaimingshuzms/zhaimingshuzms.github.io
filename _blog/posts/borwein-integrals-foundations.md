@@ -305,6 +305,8 @@ $$
 \int_0^\infty\lim_{h\to0}Q_h(x)\,\mathrm dx.
 $$
 
+![图 4. 参数求导的两条运算路径：从同一个差商函数出发，先积分再取极限得到原积分函数的导数；先取极限再积分得到偏导数的积分。两者相等并非定义，而是需要证明的交换关系。](/assets/blog/borwein/difference-quotient-paths.svg){loading=lazy decoding=async}
+
 #### 3.1.2 为什么逐点收敛还不够？
 
 考虑一列定义在 $[0,\infty)$ 上的函数：
