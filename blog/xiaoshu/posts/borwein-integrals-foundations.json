@@ -22,7 +22,7 @@
     {
       "title": "1.2 基本性质",
       "anchor": "基本性质",
-      "text": "首先，sinc 是偶函数：\n\n$$\\operatorname{sinc}(-x)\n=\\frac{\\sin(-x)}{-x}\n=\\operatorname{sinc}(x).$$\n\n其次，由 $|\\sin x|\\leq |x|$，得到\n\n$$|\\operatorname{sinc}(x)|\\leq 1.$$\n\n而由 $|\\sin x|\\leq1$，对 $x\\ne0$ 有\n\n$$|\\operatorname{sinc}(x)|\\leq\\frac1{|x|}.$$\n\n合并可写成\n\n$$\\boxed{\n|\\operatorname{sinc}(x)|\n\\leq \\min\\left(1,\\frac1{|x|}\\right)\n\\quad (x\\ne0).\n}$$\n\n因此，sinc 在原点附近有界，在无穷远处则以至多 $1/|x|$ 的量级衰减。它并不单调趋于零，而是在振荡的同时逐渐减小振幅。\n\n<figure> <img src=\"/assets/blog/borwein/sinc-function.svg\" alt=\"sinc 函数在负二十到正二十之间的图像，展示其偶对称性、原点处的连续延拓以及振荡衰减的尾部。\" loading=\"lazy\" decoding=\"async\"> <figcaption>图 1. sinc 函数的图像。它在原点处连续取值为 1，关于纵轴对称，并在两侧振荡衰减；虚线给出 $\\min(1,1/|x|)$ 的振幅包络。</figcaption> </figure>"
+      "text": "首先，sinc 是偶函数：\n\n$$\\operatorname{sinc}(-x)\n=\\frac{\\sin(-x)}{-x}\n=\\operatorname{sinc}(x).$$\n\n其次，由 $|\\sin x|\\leq |x|$，得到\n\n$$|\\operatorname{sinc}(x)|\\leq 1.$$\n\n而由 $|\\sin x|\\leq1$，对 $x\\ne0$ 有\n\n$$|\\operatorname{sinc}(x)|\\leq\\frac1{|x|}.$$\n\n合并可写成\n\n$$\\boxed{\n|\\operatorname{sinc}(x)|\n\\leq \\min\\left(1,\\frac1{|x|}\\right)\n\\quad (x\\ne0).\n}$$\n\n因此，sinc 在原点附近有界，在无穷远处则以至多 $1/|x|$ 的量级衰减。它并不单调趋于零，而是在振荡的同时逐渐减小振幅。\n\n<figure> <img src=\"/assets/blog/borwein/sinc-function.svg\" alt=\"sinc 函数在负二十到正二十之间的图像，展示其偶对称性、原点处的连续延拓以及振荡衰减的尾部。\" loading=\"lazy\" decoding=\"async\"> <figcaption>图 1. sinc 函数的图像。它在原点处连续取值为 1，关于纵轴对称，并在两侧振荡衰减；虚线给出 min(1, 1/|x|) 的振幅包络。</figcaption> </figure>"
     },
     {
       "title": "1.3 Borwein 积分族",
@@ -52,7 +52,7 @@
     {
       "title": "3. Dirichlet 积分的计算：引入阻尼参数",
       "anchor": "dirichlet-积分的计算引入阻尼参数",
-      "text": "收敛性已经得到证明，但我们还没有计算 $D$ 的值。直接处理振荡积分并不方便，因此引入一个正参数 $t$，定义\n\n$$F(t)=\n\\int_0^\\infty\ne^{-tx}\\frac{\\sin x}{x}\\,\\mathrm dx,\n\\qquad t>0.$$\n\n因 $|\\sin x/x|\\leq1$，有\n\n$$\\int_0^\\infty\n\\left|e^{-tx}\\frac{\\sin x}{x}\\right|\n\\,\\mathrm dx\n\\leq\n\\int_0^\\infty e^{-tx}\\,\\mathrm dx\n=\\frac1t.$$\n\n所以对每个 $t>0$，$F(t)$ 都是绝对收敛的。\n\n<figure> <img src=\"/assets/blog/borwein/damped-sinc-family.svg\" alt=\"阻尼 sinc 函数族 e 的负 t x 次方乘以 sinc x 的图像，对比 t 等于零、零点二和零点五时振荡尾部的衰减速度。\" loading=\"lazy\" decoding=\"async\"> <figcaption>图 3. 阻尼参数对振荡尾部的影响。青色曲线对应 $t=0$，紫色与橙色曲线分别对应 $t=0.2$ 和 $t=0.5$；$t$ 越大，指数阻尼越强，尾部衰减越快。</figcaption> </figure>"
+      "text": "收敛性已经得到证明，但我们还没有计算 $D$ 的值。直接处理振荡积分并不方便，因此引入一个正参数 $t$，定义\n\n$$F(t)=\n\\int_0^\\infty\ne^{-tx}\\frac{\\sin x}{x}\\,\\mathrm dx,\n\\qquad t>0.$$\n\n因 $|\\sin x/x|\\leq1$，有\n\n$$\\int_0^\\infty\n\\left|e^{-tx}\\frac{\\sin x}{x}\\right|\n\\,\\mathrm dx\n\\leq\n\\int_0^\\infty e^{-tx}\\,\\mathrm dx\n=\\frac1t.$$\n\n所以对每个 $t>0$，$F(t)$ 都是绝对收敛的。\n\n<figure> <img src=\"/assets/blog/borwein/damped-sinc-family.svg\" alt=\"阻尼 sinc 函数族 e 的负 t x 次方乘以 sinc x 的图像，对比 t 等于零、零点二和零点五时振荡尾部的衰减速度。\" loading=\"lazy\" decoding=\"async\"> <figcaption>图 3. 阻尼参数对振荡尾部的影响。青色曲线对应 t = 0，紫色与橙色曲线分别对应 t = 0.2 和 t = 0.5；t 越大，指数阻尼越强，尾部衰减越快。</figcaption> </figure>"
     },
     {
       "title": "3.1 为什么可以对参数求导？",
