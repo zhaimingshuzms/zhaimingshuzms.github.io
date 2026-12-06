@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '_blog/**'
+      - 'assets/blog/**'
+      - 'assets/blog.css'
       - 'about/index.html'
       - 'zh/about/index.html'
       - '.github/workflows/blog.yml'
