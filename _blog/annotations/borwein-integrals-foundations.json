@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "e79d03d4-0a1c-48fa-944b-43998cb2d19a",
+      "anchor": {
+        "block": "b-374e5c9b",
+        "kind": "text",
+        "quote": "$\\operatorname{sinc}(0)$ 定义为 $1$",
+        "prefix": "可知，将 ",
+        "suffix": "，恰好使 sinc 函数在整个实数轴上连续。这是对原函数在一个可",
+        "start": 5
+      },
+      "body": "很好的定义"
+    },
+    {
+      "id": "468cc46b-afa0-4b1a-abff-e87472b696ed",
+      "anchor": {
+        "block": "b-0ebcbbde",
+        "kind": "math",
+        "quote": "\n\\begin{aligned}\n\\left|\\int_R^T\\frac{\\sin x}{x}\\,\\mathrm dx\\right|\n&\\leq\\frac1T+\\frac1R\n+\\int_R^T\\frac1{x^2}\\,\\mathrm dx\\\\\n&=\\frac1T+\\frac1R+\n\\left(\\frac1R-\\frac1T\\right)\\\\\n&=\\frac2R.\n\\end{aligned}\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "全取绝对值"
+    },
+    {
+      "id": "7f8bb53c-41a3-40b1-aa2b-2dc16867148c",
+      "anchor": {
+        "block": "b-dc4aad12",
+        "kind": "math",
+        "quote": "\n\\begin{aligned}\n\\int_0^\\infty\\frac{|\\sin x|}{x}\\,\\mathrm dx\n&\\geq\n\\sum_{m=1}^\\infty\n\\frac1{3(m+5/6)}\n=\\infty.\n\\end{aligned}\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "调和级数不收敛"
+    },
+    {
+      "id": "d13ce761-7814-4aa4-83e6-d2157feff5a3",
+      "anchor": {
+        "block": "b-aadbd78b",
+        "kind": "text",
+        "quote": "所以对每个 $t>0$，$F(t)$ 都是绝对收敛的。",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "加了一个阻尼参数搞成了绝对收敛"
+    }
+  ]
+}
