@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-addition",
+          "title": "序数加法的递归定义与良序拼接",
+          "url": "/blog/ordinal-addition/",
+          "date": "2026-12-08"
+        },
+        {
           "slug": "ordinal-limit-construction",
           "title": "Side Quest 01：超越 ω——非零极限序数的构造",
           "url": "/blog/ordinal-limit-construction/",
