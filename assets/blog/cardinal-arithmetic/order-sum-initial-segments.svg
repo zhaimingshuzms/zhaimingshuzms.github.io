@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 812 498" role="img" aria-labelledby="title desc">
+  <title id="title">固定三个点，依次拼接零个、一个、两个、三个和 ω 个点</title>
+  <desc id="desc">每一行按从左到右的顺序读取。青色圆点组成固定的第一块，金色菱形组成逐渐延长的第二块。第二块下标为 2 的点在第三步首次出现。最下行恰好由所有有限行覆盖，没有新的最后一点。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+    .math { font: italic 33px "Times New Roman","Liberation Serif",serif; }
+    .idx { font: 21px "Times New Roman","Liberation Serif",serif; text-anchor: middle; }
+    .label { font-size: 21px; font-weight: 500; letter-spacing: 1.5px; text-anchor: middle; }
+    .guide { fill: none; stroke: #395066; stroke-width: 1.25; stroke-dasharray: 3 7; }
+    .row { fill: none; stroke: #6c839b; stroke-width: 2.25; }
+  </style>
+  <defs>
+    <g id="first" fill="#73dfcf">
+      <circle cx="162" r="9"/><circle cx="258" r="9"/><circle cx="354" r="9"/>
+    </g>
+    <path id="point" d="M0 -11 11 0 0 11 -11 0Z" fill="#ffcb81"/>
+    <g id="second">
+      <use xlink:href="#point" x="466"/><use xlink:href="#point" x="562"/><use xlink:href="#point" x="658"/>
+    </g>
+    <g id="digits" class="idx">
+      <text x="0" y="0">0</text><text x="96" y="0">1</text><text x="192" y="0">2</text>
+      <path d="M-6 3H6M90 3H102M186 3H198" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </g>
+    <g id="rowName" class="math"><text x="39" y="9">X</text></g>
+  </defs>
+  <rect width="812" height="498" rx="16" fill="#0e192b"/>
+  <rect x="116" y="16" width="284" height="466" rx="13" fill="#132b39"/>
+  <rect x="420" y="16" width="373" height="466" rx="13" fill="#232735"/>
+  <rect x="17" y="414" width="776" height="68" rx="12" fill="#93d4eb" fill-opacity=".07" stroke="#7ea5be" stroke-opacity=".48"/>
+  <g class="label">
+    <text x="258" y="51" fill="#96e9df">第一块固定</text>
+    <text x="606" y="51" fill="#ffdaa4">第二块依次延长</text>
+  </g>
+  <g fill="#96e9df" color="#96e9df">
+    <g class="math"><text x="147" y="95">a</text><text x="243" y="95">a</text><text x="339" y="95">a</text></g>
+    <use xlink:href="#digits" x="174" y="102"/>
+  </g>
+  <g fill="#ffdaa4" color="#ffdaa4">
+    <g class="math"><text x="451" y="95">b</text><text x="547" y="95">b</text><text x="643" y="95">b</text></g>
+    <use xlink:href="#digits" x="478" y="102"/>
+    <text x="739" y="100" font-size="28" text-anchor="middle">⋯</text>
+  </g>
+  <path class="guide" d="M162 119V468M258 119V468M354 119V468M466 119V468M562 119V468M658 119V468"/>
+  <g fill="#dcecfb">
+    <use xlink:href="#rowName" y="148"/><use xlink:href="#rowName" y="211"/>
+    <use xlink:href="#rowName" y="274"/><use xlink:href="#rowName" y="337"/>
+    <use xlink:href="#rowName" y="448"/>
+    <g class="idx"><text x="68" y="164">0</text><text x="68" y="227">1</text><text x="68" y="290">2</text><text x="68" y="353">3</text></g>
+    <path d="M62 167H74M62 230H74M62 293H74M62 356H74" stroke="#dcecfb" stroke-width="1.3"/>
+    <text x="62" y="464" style="font: italic 25px 'Times New Roman','Liberation Serif',serif;">ω</text>
+  </g>
+  <path class="row" d="M162 148H354M162 211H466M162 274H562M162 337H658M162 448H702"/>
+  <use xlink:href="#first" y="148"/>
+  <use xlink:href="#first" y="211"/><use xlink:href="#point" x="466" y="211"/>
+  <use xlink:href="#first" y="274"/><use xlink:href="#point" x="466" y="274"/><use xlink:href="#point" x="562" y="274"/>
+  <use xlink:href="#first" y="337"/><use xlink:href="#second" y="337"/>
+  <circle cx="658" cy="337" r="19" fill="none" stroke="#ffcb81" stroke-width="1.8" stroke-opacity=".9"/>
+  <g fill="#9ab0c4" text-anchor="middle" font-size="29">
+    <text x="58" y="395">⋮</text><text x="258" y="395">⋮</text><text x="562" y="395">⋮</text>
+  </g>
+  <use xlink:href="#first" y="448"/><use xlink:href="#second" y="448"/>
+  <g fill="#ffdaa4"><circle cx="721" cy="448" r="3.5"/><circle cx="739" cy="448" r="3.5"/><circle cx="757" cy="448" r="3.5"/></g>
+</svg>
