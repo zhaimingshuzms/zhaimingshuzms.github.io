@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "4e1236ad-87dd-4bc3-940a-bc06ca77af02",
+      "anchor": {
+        "block": "b-8b5bd29e",
+        "kind": "math",
+        "quote": "g",
+        "prefix": "固定序数 $\\alpha$。对于第三篇定义的任意序数值历史函数 ",
+        "suffix": "，记 $\\theta=\\operatorname{dom}(g)",
+        "start": 45
+      },
+      "body": "$g = F \\restriction \\beta$"
+    },
+    {
+      "id": "9b83362c-f4bd-4855-96d5-af08c3531ed0",
+      "anchor": {
+        "block": "b-11952c23",
+        "kind": "math",
+        "quote": "\n\\boxed{\\alpha+_{\\mathrm{ord}}\\beta:=A_\\alpha(\\beta)}.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "用函数来定义加法，非常合理"
+    },
+    {
+      "id": "05413174-b8b4-4427-a59e-8ab0222514f3",
+      "anchor": {
+        "block": "b-5692dfac",
+        "kind": "text",
+        "quote": "序数加法与自然数加法",
+        "prefix": "这证明了",
+        "suffix": "在有限情形下相容。",
+        "start": 4
+      },
+      "body": "然而我们都没有定义什么是自然数加法，朴素理解一下"
+    },
+    {
+      "id": "2a050f3d-3ab5-4419-a673-4386eeb3c91b",
+      "anchor": {
+        "block": "b-9088ec05",
+        "kind": "math",
+        "quote": "\n\\alpha+_{\\mathrm{ord}}\\omega\n=\\sup_{n\\in\\mathbb N}(\\alpha+_{\\mathrm{ord}}\\underline n)\n=\\bigcup_{n\\in\\mathbb N}a_n\n=\\boxed{L(\\alpha)}.\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "非常重要的概念，通过并集和上确界构造的$L(\\alpha)$是大于$\\alpha$的第一个极限序数"
+    }
+  ]
+}
