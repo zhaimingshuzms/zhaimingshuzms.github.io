@@ -15,7 +15,7 @@
         <section id="xs-panel" aria-labelledby="xs-name" hidden>
             <header class="xs-head">
                 <span class="xs-portrait"><img src="/assets/xiaoshu.webp" alt="" width="440" height="660"></span>
-                <div><h2 id="xs-name">${label("Xiaoshu", "晓书")}</h2><p>${label("Mingshu’s reading assistant", "明舒的阅读助手")}</p></div>
+                <div><h2 id="xs-name">${label("Xiaoshu", "晓书")}</h2><p>${label("Mingshu's reading assistant", "明舒的阅读助手")}</p></div>
                 <button type="button" class="xs-reset" hidden>${label("New chat", "新对话")}</button>
                 <button type="button" class="xs-close" aria-label="${label("Close Xiaoshu", "收起晓书")}">×</button>
             </header>
@@ -215,7 +215,7 @@
     } catch { /* A new tab can start without history. */ }
 
     const intro = article ? "读到哪一步了？选中正文，再把你的问题告诉我。"
-        : label("Hi, I’m Xiaoshu. I can help you find Mingshu’s writing or learn about his research.", "你好，我是晓书。想找明舒写过的文章，或是想认识他？");
+        : label("Hi, I'm Xiaoshu. I can help you find Mingshu's writing or learn about his research.", "你好，我是晓书。想找明舒写过的文章，或是想认识他？");
     $(".xs-welcome p").textContent = intro;
     const prompts = article ? ["这篇文章从哪里开始读？", "这篇文章和哪篇相关？"]
         : label(["What projects are on the blog?", "What does Mingshu research?"], ["博客里有哪些项目？", "明舒在研究什么？"]);
