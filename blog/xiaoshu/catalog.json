@@ -31,8 +31,14 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-order-sum",
+          "title": "Side Quest 02：为什么序数加法描述的是良序拼接？",
+          "url": "/blog/ordinal-order-sum/",
+          "date": "2026-12-09"
+        },
+        {
           "slug": "ordinal-addition",
-          "title": "序数加法的递归定义与良序拼接",
+          "title": "序数加法的递归定义",
           "url": "/blog/ordinal-addition/",
           "date": "2026-12-08"
         },
