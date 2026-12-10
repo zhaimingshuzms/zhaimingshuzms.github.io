@@ -4,113 +4,148 @@ date: 2026-12-10
 slug: ordinal-addition-laws
 project: cardinal-arithmetic
 tags: [集合论, 序数, 序数加法, 良序, 结合律, 交换律, 基数算术]
-summary: "在所有自然数之前添一个点，可以怎样重新编号？把它接到所有自然数之后，又会留下什么差别？从这个交换律反例出发，用同一条三块良序证明结合律，再看空块为什么给出双侧单位元。"
+summary: "证明零序数是双侧单位元，构造三块良序的两种分组之间的序同构，得到序数加法的结合律。再用极限与后继规则分别计算在 ω 前后添一个点所得的两个和，给出交换律的反例。"
 ---
 
 # 序数加法的结合律与交换律反例
 
 *基数算术的抽象代数结构与公理化研究 · 基础笔记 05*
 
-给每个自然数写一张卡片，按通常的次序排好，再拿一张标着 $p$ 的新卡。如果把 $p$ 放在 $0$ 之前，从头编号时，原来的每张卡都向后移一位。如果规定 $p$ 排在每个自然数之后，该给它哪个编号？
+基础笔记 04 已经证明，两个有限序数相加，结果与自然数加法相容。现在允许加数取任意序数。三个加数保持原来的次序，只移动括号，和是否改变？如果直接交换两个加数，又会怎样？
 
-上一回已经证明，两块良序依次拼接，所得序型就是第一块的序型加上第二块的序型。这里的**序型**是与给定良序序同构的唯一序数。本文用这条结论算出新卡的编号，再把两块增加到三块，看看括号能怎样移动。[基础笔记 04 的加法定义](/blog/ordinal-addition/#从一次后继到任意序数步) · [Side Quest 02 的拼接定理](/blog/ordinal-order-sum/#从带标签的点回到标准序数)
+## 0. 记号与前置结论
 
-## 1. 把一个点放在自然数列的两端
+沿用前文的记号，$n$ 是自然数编号，$\underline n$ 是相应的有限序数，$\omega=\{\underline n:n\in\mathbb N\}$。序数 $\alpha$ 的后继记为 $S(\alpha)=\alpha\cup\{\alpha\}$。
 
-记 $u_n$ 为写着 $n$ 的卡，$n$ 从自然数 $0$ 开始。沿用前文记号，$\underline n$ 是与编号 $n$ 对应的有限序数，$\omega$ 是所有有限序数按通常次序组成的第一个无限序数。下文用 $+_{\mathrm{ord}}$ 表示序数加法。
-
-**先放新卡。** 把排成 $p\prec u_0\prec u_1\prec u_2\prec\cdots$ 的这条良序记为 $X$。按拼接定理，它的序型是 $\underline1+_{\mathrm{ord}}\omega$。现在给出从 $X$ 到 $\omega$ 的编号映射 $f$，规定
+本文用到序数加法的两种刻画。第一种用于计算。固定左参数 $\alpha$，右参数依次取零、后继或非零极限序数 $\lambda$ 时，定义 18 给出
 
 $$
-f(p)=\underline0,\qquad f(u_n)=\underline{n+1}.
+\begin{aligned}
+\alpha+_{\mathrm{ord}}\underline0&=\alpha,\\
+\alpha+_{\mathrm{ord}}S(\beta)&=S(\alpha+_{\mathrm{ord}}\beta),\\
+\alpha+_{\mathrm{ord}}\lambda
+  &=\sup_{\xi<_{\mathrm{ord}}\lambda}(\alpha+_{\mathrm{ord}}\xi).
+\end{aligned}
 $$
 
-每个编号恰好用一次。$\underline0$ 分给 $p$，任意正的有限序数都有唯一的前一个编号 $\underline n$，所以 $\underline{n+1}$ 恰好分给 $u_n$。顺序也能从编号读回。$p$ 拿到最小编号，而对两张旧卡，$m<n$ 恰好等价于 $m+1<n+1$。因此 $f$ 是序同构，$\underline1+_{\mathrm{ord}}\omega=\omega$。
+这里的上确界等于这些序数的并集。[基础笔记 04，第 1 节](/blog/ordinal-addition/#从一次后继到任意序数步) · [基础笔记 01，定理 5](/blog/ordinal-numbers-foundations/#第一个无限序数与极限构造)
 
-也可以用基础笔记 04 的极限规则验算一次。从 $\underline1$ 出发，有限步得到 $\underline1,\underline2,\underline3,\ldots$。$\omega$ 是它们的上界，而每个小于 $\omega$ 的序数都被下一项超过，所以这列序数的最小上界正是 $\omega$。
-
-**让新卡排在所有旧卡之后。** 记这条良序为 $Y$。这回 $u_n$ 前面仍是原来的 $n$ 张卡，它继续取编号 $\underline n$。新卡 $p$ 的前段由全部 $u_n$ 组成，前段的序型是 $\omega$，所以 $p$ 的编号就是 $\omega$。这些编号合起来恰好构成后继序数
+第二种用于比较顺序。若两个良序之间的双射 $h:X\to Y$ 满足 $x\prec_X y\iff h(x)\prec_Y h(y)$，就称 $h$ 为**序同构**。记 $\operatorname{otp}(X)$ 为与良序 $X$ 序同构的唯一序数。把 $\alpha$ 的点放在第一块，$\beta$ 的点放在第二块，各块内部保持原序，所得良序的序型就是 $\alpha+_{\mathrm{ord}}\beta$。沿用支线中的有序对标签，分别简记为
 
 $$
-S(\omega)=\omega\cup\{\omega\}.
+\ell(x)=\langle\underline0,x\rangle,\qquad
+r(y)=\langle\underline1,y\rangle.
 $$
 
-具体说，$g:Y\to S(\omega)$ 把 $u_n$ 送到 $\underline n$，把 $p$ 送到 $\omega$。每个有限序数都小于 $\omega$，因此 $g$ 在保留旧卡顺序的同时也把新卡放在最后。这给出 $\omega+_{\mathrm{ord}}\underline1=S(\omega)$，与基础笔记 04 的后继公式吻合。
+每个 $\ell(x)$ 都排在每个 $r(y)$ 之前。即便 $x=y$，两个标签也把该元素在两块中的位置区分开来。[Side Quest 02，定理 SQ2.1](/blog/ordinal-order-sum/#从带标签的点回到标准序数)
 
-两次拼接都有可数无穷多个点。分辨它们只要看最大元。$Y$ 有最大元 $p$，而 $X$ 中每一点之后都还有一点。一个序同构会把最大元送到目标良序的最大元。于是我们有了交换律的反例。[Francis Su 等《Ordinal Numbers》](https://math.hmc.edu/funfacts/ordinal-numbers/)
+## 1. 零序数是双侧单位元
 
-$$
-\underline1+_{\mathrm{ord}}\omega
-=\omega
-<_{\mathrm{ord}} S(\omega)
-=\omega+_{\mathrm{ord}}\underline1.
-$$
+右边加上 $\underline0$ 时，等式 $\alpha+_{\mathrm{ord}}\underline0=\alpha$ 就是递归定义的第一条。左边加上 $\underline0$ 时，可以直接看拼接。第一块为空，整个良序恰由第二块中的点 $r(\xi)$（$\xi\in\alpha$）组成。映射 $r(\xi)\mapsto\xi$ 是双射，而 $r(\xi)$ 排在 $r(\eta)$ 之前当且仅当 $\xi\in\eta$。这就得到了整个拼接到 $\alpha$ 的序同构。
 
-## 2. 一整块可以怎样重新编号？
-
-证明结合律时，我们想把相邻的两块先看成一块，再用它的序型代替它。先说明这样做为什么保留整条良序。
-
-设 $U,V$ 是两块互不相交的良序，把 $U$ 中所有点放在 $V$ 中所有点之前，各块内部照原顺序排列。记 $U,V$ 的序型分别为 $\rho,\sigma$。由良序表示定理，有序同构 $u:U\to\rho$ 和 $v:V\to\sigma$。也就是说，$u$、$v$ 各自都是双射，同一块里两点的先后恰好等于它们编号的先后。[基础笔记 01 的良序表示定理](/blog/ordinal-numbers-foundations/#从任意良序集合回归标准序数)
-
-现在把两套编号装进同一个目标良序 $W$。它的第一块由所有 $\langle\underline0,\xi\rangle$（$\xi\in\rho$）组成，第二块由所有 $\langle\underline1,\eta\rangle$（$\eta\in\sigma$）组成。比较时先看块标签，再看块内编号。整条队列的对应 $H:U\cup V\to W$ 就是
+因此对任意序数 $\alpha$ 都有
 
 $$
-H(x)=
-\begin{cases}
-\langle\underline0,u(x)\rangle, & x\in U,\\
-\langle\underline1,v(x)\rangle, & x\in V.
-\end{cases}
+\boxed{\underline0+_{\mathrm{ord}}\alpha=\alpha
+       =\alpha+_{\mathrm{ord}}\underline0.}
 $$
 
-给定 $W$ 中一个点，它的标签确定该回哪一块找原像，再用这一块的编号映射就能找回唯一的点，所以 $H$ 是双射。比较同一块的两个点时，$u$ 或 $v$ 保留并反映次序。比较跨块的两个点时，$U$ 中的点在前，它的像也恰好在标签为 $\underline0$ 的第一块。因此 $H$ 是序同构。按拼接定理，$W$ 的序型是 $\rho+_{\mathrm{ord}}\sigma$，原来那条由 $U,V$ 拼成的良序也就有这个序型。
+这两个等式合起来，就是说 $\underline0$ 是序数加法的**双侧单位元**。
 
-## 3. 同一条三块良序的两种读法
+## 2. 序数加法的结合律 {#同一条三块良序的两种读法}
 
-**定理 17（序数加法的结合律）。** 对任意序数 $\alpha,\beta,\gamma$，
+**定理 17（结合律）。** 对任意序数 $\alpha,\beta,\gamma$，
 
 $$
 (\alpha+_{\mathrm{ord}}\beta)+_{\mathrm{ord}}\gamma
 =\alpha+_{\mathrm{ord}}(\beta+_{\mathrm{ord}}\gamma).
 $$
 
-取序型依次为 $\alpha,\beta,\gamma$ 的三块 $A,B,C$，给每块加上自己的标签，使它们互不相交。依次拼接这三块，得到有序集 $T$。这是良序，因为对任意非空子集，先找它碰到的第一块，再取该子集在这一块里的最小元，就得到了整个子集的最小元。以下各块都沿用 $T$ 中的次序，用 $\operatorname{otp}(T)$ 表示 $T$ 的序型。
+### 2.1 怎样给已经拼好的一块取序型？ {#一整块可以怎样重新编号}
 
-**先合前两块。** $A\cup B$ 在 $T$ 的开头，第 2 节给出它的序型为 $\alpha+_{\mathrm{ord}}\beta$。把 $A\cup B$ 整体当作第一块，把 $C$ 当作第二块。每个第一块的点都排在每个第二块的点之前，可以再用一次第 2 节，得到
+先拼接 $\alpha$ 和 $\beta$，得到一块带标签的良序。再接上 $\gamma$ 时，为什么可以用 $\alpha+_{\mathrm{ord}}\beta$ 作为左加数？
 
-$$
-\operatorname{otp}(T)
-=(\alpha+_{\mathrm{ord}}\beta)+_{\mathrm{ord}}\gamma.
-$$
-
-**先合后两块。** $B\cup C$ 按照先 $B$ 后 $C$ 的次序排列，序型是 $\beta+_{\mathrm{ord}}\gamma$。现在把 $A$ 当作第一块，把 $B\cup C$ 整体当作第二块。第 2 节给出
+设 $U,V$ 是任意两个良序，序型分别为 $\rho,\sigma$。取序同构 $u:U\to\rho$ 和 $v:V\to\sigma$。在 $U,V$ 的拼接上逐块定义映射
 
 $$
-\operatorname{otp}(T)
-=\alpha+_{\mathrm{ord}}(\beta+_{\mathrm{ord}}\gamma).
+\ell(x)\longmapsto\ell(u(x)),\qquad
+r(y)\longmapsto r(v(y)).
 $$
 
-两次求的都是同一个 $T$ 的序型，故等式成立。括号记录的是先给哪两块一起编号。例如当 $A,C$ 都非空时，任取 $A$ 中一点和 $C$ 中一点，无论先算哪对括号，前者都排在后者之前。[Klaus Sutner《Computation and Discrete Mathematics》，第 5 章 Ordinal Arithmetic](https://www.cs.cmu.edu/~DMPrimer/pdf/main-fund.pdf#page=108)
+目标是 $\rho,\sigma$ 的带标签拼接。给定目标中的一个点，可以按标签选定 $u^{-1}$ 或 $v^{-1}$，找回它唯一的原像。同块两点的先后由 $u$ 或 $v$ 保留且反映，跨块两点的先后则由标签决定。因此上式给出一个序同构。由定理 SQ2.1，$U,V$ 依次拼接的序型就是 $\rho+_{\mathrm{ord}}\sigma$。这也适用于 $U$ 或 $V$ 本身由若干块拼成的情形。
 
-## 4. 空块和夹在两段中间的一个点
+### 2.2 两种分组之间的对应
 
-最后再看 $\underline0$。右边是空块时，$\alpha+_{\mathrm{ord}}\underline0=\alpha$ 是递归定义的零步。左边是空块时，拼接中只剩第二块的点。把其中每个 $\langle\underline1,\xi\rangle$ 映到原来的 $\xi\in\alpha$，就得到整个拼接到 $\alpha$ 的序同构。因此对每个序数 $\alpha$，
+**证明定理 17。** 记 $X$ 为先拼接 $\alpha,\beta$，再把 $\gamma$ 接在末尾所得的良序。记 $Y$ 为先拼接 $\beta,\gamma$，再把这一整块接在 $\alpha$ 之后所得的良序。由第 2.1 节，
 
 $$
-\underline0+_{\mathrm{ord}}\alpha
-=\alpha
-=\alpha+_{\mathrm{ord}}\underline0.
+\begin{aligned}
+\operatorname{otp}(X)&=(\alpha+_{\mathrm{ord}}\beta)+_{\mathrm{ord}}\gamma,\\
+\operatorname{otp}(Y)&=\alpha+_{\mathrm{ord}}(\beta+_{\mathrm{ord}}\gamma).
+\end{aligned}
 $$
 
-这就是 $\underline0$ 作为**双侧单位元**的含义。第 3 节的证明也允许空块。比如 $B$ 为空时，先合 $A,B$ 会留下 $A$，先合 $B,C$ 会留下 $C$，两种分组都回到 $A$ 后面接 $C$。
+取中间一块的点 $\eta\in\beta$ 来看。在 $X$ 中，它先是内层右块的点 $r(\eta)$，随后随整块进入外层的左块，成为 $\ell(r(\eta))$。在 $Y$ 中，它先进入内层的左块，再随整块进入外层的右块，成为 $r(\ell(\eta))$。按同一方式追踪三块的点，就得到映射 $H:X\to Y$。
 
-用一个算例收笔。在两份 $\omega$ 之间插入一个点，先把这个点和右边那份 $\omega$ 放进同一对括号。由结合律和第 1 节的计算，
+| 点的来源 | 在 $X$ 中的点 $x$ | 在 $Y$ 中的像 $H(x)$ |
+| --- | --- | --- |
+| $\xi\in\alpha$ | $\ell(\ell(\xi))$ | $\ell(\xi)$ |
+| $\eta\in\beta$ | $\ell(r(\eta))$ | $r(\ell(\eta))$ |
+| $\zeta\in\gamma$ | $r(\zeta)$ | $r(r(\zeta))$ |
+
+每一行都给出对应两块之间的双射，且 $X,Y$ 中的每个点各属于唯一一行，所以 $H$ 是双射。若两点来自同一行，两边都按原来的序数次序比较。若来自不同行，两边都按 $\alpha$ 块、$\beta$ 块、$\gamma$ 块的次序比较。因此 $x\prec_X y$ 当且仅当 $H(x)\prec_Y H(y)$。某块为空时，相应的一行没有点，其余各行的论证仍然成立。
+
+于是 $X$ 与 $Y$ 序同构。由标准序型的唯一性，$\operatorname{otp}(X)=\operatorname{otp}(Y)$，定理得证。$\square$
+
+## 3. 交换律的反例 {#把一个点放在自然数列的两端}
+
+结合律的证明保留了三块的先后次序。现在把一个点和一份 $\omega$ 交换位置，直接用第 0 节的递归公式计算。
+
+**先算 $\underline1+_{\mathrm{ord}}\omega$。** 右参数 $\omega$ 是非零极限序数。对每个自然数 $n$，由有限加法的相容性，$\underline1+_{\mathrm{ord}}\underline n=\underline{1+_{\mathrm{nat}}n}=S(\underline n)$。因此
+
+$$
+\underline1+_{\mathrm{ord}}\omega
+=\sup_{n\in\mathbb N}(\underline1+_{\mathrm{ord}}\underline n)
+=\bigcup_{n\in\mathbb N}S(\underline n)
+=\omega.
+$$
+
+最后一个等号可以逐元素验证。每个 $S(\underline n)$ 都只含有限序数，所以并集包含于 $\omega$。反过来，任取 $\underline k\in\omega$，就有 $\underline k\in S(\underline k)$，故并集包含 $\omega$ 的每个元素。
+
+**再算 $\omega+_{\mathrm{ord}}\underline1$。** 这次右参数是后继序数 $\underline1=S(\underline0)$，所以
+
+$$
+\omega+_{\mathrm{ord}}\underline1
+=S(\omega+_{\mathrm{ord}}\underline0)
+=S(\omega)=\omega\cup\{\omega\}.
+$$
+
+因为 $\omega\in S(\omega)$，按序数比较的定义，$\omega<_{\mathrm{ord}}S(\omega)$。两式合起来便是所求的反例。
+
+$$
+\boxed{\underline1+_{\mathrm{ord}}\omega
+=\omega<_{\mathrm{ord}}S(\omega)
+=\omega+_{\mathrm{ord}}\underline1.}
+$$
+
+也可以在同一个底集合上看出差别。取一个点 $p$ 和依次排列的点 $u_0,u_1,\ldots$。若 $p$ 在最前，把 $p$ 编为 $\underline0$，把 $u_n$ 编为 $S(\underline n)$，恰好按顺序用遍 $\omega$ 的全部编号。若 $p$ 在最后，每个 $u_n$ 仍编为 $\underline n$，而 $p$ 之前的整段序型为 $\omega$，故 $p$ 的编号就是 $\omega$。
+
+两种排列使用同一个底集合，恒等映射就给出了它们之间的双射。要得到序同构，还得把后一种排列的最大元 $p$ 送到前一种排列的最大元。前一种排列中每一点之后都还有点，所以这样的序同构不存在。这说明两个良序可以等势而具有不同的序型。
+
+## 4. 在两份 ω 之间插入一个点 {#空块和夹在两段中间的一个点}
+
+把两份 $\omega$ 依次拼接，在中间插入一个点 $p$。若先将 $p$ 算入左边一块，得到的三项和是 $(\omega+_{\mathrm{ord}}\underline1)+_{\mathrm{ord}}\omega$。定理 17 允许我们先合并 $p$ 和右边一块，此时就能用上第 3 节的计算。
 
 $$
 \begin{aligned}
 (\omega+_{\mathrm{ord}}\underline1)+_{\mathrm{ord}}\omega
-  &=\omega+_{\mathrm{ord}}(\underline1+_{\mathrm{ord}}\omega)\\
-  &=\omega+_{\mathrm{ord}}\omega.
+ &=\omega+_{\mathrm{ord}}(\underline1+_{\mathrm{ord}}\omega)\\
+ &=\omega+_{\mathrm{ord}}\omega.
 \end{aligned}
 $$
 
-中间那个点去了哪里？它占据了第二份 $\omega$ 的第一个位置，右边原来的每张卡都向后移了一位。若真把它搬到两份 $\omega$ 之后，它就会成为整条良序的最大元，得到的才是 $S(\omega+_{\mathrm{ord}}\omega)$。
+怎样在两份 $\omega$ 的拼接中找到 $p$ 对应的位置？左边那份 $\omega$ 的各点保持原位，$p$ 占据右边那份 $\omega$ 的第一个位置，右边原来的每个点依次后移一位。因此 $p$ 在右边一块的编号是 $\underline0$，在整条良序中的编号是 $\omega$，因为排在它之前的全部点正好构成左边那份 $\omega$。若把 $p$ 接在两份 $\omega$ **之后**，和就变成 $(\omega+_{\mathrm{ord}}\omega)+_{\mathrm{ord}}\underline1=S(\omega+_{\mathrm{ord}}\omega)$，比刚才的序数严格大。
+
+因此，序数加法在全体序数组成的真类 $\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。交换律则在 $\underline1,\omega$ 这一对序数处失效。
+
+**延伸阅读。** [Francis Su 等，《Ordinal Numbers》](https://math.hmc.edu/funfacts/ordinal-numbers/) · [Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节](https://www.cs.cmu.edu/~DMPrimer/pdf/main-fund.pdf#page=108)
