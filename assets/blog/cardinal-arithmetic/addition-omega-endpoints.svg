@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="362" viewBox="0 0 640 362" role="img" aria-labelledby="title desc">
+  <title id="title">在 ω 之前或之后添一个点</title>
+  <desc id="desc">两行都从左向右读。上行依次是 p、u₀、u₁、u₂ 等，序号从零开始，没有最大元。下行先排完所有有限下标的点，再排 p。p 的序号是 ω，它是整行的最大元。带下划线的数字表示有限序数。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .heading { fill: #e1ebf6; font-size: 27px; font-weight: 600; }
+    .result { fill: #c4d5e5; font-size: 24px; text-anchor: end; }
+    .math { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-style: italic; }
+    .point-label { text-anchor: middle; font-size: 29px; }
+    .band { fill: #132e39; stroke: #426773; }
+    .rank-label { fill: #afc5d9; font-size: 23px; }
+    .rank text { fill: currentColor; font: 29px "Cambria Math", "Times New Roman", "Liberation Serif", serif; text-anchor: middle; }
+    .rank path { stroke: currentColor; stroke-width: 1.6; }
+  </style>
+  <defs>
+    <g id="ellipsis" fill="currentColor">
+      <circle cx="-12" r="2.8"/><circle r="2.8"/><circle cx="12" r="2.8"/>
+    </g>
+    <g id="omega">
+      <path d="M0 0H277" stroke="#668b99" stroke-width="2"/>
+      <g fill="#73dfcf"><circle r="7"/><circle cx="105" r="7"/><circle cx="210" r="7"/></g>
+      <g class="math point-label" fill="#b0f0e7">
+        <text x="0" y="-17">u₀</text><text x="105" y="-17">u₁</text><text x="210" y="-17">u₂</text>
+      </g>
+      <use xlink:href="#ellipsis" x="315" color="#a1e5de"/>
+    </g>
+    <g id="p" fill="#ffcb81">
+      <path d="M0 -9L9 0L0 9L-9 0Z"/>
+      <text y="-17" class="math point-label" fill="#ffdaa4">p</text>
+    </g>
+    <g id="zero" class="rank"><text>0</text><path d="M-8 4H8"/></g>
+    <g id="one" class="rank"><text>1</text><path d="M-8 4H8"/></g>
+    <g id="two" class="rank"><text>2</text><path d="M-8 4H8"/></g>
+    <g id="three" class="rank"><text>3</text><path d="M-8 4H8"/></g>
+  </defs>
+  <rect width="640" height="362" rx="14" fill="#0e192b"/>
+  <text x="26" y="37" class="heading">单点在前</text>
+  <text x="610" y="37" class="result">序型 <tspan class="math">ω</tspan> · 无最大元</text>
+  <rect x="166" y="50" width="442" height="76" rx="10" class="band"/>
+  <use xlink:href="#p" x="113" y="103"/>
+  <use xlink:href="#omega" x="218" y="103"/>
+  <text x="23" y="157" class="rank-label">序号</text>
+  <g color="#dcecfb" transform="translate(0 157)">
+    <use xlink:href="#zero" x="113" color="#ffdaa4"/>
+    <use xlink:href="#one" x="218"/><use xlink:href="#two" x="323"/><use xlink:href="#three" x="428"/>
+    <use xlink:href="#ellipsis" x="533" y="-7"/>
+  </g>
+  <path d="M24 180H616" stroke="#385066" stroke-width="1.4"/>
+
+  <text x="26" y="217" class="heading">单点在后</text>
+  <text x="610" y="217" class="result">序型 <tspan class="math">S(ω)</tspan> · 最大元为 <tspan class="math" fill="#ffdaa4">p</tspan></text>
+  <rect x="74" y="230" width="412" height="76" rx="10" class="band"/>
+  <use xlink:href="#omega" x="113" y="283"/>
+  <use xlink:href="#p" x="548" y="283"/>
+  <text x="23" y="337" class="rank-label">序号</text>
+  <g color="#dcecfb" transform="translate(0 337)">
+    <use xlink:href="#zero" x="113"/><use xlink:href="#one" x="218"/><use xlink:href="#two" x="323"/>
+    <use xlink:href="#ellipsis" x="428" y="-7"/>
+    <text x="548" class="math" text-anchor="middle" font-size="32" fill="#ffdaa4">ω</text>
+  </g>
+</svg>

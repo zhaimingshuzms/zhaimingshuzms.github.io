@@ -85,6 +85,8 @@ $$
 \end{aligned}
 $$
 
+![图 1　每一列代表同一块良序。上行先合并 α 和 β，下行先合并 β 和 γ。沿虚线追踪 β 中的点 η，可以在下表第二行读出它在两种分组中的标签。](/assets/blog/cardinal-arithmetic/addition-grouping.svg){width=640 height=334 loading=lazy decoding=async}
+
 取中间一块的点 $\eta\in\beta$ 来看。在 $X$ 中，它先是内层右块的点 $r(\eta)$，随后随整块进入外层的左块，成为 $\ell(r(\eta))$。在 $Y$ 中，它先进入内层的左块，再随整块进入外层的右块，成为 $r(\ell(\eta))$。按同一方式追踪三块的点，就得到映射 $H:X\to Y$。
 
 | 点的来源 | 在 $X$ 中的点 $x$ | 在 $Y$ 中的像 $H(x)$ |
@@ -129,6 +131,8 @@ $$
 $$
 
 也可以在同一个底集合上看出差别。取一个点 $p$ 和依次排列的点 $u_0,u_1,\ldots$。若 $p$ 在最前，把 $p$ 编为 $\underline0$，把 $u_n$ 编为 $S(\underline n)$，恰好按顺序用遍 $\omega$ 的全部编号。若 $p$ 在最后，每个 $u_n$ 仍编为 $\underline n$，而 $p$ 之前的整段序型为 $\omega$，故 $p$ 的编号就是 $\omega$。
+
+![图 2　菱形是新点 p，每个点下方标出它在整条良序中的序号。下行的省略号涵盖其余所有有限下标的点，因此 p 排在整份 ω 之后，成为最大元。](/assets/blog/cardinal-arithmetic/addition-omega-endpoints.svg){width=640 height=362 loading=lazy decoding=async}
 
 两种排列使用同一个底集合，恒等映射就给出了它们之间的双射。要得到序同构，还得把后一种排列的最大元 $p$ 送到前一种排列的最大元。前一种排列中每一点之后都还有点，所以这样的序同构不存在。这说明两个良序可以等势而具有不同的序型。
 

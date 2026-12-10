@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="334" viewBox="0 0 640 334" role="img" aria-labelledby="title desc">
+  <title id="title">序数加法结合律的两种分组</title>
+  <desc id="desc">从左到右都是 α、β、γ 三块。上行 X 先合并前两块，下行 Y 先合并后两块。虚线箭头 H 把上行 β 块中标出的点 η 送到下行 β 块中的同一点。</desc>
+  <style>
+    text { text-anchor: middle; font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .label { fill: #dcecfb; font-size: 25px; }
+    .math { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-style: italic; }
+    .block-name { font-size: 38px; }
+    .bracket { fill: none; stroke: #b9cbdc; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <g id="blocks">
+      <rect x="82" y="-29" width="168" height="58" rx="9" fill="#16343e" stroke="#598f90"/>
+      <rect x="262" y="-29" width="168" height="58" rx="9" fill="#352e2b" stroke="#9e8058"/>
+      <rect x="442" y="-29" width="168" height="58" rx="9" fill="#242e49" stroke="#7589af"/>
+      <g class="math block-name">
+        <text x="166" y="12" fill="#abede4">α</text>
+        <text x="310" y="12" fill="#ffdaa4">β</text>
+        <text x="526" y="12" fill="#c6d9ff">γ</text>
+      </g>
+      <circle cx="374" cy="0" r="6" fill="#ffcb81"/>
+      <text x="396" y="8" class="math" font-size="29" fill="#ffdaa4">η</text>
+    </g>
+  </defs>
+  <rect width="640" height="334" rx="14" fill="#0e192b"/>
+  <text x="256" y="37" class="label">先合并前两块</text>
+  <path class="bracket" d="M83 68V55H429V68"/>
+
+  <g class="math" font-size="34" fill="#e1ebf6">
+    <text x="41" y="116">X</text>
+    <text x="41" y="236">Y</text>
+  </g>
+  <use xlink:href="#blocks" y="106"/>
+  <use xlink:href="#blocks" y="226"/>
+  <path d="M374 118V208" fill="none" stroke="#ffcb81" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <path d="M369 206L374 214L379 206" fill="none" stroke="#ffcb81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="397" y="176" class="math" font-size="29" fill="#ffdaa4">H</text>
+
+  <path class="bracket" d="M263 265V278H609V265"/>
+  <text x="436" y="314" class="label">先合并后两块</text>
+</svg>
