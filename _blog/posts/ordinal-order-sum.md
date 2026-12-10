@@ -89,25 +89,36 @@ $$
 
 ## 3. 从带标签的点回到标准序数
 
-根据[基础笔记 01 的良序表示定理](/blog/ordinal-numbers-foundations/#从任意良序集合回归标准序数)，每个良序集合都与唯一的序数序同构。记
+固定右参数 $\beta$。我们想给 $X_\beta$ 中的点逐个编号，使得从两个编号就能读回这两个点的先后。设 $\kappa$ 是一个序数。一个双射 $h:X_\beta\to\kappa$ 给每个点分配一个编号，$\kappa$ 中的每个编号也恰好用一次。如果对任意 $x,y\in X_\beta$ 还有
 
 $$
-P(\beta):=\operatorname{otp}(X_\beta,\prec).
+x\prec y\quad\Longleftrightarrow\quad h(x)\in h(y),
 $$
 
-也就是说，存在一个双射 $h:X_\beta\to P(\beta)$，使得
+就称 $h$ 为从 $(X_\beta,\prec)$ 到 $(\kappa,\in)$ 的**序同构**。右边的成员关系正是序数之间的严格顺序。
+
+良序表示定理保证这样的序数 $\kappa$ 存在且唯一，给出这一配对的 $h$ 也唯一。我们把整个拼接的序型记为 $P(\beta)$，把给它编号的映射记为 $h_\beta$。[基础笔记 01 的良序表示定理](/blog/ordinal-numbers-foundations/#从任意良序集合回归标准序数)
 
 $$
-x\prec y\iff h(x)\in h(y).
+\begin{aligned}
+P(\beta)&:=\operatorname{otp}(X_\beta,\prec),\\
+h_\beta&:X_\beta\longrightarrow P(\beta).
+\end{aligned}
 $$
 
-在刚才的例子中，按顺序给五个点编号，就得到了这个双射。
+固定 $\beta$ 时也可以把 $h_\beta$ 简写成 $h$。一个点 $x$ 分到什么编号？若 $h_\beta(x)=\xi$，排在 $x$ 之前的点就依次占据 $\xi$ 以下的全部编号。这些编号按原顺序构成的良序，其序型正是 $\xi$。因此，$h_\beta(x)$ 给出的是 $x$ 之前那一段的序型。
+
+这也解释了编号映射为什么唯一。假设两个序同构在某处给出不同编号，由良序性可以取第一个分歧点 $x$。在 $x$ 之前，它们给每个点的编号都相同，而 $x$ 的编号恰是这些前驱编号组成的集合。于是两个映射在 $x$ 处也相同，与 $x$ 的选取矛盾。
+
+回到三个点后面接两个点的例子。此时 $\beta=\underline2$，这张表写出的就是 $h_{\underline2}$。
 
 | 拼接中的点 $x$ | $a_{\underline0}$ | $a_{\underline1}$ | $a_{\underline2}$ | $b_{\underline0}$ | $b_{\underline1}$ |
 | --- | --- | --- | --- | --- | --- |
-| 标准序号 $h(x)$ | $\underline0$ | $\underline1$ | $\underline2$ | $\underline3$ | $\underline4$ |
+| 标准序号 $h_{\underline2}(x)$ | $\underline0$ | $\underline1$ | $\underline2$ | $\underline3$ | $\underline4$ |
 
-这里 $P(\underline2)=\underline5$。留意 $b_{\underline0}$ 的两个编号。它在第二块内部的下标是 $\underline0$，在整个良序中的序号却是 $\underline3$，恰好等于它前面那一段的序型。极限情形也会用到这个观察。
+整行的序型是 $P(\underline2)=\underline5$。点 $b_{\underline0}$ 的下标 $\underline0$ 表示它在第二块排第一。看整行，它前面依次有三个 $a$ 点，所以 $h_{\underline2}(b_{\underline0})=\underline3$。
+
+在有限例子里，数一数前面的点就能得到编号。现在把两个新点依次接在通常次序的自然数后面。这两个新点的前驱段有同样多的点，都是可数无穷集。它们的序型分别是 $\omega$ 和 $S(\omega)$（即 $\omega+_{\mathrm{ord}}\underline1$）。第二段在所有自然数之后多了一个末点，正是刚接上的第一个新点。
 
 **定理 SQ2.1（序数加法的拼接解释）。** 对任意序数 $\alpha,\beta$，都有
 
@@ -199,6 +210,14 @@ $$
 
 我们的拼接多了一个关键条件。每个 $X_\gamma$ 都从 $X_\lambda$ 的起点开始，完整保留了截断位置之前的所有点。
 
+本节固定一个非零极限序数 $\lambda$。第 3 节给每个 $\beta$ 都配了一个 $h_\beta$。现在取 $\beta=\lambda$，用的就是给整个 $X_\lambda$ 编号的映射
+
+$$
+h_\lambda:X_\lambda\longrightarrow P(\lambda).
+$$
+
+每个较早的 $X_\gamma$ 单独看也有自己的 $h_\gamma:X_\gamma\to P(\gamma)$。我们先把这些 $X_\gamma$ 放回 $X_\lambda$ 中，用同一个 $h_\lambda$ 去看各段在 $P(\lambda)$ 中占据哪些位置。
+
 ### 6.1 找到截断位置
 
 **定义 SQ2.2（初段）。** 在良序集合 $(X,\prec)$ 中，若 $Y\subseteq X$ 满足
@@ -222,43 +241,69 @@ $$
 
 ### 6.2 用同一个序同构给所有初段编号
 
-取序同构 $h:X_\lambda\to P(\lambda)$。对任意 $Y\subseteq X_\lambda$，记 $h[Y]=\{h(x):x\in Y\}$。下面计算一个初段的像。
+先分清两种写法。小括号里的 $b_\gamma$ 是一个点，$h_\lambda(b_\gamma)$ 是它的编号。方括号里的 $X_\gamma$ 是一段点，$h_\lambda[X_\gamma]$ 收集这一段里所有点的编号。一般地，对 $Y\subseteq X_\lambda$，写作
+
+$$
+h_\lambda[Y]=\{h_\lambda(x):x\in Y\}.
+$$
+
+沿用第 5 节图里的 $\alpha=\underline3$、$\lambda=\omega$。在 $b_{\underline2}$ 之前，正好排着第 3 节表里的五个点。给这一段取像，得到五个编号组成的集合。截断点本身在整行的序号也可以直接读出。
 
 $$
 \begin{aligned}
-h[X_\gamma]
-&=\{h(x):x\in X_\lambda,\ x\prec b_\gamma\}\\
-&=\{\eta\in P(\lambda):\eta\in h(b_\gamma)\}\\
-&=h(b_\gamma).
+h_\omega[X_{\underline2}]
+  &=\{\underline0,\underline1,\underline2,\underline3,\underline4\}
+    =\underline5,\\
+h_\omega(b_{\underline2})&=\underline5.
 \end{aligned}
 $$
 
-第二个等号成立，因为 $h$ 保持并反映顺序，且每个 $\eta\in P(\lambda)$ 都有原像。最后一个等号用到了序数的传递性。因为 $h(b_\gamma)\in P(\lambda)$，所以 $h(b_\gamma)\subseteq P(\lambda)$，它的元素一个也没有被漏掉。
+两次都得到 $\underline5$，因为冯·诺依曼序数 $\underline5$ 本身就是前五个序号组成的集合。
 
-再看限制映射 $h\restriction X_\gamma$。它把 $X_\gamma$ 序同构地映到 $h[X_\gamma]$，而上式已经说明这个像就是序数 $h(b_\gamma)$。由标准序型的唯一性，
+现在任取 $\gamma<_{\mathrm{ord}}\lambda$，记截断点的编号为 $\delta=h_\lambda(b_\gamma)$。我们来证明 $h_\lambda[X_\gamma]=\delta$。
+
+先取 $\eta\in h_\lambda[X_\gamma]$。按像集的定义，有 $x\in X_\gamma$ 使 $h_\lambda(x)=\eta$。第 6.1 节告诉我们，$x$ 排在 $b_\gamma$ 之前。把这两个点送入 $h_\lambda$，先后关系给出 $h_\lambda(x)\in h_\lambda(b_\gamma)$，即 $\eta\in\delta$。
+
+反过来，取 $\eta\in\delta$。这个 $\eta$ 在哪里能找到原像？因为 $\delta\in P(\lambda)$，而序数 $P(\lambda)$ 是传递集合，所以 $\delta\subseteq P(\lambda)$。于是 $\eta\in P(\lambda)$，属于 $h_\lambda$ 的目标序数。由满射性，存在 $x\in X_\lambda$ 使 $h_\lambda(x)=\eta$。由 $\eta\in\delta$ 可知 $h_\lambda(x)\in h_\lambda(b_\gamma)$。把第 3 节的等价式从右向左读，得到 $x\prec b_\gamma$。所以 $x\in X_\gamma$，从而 $\eta\in h_\lambda[X_\gamma]$。
+
+两个方向合起来，截断点之前的编号恰好是 $\delta$ 的全体元素。
 
 $$
-\boxed{P(\gamma)=h[X_\gamma]=h(b_\gamma).}
+h_\lambda[X_\gamma]=\{\eta\in P(\lambda):\eta\in\delta\}=\delta.
 $$
 
-这正是五点例子中观察到的规律。第二块里一个点在整个良序中的序号，等于这个点之前那一段的序型。
+把 $h_\lambda$ 限制在 $X_\gamma$ 上，并以算出的像集 $\delta$ 为目标，就得到限制映射
+
+$$
+h_\lambda\restriction X_\gamma:
+(X_\gamma,\prec)\longrightarrow(\delta,\in).
+$$
+
+这个限制仍是单射，它取遍 $\delta$，而两个点之间的顺序仍由同一个等价式刻画。因此它是序同构。由代表 $X_\gamma$ 的序数的唯一性，$\delta=P(\gamma)$。这个限制也就是 $X_\gamma$ 自己的编号映射 $h_\gamma$。我们得到了下一步要用的等式
+
+$$
+\boxed{P(\gamma)=h_\lambda[X_\gamma]=h_\lambda(b_\gamma).}
+$$
 
 ### 6.3 合并这些初段
 
-现在可以使用第 5 节证明的覆盖关系。由于 $h$ 是满射，且同一个映射下并集的像等于各个像的并集，
+第 5 节证明了 $X_\lambda$ 中的每个点都在某个 $X_\gamma$ 中。对所有这些点用同一个 $h_\lambda$ 取像，所有初段的像合在一起就覆盖 $h_\lambda[X_\lambda]$。由于 $h_\lambda$ 是满射，这个像就是 $P(\lambda)$。
+
+再回忆序数的上确界。对一个由序数组成的集合，各项的并集就是它们的最小上界。这里 $\xi\leq_{\mathrm{ord}}\zeta$ 等价于 $\xi\subseteq\zeta$。并集包含每一项，因而是上界。任何序数上界也都包含每一项，便必然包含整个并集。[基础笔记 01 的定理 5](/blog/ordinal-numbers-foundations/#第一个无限序数与极限构造)
+
+先用第 5 节的覆盖关系，再把每段的像换成第 6.2 节求出的 $P(\gamma)$，就有
 
 $$
 \begin{aligned}
 P(\lambda)
-&=h[X_\lambda]\\
-&=h\left[\bigcup_{\gamma<_{\mathrm{ord}}\lambda}X_\gamma\right]\\
-&=\bigcup_{\gamma<_{\mathrm{ord}}\lambda}h[X_\gamma]\\
-&=\bigcup_{\gamma<_{\mathrm{ord}}\lambda}P(\gamma)\\
-&=\sup_{\gamma<_{\mathrm{ord}}\lambda}P(\gamma).
+  &=h_\lambda[X_\lambda]\\
+  &=\bigcup_{\gamma<_{\mathrm{ord}}\lambda}h_\lambda[X_\gamma]\\
+  &=\bigcup_{\gamma<_{\mathrm{ord}}\lambda}P(\gamma)\\
+  &=\sup_{\gamma<_{\mathrm{ord}}\lambda}P(\gamma).
 \end{aligned}
 $$
 
-最后一步是[基础笔记 01 的定理 5](/blog/ordinal-numbers-foundations/#第一个无限序数与极限构造)。至此，极限规则也得到了验证。
+这就验证了递归定义在非零极限阶段要求的那条等式。
 
 ## 7. 回到递归定义
 
