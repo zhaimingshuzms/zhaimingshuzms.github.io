@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-addition-laws",
+          "title": "序数加法的结合律与交换律反例",
+          "url": "/blog/ordinal-addition-laws/",
+          "date": "2026-12-10"
+        },
+        {
           "slug": "ordinal-order-sum",
           "title": "Side Quest 02：为什么序数加法描述的是良序拼接？",
           "url": "/blog/ordinal-order-sum/",
