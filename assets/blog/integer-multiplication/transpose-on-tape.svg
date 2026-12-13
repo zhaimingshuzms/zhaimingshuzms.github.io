@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">逐行存放的矩阵在转置前后如何排列</title>
+  <desc id="desc">原矩阵四行依次为 ABCD、EFGH、IJKL、MNOP。转置后四行依次为 AEIM、BFJN、CGKO、DHLP。两条纸带标出 A、E、I、M 从相隔四格到连续排列的位置变化。</desc>
+  <style>
+    text { text-anchor: middle; fill: #dce8f4; font: 600 22px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+    .entry text { font: 24px "SFMono-Regular",Consolas,"Liberation Mono",monospace; fill: #c2d1e5; }
+    .entry .key { font-weight: 700; fill: #a1f7e2; }
+    .frame { stroke: #577089; stroke-width: 1.2; fill: #14233b; }
+    .grid { stroke: #415b78; stroke-width: 1; fill: none; }
+    .selected { fill: #154744; stroke: #70d6c1; stroke-width: 1.6; }
+    .action { fill: #94cbe3; font-size: 21px; font-weight: 400; }
+  </style>
+  <defs>
+    <g id="matrix">
+      <rect class="frame" width="184" height="164" rx="7"/>
+      <path class="grid" d="M46 0v164M92 0v164M138 0v164M0 41h184M0 82h184M0 123h184"/>
+    </g>
+    <g id="tape">
+      <rect class="frame" width="576" height="42" rx="5"/>
+      <path class="grid" d="M36 0v42M72 0v42M108 0v42M144 0v42M180 0v42M216 0v42M252 0v42M288 0v42M324 0v42M360 0v42M396 0v42M432 0v42M468 0v42M504 0v42M540 0v42"/>
+    </g>
+  </defs>
+  <text x="166" y="29">原矩阵</text>
+  <text x="514" y="29">转置矩阵</text>
+  <g class="entry" transform="translate(74 46)">
+    <use href="#matrix"/>
+    <rect class="selected" width="46" height="164" rx="6"/>
+    <path class="grid" d="M0 41h46M0 82h46M0 123h46"/>
+    <text y="29"><tspan class="key" x="23">A</tspan><tspan x="69 115 161">BCD</tspan></text>
+    <text y="70"><tspan class="key" x="23">E</tspan><tspan x="69 115 161">FGH</tspan></text>
+    <text y="111"><tspan class="key" x="23">I</tspan><tspan x="69 115 161">JKL</tspan></text>
+    <text y="152"><tspan class="key" x="23">M</tspan><tspan x="69 115 161">NOP</tspan></text>
+  </g>
+  <text class="action" x="340" y="113">行列互换</text>
+  <path d="M290 134h98m-12-10 12 10-12 10" fill="none" stroke="#94cbe3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="entry" transform="translate(422 46)">
+    <use href="#matrix"/>
+    <rect class="selected" width="184" height="41" rx="6"/>
+    <path class="grid" d="M46 0v41M92 0v41M138 0v41"/>
+    <text y="29" class="key" x="23 69 115 161">AEIM</text>
+    <text y="70" x="23 69 115 161">BFJN</text>
+    <text y="111" x="23 69 115 161">CGKO</text>
+    <text y="152" x="23 69 115 161">DHLP</text>
+  </g>
+  <path d="M24 247h198M458 247h198" stroke="#3e526b"/>
+  <text class="action" x="340" y="254">逐行写入纸带</text>
+  <text x="41" y="310">输入</text>
+  <g class="entry" transform="translate(82 281)">
+    <use href="#tape"/>
+    <g class="selected">
+      <rect width="36" height="42" rx="5"/>
+      <rect x="144" width="36" height="42" rx="5"/>
+      <rect x="288" width="36" height="42" rx="5"/>
+      <rect x="432" width="36" height="42" rx="5"/>
+    </g>
+    <text y="29"><tspan class="key" x="18">A</tspan><tspan x="54 90 126">BCD</tspan><tspan class="key" x="162">E</tspan><tspan x="198 234 270">FGH</tspan><tspan class="key" x="306">I</tspan><tspan x="342 378 414">JKL</tspan><tspan class="key" x="450">M</tspan><tspan x="486 522 558">NOP</tspan></text>
+  </g>
+  <text x="41" y="371">输出</text>
+  <g class="entry" transform="translate(82 342)">
+    <use href="#tape"/>
+    <rect class="selected" width="144" height="42" rx="5"/>
+    <path class="grid" d="M36 0v42M72 0v42M108 0v42"/>
+    <text y="29"><tspan class="key" x="18 54 90 126">AEIM</tspan><tspan x="162 198 234 270 306 342 378 414 450 486 522 558">BFJNCGKODHLP</tspan></text>
+  </g>
+</svg>
