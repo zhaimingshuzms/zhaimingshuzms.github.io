@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="700" height="332" viewBox="0 0 700 332" role="img" aria-labelledby="title desc">
+  <title id="title">在两份 ω 之间插入一点后的序同构</title>
+  <desc id="desc">上行 X 为第一份 ω 后接 p 再接第二份 ω，下行 Y 是原来两份 ω 的拼接。箭头按相同的序号逐列向下配对。左段每个 a 下标 n 对应自身，p 对应 b 下标 0，b 下标 n 对应 b 下标 n 加一。底行标出各列在整条良序中的序号。p 的序号为 ω，它右边的点依次取后继序号。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+    .label { fill: #c5d8e8; font-size: 23px; }
+    .math { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-style: italic; }
+    .name { font-size: 32px; }
+    .ordinal { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-size: 28px; }
+    .guide { stroke: #648198; stroke-width: 2; }
+    .map { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <g id="more" fill="currentColor">
+      <circle cx="-12" r="2.8"/><circle r="2.8"/><circle cx="12" r="2.8"/>
+    </g>
+    <g id="first">
+      <path class="guide" d="M143 0H249"/>
+      <circle cx="143" r="7" fill="#73dfcf"/><circle cx="212" r="7" fill="#73dfcf"/>
+      <use xlink:href="#more" x="273" color="#9ae5dc"/>
+    </g>
+    <g id="right">
+      <path class="guide" d="M447 0H600"/>
+      <circle cx="447" r="7" fill="#a8c8ff"/><circle cx="552" r="7" fill="#a8c8ff"/>
+      <use xlink:href="#more" x="643" color="#bed4ff"/>
+    </g>
+    <path id="down" class="map" d="M0 87V170M-6 163L0 171L6 163"/>
+  </defs>
+  <rect width="700" height="332" rx="14" fill="#0e192b"/>
+  <rect x="103" y="14" width="202" height="236" rx="12" fill="#132e39"/>
+  <rect x="314" y="14" width="372" height="236" rx="12" fill="#1a2941"/>
+  <rect x="320" y="20" width="72" height="224" rx="10" fill="#372f2c" stroke="#ab8854" stroke-width="1.5"/>
+
+  <g fill="#e1ebf6">
+    <text x="53" y="53" class="math" font-size="35">X</text>
+    <text x="53" y="89" class="label">插入后</text>
+    <text x="53" y="198" class="math" font-size="35">Y</text>
+    <text x="53" y="234" class="label">原排列</text>
+  </g>
+  <use xlink:href="#first" y="70"/>
+  <use xlink:href="#right" y="70"/>
+  <path d="M356 60L366 70L356 80L346 70Z" fill="#ffcb81"/>
+  <g class="name">
+    <text x="143" y="48" class="math" fill="#a4ede5">a₀</text>
+    <text x="212" y="48" class="math" fill="#a4ede5">a₁</text>
+    <text x="356" y="48" class="math" fill="#ffdaa4">p</text>
+    <text x="447" y="48" class="math" fill="#c8ddff">b₀</text>
+    <text x="552" y="48" class="math" fill="#c8ddff">b₁</text>
+  </g>
+
+  <use xlink:href="#down" x="143" color="#75c5bc"/>
+  <use xlink:href="#down" x="212" color="#75c5bc"/>
+  <use xlink:href="#down" x="356" color="#ffcb81"/>
+  <use xlink:href="#down" x="447" color="#98b8e4"/>
+  <use xlink:href="#down" x="552" color="#98b8e4"/>
+  <text x="377" y="139" class="math" font-size="28" fill="#ffdaa4">f</text>
+
+  <use xlink:href="#first" y="189"/>
+  <path class="guide" d="M356 189H447"/>
+  <circle cx="356" cy="189" r="7" fill="#a8c8ff"/>
+  <use xlink:href="#right" y="189"/>
+  <g class="name">
+    <text x="143" y="231" class="math" fill="#a4ede5">a₀</text>
+    <text x="212" y="231" class="math" fill="#a4ede5">a₁</text>
+    <text x="356" y="231" class="math" fill="#ffdaa4">b₀</text>
+    <text x="447" y="231" class="math" fill="#c8ddff">b₁</text>
+    <text x="552" y="231" class="math" fill="#c8ddff">b₂</text>
+  </g>
+
+  <path d="M15 265H685" stroke="#385066" stroke-width="1.4"/>
+  <text x="53" y="306" class="label">序号</text>
+  <g fill="#dcecfb" class="ordinal">
+    <text x="143" y="306" class="ordinal">0</text>
+    <text x="212" y="306" class="ordinal">1</text>
+    <path d="M135 310H151M204 310H220" stroke="#dcecfb" stroke-width="1.6"/>
+    <use xlink:href="#more" x="273" y="297" color="#dcecfb"/>
+    <text x="356" y="306" class="math" font-size="32" fill="#ffdaa4">ω</text>
+    <text x="447" y="306" class="math">S(ω)</text>
+    <text x="552" y="306" class="math">S(S(ω))</text>
+    <use xlink:href="#more" x="643" y="297" color="#dcecfb"/>
+  </g>
+</svg>
