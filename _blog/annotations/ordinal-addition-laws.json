@@ -12,6 +12,18 @@
         "start": 0
       },
       "body": "非零极限序数非平凡的情况"
+    },
+    {
+      "id": "2047d631-2b5f-487e-82f2-cbf2dd6efdc2",
+      "anchor": {
+        "block": "b-776ae3bc",
+        "kind": "text",
+        "quote": "右消去律的反例",
+        "prefix": "回到中间插入一点的情形。第 4.1 节的计算还给出了",
+        "suffix": "。把 $\\omega+_{\\mathrm{ord}}\\under",
+        "start": 26
+      },
+      "body": "加$/omega$损失了有限信息"
     }
   ]
 }
