@@ -73,6 +73,19 @@
           "date": "2026-11-28"
         }
       ]
+    },
+    {
+      "slug": "integer-multiplication",
+      "name": "图灵机上的大整数乘法",
+      "url": "/blog/projects/integer-multiplication/",
+      "posts": [
+        {
+          "slug": "integer-multiplication-preface",
+          "title": "前言与目录 · 两个整数相乘，图灵机要走多少步？",
+          "url": "/blog/integer-multiplication-preface/",
+          "date": "2026-12-13"
+        }
+      ]
     }
   ]
 }

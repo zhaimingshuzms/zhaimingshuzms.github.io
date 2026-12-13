@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="从一条乘法指令到一张按列重抄的表，为什么连数据摆放的次序也会影响乘法的速度？沿着竖式、快速卷积和纸带上的矩阵转置，追问最新上界里那个二分之一从何而来。">
+    <title>前言与目录 · 两个整数相乘，图灵机要走多少步？ · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/integer-multiplication/">← 图灵机上的大整数乘法</a>
+<article>
+    <header class="post-heading">
+        <h1>前言与目录 · 两个整数相乘，图灵机要走多少步？</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-13">2026-12-13</time>
+<span>算法 · 计算复杂性 · 大整数乘法 · 傅里叶变换</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#contents" id="toc-contents">专题目录与读法</a></li>
+<li><a href="#split" id="toc-split">一　竖式里的乘法能省掉多少？</a></li>
+<li><a href="#transforms" id="toc-transforms">二　有了 FFT，为什么还要等到 2019 年？</a></li>
+<li><a href="#transpose" id="toc-transpose">三　只交换行和列，能有多难？</a></li>
+<li><a href="#exponent" id="toc-exponent">四　为什么是二分之一？</a></li>
+<li><a href="#open-questions" id="toc-open-questions">读到最后，还剩哪两个问题？</a></li>
+</ul>
+</nav>
+</details>
+<p><em>图灵机上的大整数乘法 · 前言与目录</em></p>
+<p>我最初好奇的是，对数右上角为什么有个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。</p>
+<p>最近听说，OpenAI 把两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 位整数相乘的时间上界又往下推了一步。我去翻了 <a href="https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf">2026 年 11 月 24 日的预印本</a>。这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 是每个输入的二进制位数。论文给出一台确定性多带图灵机，程序、有限字母表和纸带数都固定。记它在这类输入上写出完整乘积的最坏步数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(n)</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(n)\le n(1+\log n)^{1/2+o(1)}.
+</annotation></semantics></math></p>
+<p>我原以为，要看懂这个指数，得先去找快速傅里叶变换里哪几层运算可以省掉。读到引言，倒是有一个更容易说清楚的问题让我停了下来。</p>
+<blockquote>
+<p>把一张表逐行抄到一条纸带上。现在要把它逐列抄到另一条纸带上。这件事和两个整数相乘有什么关系？</p>
+</blockquote>
+<p>写算法题时，如果两个数和乘积都装得进一个机器字，我通常会把一次乘法记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。遇到高精度乘法，就得把数拆开，考虑怎么少做几次小乘法。至于把哪一位从哪里拿到哪里，我很少会像数乘法次数那样，一步一步地数。</p>
+<p>在图灵机上，每条纸带的读写头一步至多走一格。哪怕一个加法也不做，光是去取下一个数，时间就可能花在路上。我想借这个专题把这笔账从头算一遍。</p>
+<h2 id="contents">专题目录与读法</h2>
+<p>前七篇是基础笔记，后五篇跟着论文读。每一部分都从前一部分留下的一个问题开始。穿插其间的五篇 <em>Side Quest</em> 可以跳过，主线会交代后文需要用到的结论。目录里尚未加链接的篇目仍在准备中。</p>
+<ul>
+<li>想从竖式自己推一遍，可以从<a href="#split">第一部分 · 分块与插值</a>开始。</li>
+<li>熟悉卷积和 FFT，想弄清位复杂度，可以从<a href="#transforms">第二部分 · 快速变换</a>开始。</li>
+<li>想先看那张表，可以直接读<a href="#transpose">第三部分 · 纸带上的转置</a>，再看<a href="#exponent">第四部分 · 对数上的二分之一</a>。</li>
+</ul>
+<h2 id="split">一　竖式里的乘法能省掉多少？</h2>
+<p>前几篇会反复用到同一道小题。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1101</mn><mn>2</mn></msub><mo>×</mo><msub><mn>1011</mn><mn>2</mn></msub><mo>=</mo><msub><mn>10001111</mn><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1101_2\times 1011_2=10001111_2.
+</annotation></semantics></math></p>
+<p>用十进制写就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>11</mn><mo>=</mo><mn>143</mn></mrow><annotation encoding="application/x-tex">13\times 11=143</annotation></semantics></math>。把两个输入都从中间切开，每两位二进制数看作一块，相当于改用四进制。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">B=4</annotation></semantics></math>，乘开便有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>13</mn><mo>×</mo><mn>11</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>B</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>B</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>6</mn><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mo>+</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+13\times 11
+&amp;=(3B+1)(2B+3)\\
+&amp;=6B^2+(9+2)B+3.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>注意中间的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>。从它们相加的那一步起，后面的进位只会用到它们的和。假如我们已经算出了首尾的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>，再做一次乘法就够了。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>11</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(3+1)(2+3)-6-3=11.
+</annotation></semantics></math></p>
+<p>这个例子里，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3+1</annotation></semantics></math> 已经装不进原来那两位了。少做一次乘法，却把要乘的数变长了。等到每一块都有几千位时，这样做还划算吗？</p>
+<p>1962 年发表的 Karatsuba–Ofman 工作给出了第一个时间复杂度严格低于平方阶的整数乘法算法。沿着 <a href="https://arxiv.org/abs/1407.3360">Toom 和 Cook 的推广</a> 往回看，上面那次把两块加起来的操作，还有另一个名字。把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3t+1</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2t+3</annotation></semantics></math> 都在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math> 处求值，就得到了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3+1</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2+3</annotation></semantics></math>。这一步把竖式带到了多项式插值。</p>
+<ul>
+<li><span id="note-01"><strong>01　写出答案只要线性时间，为什么竖式要平方时间？</strong></span>　固定机器和输入格式，逐步计算一次加法、移位和回卷的代价。</li>
+<li><span id="note-02"><strong>02　Karatsuba 为什么只需要三次乘法？</strong></span>　处理多出来的那一位，推导 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><msub><mo>log</mo><mn>2</mn></msub><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{\log_2 3})</annotation></semantics></math>。</li>
+<li><span id="note-03"><strong>03　Toom–Cook 怎样把乘法变成插值？</strong></span>　把两块推广到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 块，找出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math> 个值足够的原因。</li>
+</ul>
+<blockquote>
+<p><span id="sq-01"><strong>Side Quest 01</strong></span>　每个固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 都能用，为什么不能直接令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k=n</annotation></semantics></math>？</p>
+</blockquote>
+<h2 id="transforms">二　有了 FFT，为什么还要等到 2019 年？</h2>
+<p>在 <a href="/blog/borwein-integrals-foundations/#本专题接下来的路线">Borwein 积分专题</a> 里，我曾把卷积和傅里叶变换放在接下来要走的路上。这里也走到了卷积。竖式中，所有落在同一列的乘积相加，恰好就给出一个卷积系数。带着这个例子去看离散傅里叶变换，求值点为什么要选成单位根，就有了很具体的动机。</p>
+<p>通常说 FFT 只需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>log</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(N\log N)</annotation></semantics></math> 次运算，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> 是变换的长度。要把它翻译成图灵机的步数，还得问每个数占几位，两数相乘要多久，以及下一层需要配对的两个数隔了多远。</p>
+<p>1971 年，Schönhage 和 Strassen 给出了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo>log</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log n\log\log n)</annotation></semantics></math> 的算法，并猜想整数乘法的最优量级是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math>。这个猜想可以拆成两问。</p>
+<ol type="1">
+<li>有没有一台机器，能在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math> 步内完成乘法？</li>
+<li>对每一台能正确完成乘法的机器，最坏情况下都至少需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(n\log n)</annotation></semantics></math> 步吗？</li>
+</ol>
+<p>2007 年，Fürer 把额外的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\log\log n</annotation></semantics></math> 换成了增长慢得多的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mrow><msup><mo>log</mo><mo>*</mo></msup><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">K^{\log^* n}</annotation></semantics></math>。后续工作又把这里的常数 <a href="https://arxiv.org/abs/1802.07932">从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> 逐步降到了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></a>。直到 <a href="https://www.unsw.edu.au/news/2019/04/david-harvey-s-algorithm-multiplies-integers-faster-than-all-pre">2019 年</a>，Harvey 和 van der Hoeven 才给出第一问的肯定答案。<a href="https://annals.math.princeton.edu/2021/193-2/p04">这篇论文</a> 于 2021 年正式发表。那时，第二问仍然悬而未决。</p>
+<ul>
+<li><span id="note-04"><strong>04　一次蝶形运算要走多少步？</strong></span>　用四个求值点算完前面的卷积，分别计算域运算次数和纸带步数。</li>
+<li><span id="note-05"><strong>05　Schönhage–Strassen 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\log\log n</annotation></semantics></math> 从哪里来？</strong></span>　从模 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>t</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^t+1</annotation></semantics></math> 的带符号移位，追到递归树的每一层。</li>
+<li><span id="note-06"><strong>06　Fürer 怎样把递归层数降到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>log</mo><mo>*</mo></msup><mi>n</mi></mrow><annotation encoding="application/x-tex">\log^* n</annotation></semantics></math>？</strong></span>　比较反复开平方和反复取对数，跟踪每层累积的常数。</li>
+<li><span id="note-07"><strong>07　递归还在继续，为什么额外因子消失了？</strong></span>　读高斯重采样和多维变换，并从原论文的递推式推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math>。</li>
+</ul>
+<blockquote>
+<p><span id="sq-02"><strong>Side Quest 02</strong></span>　同一个多项式乘积，普通卷积、循环卷积和负循环卷积各保留了什么？</p>
+<p><span id="sq-03"><strong>Side Quest 03</strong></span>　如果读到下一位之前就必须输出当前位，已有的<a href="https://dspace.mit.edu/entities/publication/f88aa763-f842-43e9-a2f5-9247e9c36559">在线乘法下界</a>能否用来回答第二问？</p>
+</blockquote>
+<h2 id="transpose">三　只交换行和列，能有多难？</h2>
+<p>现在回到开头那张表。为了看清每一格的去向，先用字母标记它们。原矩阵和转置矩阵都按行写到纸带上。</p>
+<figure>
+<img src="/assets/blog/integer-multiplication/transpose-on-tape.svg" loading="lazy" decoding="async" alt="观察 A、E、I、M 四个位置。输入中相邻两项之间隔着三格，输出中它们恰好占据开头连续的四格。" />
+<figcaption aria-hidden="true">观察 A、E、I、M 四个位置。输入中相邻两项之间隔着三格，输出中它们恰好占据开头连续的四格。</figcaption>
+</figure>
+<p>读到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 后，向右走四格就能读到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>。这样抄完第一列，再回头找 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>，当然能得到正确的答案。可是，机器也可以利用别的纸带暂存数据，甚至先把几格里的信息合在一起，过一会儿再还原。要证明任何机器都快不了，得把这些可能性一并考虑进去。</p>
+<p>2025 年，Harvey 和 van der Hoeven <a href="https://arxiv.org/abs/2503.22848">证明了一个归约</a>。给我一台会做整数乘法的机器，我就可以用它来转置二进制矩阵。记矩阵的总位数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，除了常数次 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 位乘法，另需的工作量只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>log</mo><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(m\log\log m)</annotation></semantics></math>。</p>
+<p>我喜欢这个归约的地方，在于同一个结论可以顺着两个方向读。要是转置至少需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(m\log m)</annotation></semantics></math> 步，那么乘法也逃不过这个下界。反过来，要是乘法可以更快，我们连那张表也能抄得更快。</p>
+<p>OpenAI <a href="https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/paper.pdf">署期 2026 年 9 月的预印本</a> 给出的上界是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>κ</mi></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>κ</mi><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>182</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O\bigl(n(\log n)^{1-\kappa}\bigr),\qquad
+\kappa=2^{-182}.
+</annotation></semantics></math></p>
+<p>这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> 小得让人很容易忽略它。可只要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> 是一个固定的正数，两种增长率的比值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mi>κ</mi></mrow></msup><annotation encoding="application/x-tex">(\log n)^{-\kappa}</annotation></semantics></math> 就趋于零。于是，1971 年留下的第二问有了否定答案。</p>
+<ul>
+<li><span id="note-08"><strong>08　乘法怎样帮我们转置矩阵？</strong></span>　看清如何编码、读回结果，再数一数额外走的步数。</li>
+<li><span id="note-09"><strong>09　怎样少扫几遍纸带？</strong></span>　看地址交换与蝶形运算怎样共享工作，理解第一次突破 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\log n</annotation></semantics></math> 的构造。</li>
+</ul>
+<h2 id="exponent">四　为什么是二分之一？</h2>
+<p>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>182</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-2^{-182}</annotation></semantics></math> 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/2+o(1)</annotation></semantics></math>，这个指数是怎么降下来的？<a href="https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf">同期的傅里叶变换论文</a> 里有个很小的例子，适合拿来入手。</p>
+<p>三个符号各取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>。若有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 个负号，乘积就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></msup><annotation encoding="application/x-tex">(-1)^c</annotation></semantics></math>。一次多项式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2c-3</annotation></semantics></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c=1,2</annotation></semantics></math> 时恰好给出正确答案。八种符号组合中，它算对了六种。</p>
+<p>把这个小例子放进傅里叶变换里，可以给八行数据各安排一种符号翻转。固定一个频率看，仍然是六行算对，两行算错。麻烦在于，换一个频率，出错的两行也可能换了位置。要是为了修正它们，最后给每一行都做了一次完整的变换，那就白忙了。</p>
+<p>能不能只对少数几个线性组合做完整变换，就把所有行里的错误一起修好？这是我读到这里最想弄清楚的一步。</p>
+<ul>
+<li><span id="note-10"><strong>10　只在中间算对的多项式，怎样给出精确答案？</strong></span>　从三个符号推广到批量预测，研究例外如何随频率改变。</li>
+<li><span id="note-11"><strong>11　从线性电路到一台真正的乘法机</strong></span>　把短变换、数据重排、精度和进位放在一起，解释同一台机器如何处理所有长度。</li>
+<li><span id="note-12"><strong>12　还能把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> 降到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.49</mn><annotation encoding="application/x-tex">0.49</annotation></semantics></math> 吗？</strong></span>　回到矩阵转置，读出条件下界里对 3-SAT 的假设究竟用在何处。</li>
+</ul>
+<blockquote>
+<p><span id="sq-04"><strong>Side Quest 04</strong></span>　为什么在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">0,1,\ldots,m</annotation></semantics></math> 上精确表示奇偶性的实多项式，次数至少为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>？</p>
+<p><span id="sq-05"><strong>Side Quest 05</strong></span>　对照 <a href="https://github.com/openai/math/blob/main/lean/docs/379.md">Lean 形式化声明</a> 和<a href="https://bigospeedrun.com/receipts/openai-multitape-nov24-2026-45546103830-1">第三方复核记录</a>，哪些结论经过了检查？</p>
+</blockquote>
+<h2 id="open-questions">读到最后，还剩哪两个问题？</h2>
+<p>开头的上界不依赖额外猜想。对任意固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>，同一台确定性多带图灵机都能在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>ε</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>ε</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_\varepsilon(n(\log n)^{1/2+\varepsilon})</annotation></semantics></math> 步内写出完整乘积。能不能把这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> 直接取成零，做到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msqrt><mrow><mo>log</mo><mi>n</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\sqrt{\log n})</annotation></semantics></math>？</p>
+<p>另一个问题从相反的方向问。11 月的论文在关于 3-SAT 的弱指数时间假设（按变量数衡量的 Weak ETH）下，证明了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msqrt><mrow><mo>log</mo><mi>n</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(n\sqrt{\log n})</annotation></semantics></math> 的最坏时间下界。如果拿掉这个假设，我们还能证明多少？</p>
+<p>这两个问题就先留在目录的末尾。第一篇里，我们把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1101</mn><annotation encoding="application/x-tex">1101</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011</mn><annotation encoding="application/x-tex">1011</annotation></semantics></math> 写到纸带上，从读写头所在的第一格开始数。</p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "integer-multiplication-preface", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/integer-multiplication/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>
