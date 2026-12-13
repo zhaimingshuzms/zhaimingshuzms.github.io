@@ -62,7 +62,7 @@
     {
       "title": "4.4 如果把这个点接到末尾呢？",
       "anchor": "如果把这个点接到末尾呢",
-      "text": "若把 $p$ 改接在两份 $\\omega$ 的末尾，$p$ 就成了最大元。原来的 $Y$ 中，每个 $a_n$ 之后还有 $a_{n+1}$，每个 $b_n$ 之后也还有 $b_{n+1}$，所以 $Y$ 没有最大元。此时两个良序不可能序同构，所得序型严格增大。\n\n$$(\\omega+_{\\mathrm{ord}}\\omega)+_{\\mathrm{ord}}\\underline1\n=S(\\omega+_{\\mathrm{ord}}\\omega)\n>_{\\mathrm{ord}}\\omega+_{\\mathrm{ord}}\\omega.$$\n\n回到中间插入一点的情形。第 4.1 节的计算还给出了右消去律的反例。把 $\\omega+_{\\mathrm{ord}}\\underline1$ 写成 $S(\\omega)$，就有\n\n$$S(\\omega)+_{\\mathrm{ord}}\\omega\n=\\omega+_{\\mathrm{ord}}\\omega,\\qquad S(\\omega)\\ne\\omega.$$\n\n如果从等号两边消去最右侧的 $\\omega$，就会得到错误的结论 $S(\\omega)=\\omega$。\n\n综上，序数加法在全体序数组成的真类 $\\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。第 3 节给出了交换律的反例，本节又说明了右消去律也会失效。\n\n延伸阅读。 Francis Su 等，《Ordinal Numbers》 · Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节"
+      "text": "若把 $p$ 改接在两份 $\\omega$ 的末尾，$p$ 就成了最大元。原来的 $Y$ 中，每个 $a_n$ 之后还有 $a_{n+1}$，每个 $b_n$ 之后也还有 $b_{n+1}$，所以 $Y$ 没有最大元。此时两个良序不可能序同构，所得序型严格增大。\n\n$$(\\omega+_{\\mathrm{ord}}\\omega)+_{\\mathrm{ord}}\\underline1\n=S(\\omega+_{\\mathrm{ord}}\\omega)\n>_{\\mathrm{ord}}\\omega+_{\\mathrm{ord}}\\omega.$$\n\n回到中间插入一点的情形。第 4.1 节的计算还给出了右消去律的反例。把 $\\omega+_{\\mathrm{ord}}\\underline1$ 写成 $S(\\omega)$，就有\n\n$$S(\\omega)+_{\\mathrm{ord}}\\omega\n=\\omega+_{\\mathrm{ord}}\\omega,\\qquad S(\\omega)\\ne\\omega.$$\n\n如果从等号两边消去最右侧的 $\\omega$，就会得到错误的结论 $S(\\omega)=\\omega$。\n\n综上，序数加法在全体序数组成的真类 $\\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。第 3 节给出了交换律的反例，本节又说明了右消去律也会失效。\n\n在右边加上 $\\omega$ 之后，哪些不同的起点会得到相同的结果？Side Quest 03《序数加法的同余关系——从有限尾项到商结构》 继续讨论这个问题。\n\n延伸阅读。 Francis Su 等，《Ordinal Numbers》 · Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节"
     }
   ]
 }

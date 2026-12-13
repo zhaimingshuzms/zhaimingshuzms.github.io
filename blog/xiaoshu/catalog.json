@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-addition-congruence",
+          "title": "Side Quest 03：序数加法的同余关系——从有限尾项到商结构",
+          "url": "/blog/ordinal-addition-congruence/",
+          "date": "2026-12-13"
+        },
+        {
           "slug": "ordinal-addition-laws",
           "title": "序数加法的结合律与交换律反例",
           "url": "/blog/ordinal-addition-laws/",
