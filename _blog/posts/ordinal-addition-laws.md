@@ -213,4 +213,6 @@ $$
 
 综上，序数加法在全体序数组成的真类 $\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。第 3 节给出了交换律的反例，本节又说明了右消去律也会失效。
 
+在右边加上 $\omega$ 之后，哪些不同的起点会得到相同的结果？[Side Quest 03《序数加法的同余关系——从有限尾项到商结构》](/blog/ordinal-addition-congruence/) 继续讨论这个问题。
+
 **延伸阅读。** [Francis Su 等，《Ordinal Numbers》](https://math.hmc.edu/funfacts/ordinal-numbers/) · [Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节](https://www.cs.cmu.edu/~DMPrimer/pdf/main-fund.pdf#page=108)

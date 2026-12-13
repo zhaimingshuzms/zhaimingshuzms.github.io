@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="342" viewBox="0 0 740 342" role="img" aria-labelledby="title desc">
+  <title id="title">序数的前三个有限尾项等价类</title>
+  <desc id="desc">从左到右三段依次从零、ω、δ 起，其中 δ 是 ω 加 ω。上行每一段中的所有点经 π 都映到自己的起点，经 L 都映到下一段的起点。例如 ω 和它的后继都被 π 送到 ω，被 L 送到 δ。</desc>
+  <style>
+    text { text-anchor: middle; font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .label { fill: #d2e2f3; font-size: 23px; }
+    .symbol { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-style: italic; font-size: 31px; }
+    .rank { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-size: 29px; }
+    .line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  </style>
+  <defs>
+    <g id="series" fill="currentColor">
+      <path class="line" d="M-66 0H26" stroke-opacity=".6"/>
+      <circle cx="-66" r="6"/><circle cx="0" r="6"/>
+      <circle cx="45" r="2.6"/><circle cx="56" r="2.6"/><circle cx="67" r="2.6"/>
+      <path class="line" d="M-78 20V27Q-78 32 -72 32H-9L0 41L9 32H72Q78 32 78 27V20"/>
+    </g>
+    <g id="zero" fill="currentColor">
+      <text class="rank">0</text>
+      <path class="line" d="M-8 4H8"/>
+    </g>
+  </defs>
+  <rect width="740" height="342" rx="16" fill="#0e192b"/>
+  <rect x="120" y="16" width="191" height="310" rx="12" fill="#14303a"/>
+  <rect x="323" y="16" width="191" height="310" rx="12" fill="#352e2a" stroke="#b79360" stroke-width="1.5"/>
+  <rect x="526" y="16" width="191" height="310" rx="12" fill="#1b2b46"/>
+  <path d="M18 232H721" stroke="#678099" stroke-dasharray="4 6" stroke-opacity=".7"/>
+  <g class="label">
+    <text x="61" y="53">序数</text>
+    <text x="61" y="198">段首</text>
+    <text x="61" y="291">下一段</text>
+  </g>
+  <g fill="#e4effe">
+    <text x="61" y="91" class="symbol">α</text>
+    <text x="61" y="163" class="symbol">π(α)</text>
+    <text x="61" y="261" class="symbol">L(α)</text>
+  </g>
+  <g transform="translate(215 0)" fill="#a6ede4" color="#82dbce">
+    <use xlink:href="#zero" x="-66" y="58"/>
+    <text class="rank" y="58">1</text>
+    <path class="line" d="M-8 62H8"/>
+    <use xlink:href="#series" y="84"/>
+    <use xlink:href="#zero" y="188"/>
+    <text y="289" class="symbol">ω</text>
+  </g>
+  <g transform="translate(418 0)" fill="#ffdaa4" color="#ffcb81">
+    <text x="-66" y="58" class="symbol">ω</text>
+    <text y="58" class="symbol">S(ω)</text>
+    <use xlink:href="#series" y="84"/>
+    <text y="188" class="symbol">ω</text>
+    <text y="289" class="symbol">δ</text>
+  </g>
+  <g transform="translate(621 0)" fill="#c4d9ff" color="#a2c5ff">
+    <text x="-66" y="58" class="symbol">δ</text>
+    <text y="58" class="symbol">S(δ)</text>
+    <use xlink:href="#series" y="84"/>
+    <text y="188" class="symbol">δ</text>
+    <text y="289" class="symbol">δ + ω</text>
+  </g>
+</svg>
