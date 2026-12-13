@@ -42,7 +42,27 @@
     {
       "title": "4. 在两份 ω 之间插入一个点",
       "anchor": "空块和夹在两段中间的一个点",
-      "text": "把两份 $\\omega$ 依次拼接，在中间插入一个点 $p$。若先将 $p$ 算入左边一块，得到的三项和是 $(\\omega+_{\\mathrm{ord}}\\underline1)+_{\\mathrm{ord}}\\omega$。定理 17 允许我们先合并 $p$ 和右边一块，此时就能用上第 3 节的计算。\n\n$$\\begin{aligned}\n(\\omega+_{\\mathrm{ord}}\\underline1)+_{\\mathrm{ord}}\\omega\n &=\\omega+_{\\mathrm{ord}}(\\underline1+_{\\mathrm{ord}}\\omega)\\\\\n &=\\omega+_{\\mathrm{ord}}\\omega.\n\\end{aligned}$$\n\n怎样在两份 $\\omega$ 的拼接中找到 $p$ 对应的位置？左边那份 $\\omega$ 的各点保持原位，$p$ 占据右边那份 $\\omega$ 的第一个位置，右边原来的每个点依次后移一位。因此 $p$ 在右边一块的编号是 $\\underline0$，在整条良序中的编号是 $\\omega$，因为排在它之前的全部点正好构成左边那份 $\\omega$。若把 $p$ 接在两份 $\\omega$ 之后，和就变成 $(\\omega+_{\\mathrm{ord}}\\omega)+_{\\mathrm{ord}}\\underline1=S(\\omega+_{\\mathrm{ord}}\\omega)$，比刚才的序数严格大。\n\n因此，序数加法在全体序数组成的真类 $\\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。交换律则在 $\\underline1,\\omega$ 这一对序数处失效。\n\n延伸阅读。 Francis Su 等，《Ordinal Numbers》 · Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节"
+      "text": "把两份 $\\omega$ 依次拼接，再在中间插入一个新点 $p$。右边的第一个点多了一个前驱，序号也随之改变。为什么整条良序的序型却可以保持不变？"
+    },
+    {
+      "title": "4.1 两份 ω 的交界在哪里？",
+      "anchor": "两份-ω-的交界在哪里",
+      "text": "取两份互不相交的良序 $A=\\{a_n:n\\in\\mathbb N\\}$ 和 $B=\\{b_n:n\\in\\mathbb N\\}$，各自按自然数下标从小到大排列。把 $A$ 的每个点都排在 $B$ 的每个点之前，记所得良序为 $Y$。它的序型是 $\\omega+_{\\mathrm{ord}}\\omega$。\n\n左边的 $A$ 没有最后一个点，右边的 $B$ 却有第一个点 $b_0$。因此可以用 $b_0$ 确定插入的位置。取 $p\\notin A\\cup B$，保留所有旧点的先后关系，并规定\n\n$$\\forall m,n\\in\\mathbb N,\\qquad a_m\\prec_X p\\prec_X b_n.$$\n\n记插入后的良序为 $X$。在 $X$ 中，$p$ 是 $b_0$ 的直接前驱。反过来看，$p$ 自己有直接前驱吗？排在 $p$ 之前的任一点 $a_m$ 与 $p$ 之间都还有 $a_{m+1}$，所以没有。\n\n先把 $p$ 接在 $A$ 后面，再接上 $B$，就得到下面第一行。由定理 17 改变分组后，括号内恰好是第 3 节计算过的和。\n\n$$\\begin{aligned}\n\\operatorname{otp}(X)\n &=(\\omega+_{\\mathrm{ord}}\\underline1)+_{\\mathrm{ord}}\\omega\\\\\n &=\\omega+_{\\mathrm{ord}}(\\underline1+_{\\mathrm{ord}}\\omega)\\\\\n &=\\omega+_{\\mathrm{ord}}\\omega\n =\\operatorname{otp}(Y).\n\\end{aligned}$$"
+    },
+    {
+      "title": "4.2 新点 p 对应到哪里？",
+      "anchor": "新点-p-对应到哪里",
+      "text": "从 $X$ 到 $Y$ 构造一个序同构。先让左边的每个 $a_n$ 对应到它自己。接下来，$X$ 中紧接着整个 $A$ 的第一个点是 $p$，$Y$ 中占据这个位置的是 $b_0$。一旦让 $p$ 对应到 $b_0$，那么 $X$ 中的 $b_0$ 就要对应到 $Y$ 中的 $b_1$，再往后依此类推。\n\n图 3　沿箭头从插入后的 X 读向原来的 Y。同一列的两个点在各自良序中序号相同。上行的 p 对应下行的 b₀，上行的 b₀ 则对应下行的 b₁。\n图 3　沿箭头从插入后的 X 读向原来的 Y。同一列的两个点在各自良序中序号相同。上行的 p 对应下行的 b₀，上行的 b₀ 则对应下行的 b₁。\n\n图中的箭头给出映射 $f:X\\to Y$。对每个自然数编号 $n$，规定\n\n$$\\boxed{f(a_n)=a_n,\\qquad f(p)=b_0,\\qquad f(b_n)=b_{n+1}.}$$\n\n为什么每个点都恰好对应一次？ 从下往上读图。下行的 $a_n$ 只有原像 $a_n$，$b_0$ 只有原像 $p$。对于其余的 $b_k$，因为 $k>0$，存在唯一的自然数 $n$ 使得 $k=n+1$，所以 $b_k$ 的唯一原像是 $b_n$。这就证明了 $f$ 是双射。\n\n为什么先后次序也相同？ 左段的次序逐点保留。在右段中，$p$ 排在每个 $b_n$ 之前，它的像 $b_0$ 也排在每个 $b_{n+1}$ 之前。任取 $b_m,b_n$，有 $b_m\\prec_X b_n$ 当且仅当 $m<n$，这又等价于 $m+1<n+1$，即 $b_{m+1}\\prec_Y b_{n+1}$。跨段比较时，两行中都是 $A$ 的点排在前面。故对任意 $x,y\\in X$，都有\n\n$$x\\prec_X y\\quad\\Longleftrightarrow\\quad f(x)\\prec_Y f(y).$$\n\n因此 $f$ 是从 $X$ 到 $Y$ 的序同构。这里用到了右边那份 $\\omega$ 没有最后一点。若把它换成只有三个点的良序，$p,b_0,b_1$ 依次对应到 $b_0,b_1,b_2$ 后，最后一个点 $b_2$ 就找不到对应的位置了。"
+    },
+    {
+      "title": "4.3 点的下标与它在整条良序中的序号",
+      "anchor": "点的下标与它在整条良序中的序号",
+      "text": "图 3 中，上下两行的 $b_0$ 为什么没有对齐？下标 $0$ 表示它是 $B$ 的第一个点。它在整条良序中的序号，等于排在它之前的所有点构成的初段的序型。Side Quest 02，第 3 节\n\n在 $Y$ 中，$b_0$ 之前恰好是 $A$，故其序号为 $\\omega$。在 $X$ 中，$b_0$ 之前是 $A$ 后面再接一个 $p$，故其序号为 $S(\\omega)$。此时序号 $\\omega$ 由谁占据？正是 $p$。它在重新分组后的右段 $\\{p\\}\\cup B$ 中排第一，段内序号为 $\\underline0$。放回整个 $X$，它之前恰好有一整份 $A$，因此序号为 $\\omega$。"
+    },
+    {
+      "title": "4.4 如果把这个点接到末尾呢？",
+      "anchor": "如果把这个点接到末尾呢",
+      "text": "若把 $p$ 改接在两份 $\\omega$ 的末尾，$p$ 就成了最大元。原来的 $Y$ 中，每个 $a_n$ 之后还有 $a_{n+1}$，每个 $b_n$ 之后也还有 $b_{n+1}$，所以 $Y$ 没有最大元。此时两个良序不可能序同构，所得序型严格增大。\n\n$$(\\omega+_{\\mathrm{ord}}\\omega)+_{\\mathrm{ord}}\\underline1\n=S(\\omega+_{\\mathrm{ord}}\\omega)\n>_{\\mathrm{ord}}\\omega+_{\\mathrm{ord}}\\omega.$$\n\n回到中间插入一点的情形。第 4.1 节的计算还给出了右消去律的反例。把 $\\omega+_{\\mathrm{ord}}\\underline1$ 写成 $S(\\omega)$，就有\n\n$$S(\\omega)+_{\\mathrm{ord}}\\omega\n=\\omega+_{\\mathrm{ord}}\\omega,\\qquad S(\\omega)\\ne\\omega.$$\n\n如果从等号两边消去最右侧的 $\\omega$，就会得到错误的结论 $S(\\omega)=\\omega$。\n\n综上，序数加法在全体序数组成的真类 $\\mathrm{Ord}$ 上满足幺半群的两条运算公理，即结合律与双侧单位元律。第 3 节给出了交换律的反例，本节又说明了右消去律也会失效。\n\n延伸阅读。 Francis Su 等，《Ordinal Numbers》 · Klaus Sutner，《Computation and Discrete Mathematics》，第 5 章的 “Ordinal Arithmetic” 小节"
     }
   ]
 }
