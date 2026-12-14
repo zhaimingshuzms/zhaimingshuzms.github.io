@@ -92,6 +92,19 @@
           "date": "2026-12-13"
         }
       ]
+    },
+    {
+      "slug": "uncategorized",
+      "name": "未分类",
+      "url": "/blog/projects/uncategorized/",
+      "posts": [
+        {
+          "slug": "website",
+          "title": "website",
+          "url": "/blog/website/",
+          "date": "2026-12-14"
+        }
+      ]
     }
   ]
 }
