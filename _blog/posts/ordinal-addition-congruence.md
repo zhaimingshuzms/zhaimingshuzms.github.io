@@ -47,7 +47,25 @@ $$
 
 ### 2.1 从任意序数退回到这一段的起点
 
-从 $S(S(\omega))$ 出发，连续取两次直接前驱便到达 $\omega$。到这里就停下了，因为 $\omega$ 没有最大元，也就没有直接前驱。若从 $\underline2$ 出发，同样的操作会停在 $\underline0$。
+**前驱与直接前驱。** 对序数 $\alpha$，凡满足 $\beta<\alpha$ 的序数 $\beta$，都称为 $\alpha$ 的**前驱**。若其中某个 $\beta$ 与 $\alpha$ 之间没有其他序数，就称 $\beta$ 为 $\alpha$ 的**直接前驱**。例如，$\underline0$ 和 $\underline1$ 都是 $\underline2$ 的前驱，只有 $\underline1$ 是它的直接前驱。
+
+因为 $\xi<\alpha$ 等价于 $\xi\in\alpha$，所以 $\alpha$ 的全体前驱恰好组成集合 $\alpha$。对给定的 $\beta\in\alpha$，若还有 $\xi\in\alpha$ 满足 $\beta<\xi$，就有 $\beta<\xi<\alpha$。这说明直接前驱恰好是 $\alpha$ 的最大元。写成公式就是
+
+$$
+\begin{aligned}
+&\beta\text{ 是 }\alpha\text{ 的直接前驱}\\
+\iff{}&\beta\in\alpha\ \land\ (\forall\xi\in\alpha,\ \xi\leq\beta)\\
+\iff{}&\alpha=\beta\cup\{\beta\}=S(\beta).
+\end{aligned}
+$$
+
+最后一个等价关系见 [Side Quest 01 的定理 SQ1.1](/blog/ordinal-limit-construction/#极限序数与最大元)。最大元若存在便唯一。因此直接前驱运算 $\operatorname{pred}$ 的定义域是全体后继序数，对任意序数 $\beta$ 都有
+
+$$
+\operatorname{pred}(S(\beta))=\beta.
+$$
+
+零序数 $\underline0$ 没有前驱。$\omega$ 的前驱则有无穷多个，但任取 $\underline n<\omega$ 都有 $\underline n<S(\underline n)<\omega$，所以 $\omega$ 没有直接前驱。从 $S(S(\omega))$ 出发，能连续取两次直接前驱，到达 $\omega$ 后便停止。一般地，这样的过程一定会在有限步内停止吗？
 
 **定理 SQ3.1（有限尾项分解）。** 任意序数 $\alpha$ 都可以唯一地写成
 
@@ -57,13 +75,17 @@ $$
 
 其中 $\lambda$ 为零序数或非零极限序数，$n\in\mathbb N$。
 
-**存在性。** 若当前序数是后继序数，就取它的直接前驱。假设这一过程经过任意有限步都没有停止，由自然数递归便得到一列序数
+**存在性。** 为了在每一步都有确定的取值，沿用[基础笔记 02 第 7 节](/blog/ordinal-limit-structure/#后继与并集的一元代数结构)的并集运算 $U(\xi)=\bigcup\xi$。当 $\xi=S(\beta)$ 时，$U(\xi)=\beta=\operatorname{pred}(\xi)$。当 $\xi$ 为零或非零极限序数时，$U(\xi)=\xi$。例如，$U(\omega)=\omega$ 表示运算已经停在原处，此时 $\operatorname{pred}(\omega)$ 无定义。
+
+由自然数递归定义
 
 $$
-\alpha_0=\alpha,\qquad \alpha_{n+1}<\alpha_n.
+\alpha_0=\alpha,\qquad \alpha_{n+1}=U(\alpha_n).
 $$
 
-由替换公理，这列序数的值域是一个非空集合。取其中的最小元 $\alpha_k$，下一项 $\alpha_{k+1}$ 也在值域中，却更小，矛盾。因此经过某个有限步数 $n$，我们会到达一个零序数或非零极限序数 $\lambda$。从 $\lambda$ 起反向取 $n$ 次后继，就回到 $\alpha$。
+这一列满足 $\alpha_{n+1}\leq\alpha_n$。由替换公理，值域 $\{\alpha_n:n\in\mathbb N\}$ 是非空的序数集合。取其中的最小元 $\alpha_k$。由于下一项 $\alpha_{k+1}$ 也在值域中，最小性给出 $\alpha_k\leq\alpha_{k+1}$，所以 $\alpha_{k+1}=\alpha_k$。
+
+现在取使 $\alpha_{n+1}=\alpha_n$ 成立的**最小**自然数 $n$，记 $\lambda=\alpha_n$。由 $U$ 的取值规则，$\lambda$ 为零或非零极限序数。对每个 $i<n$，有 $\alpha_{i+1}<\alpha_i$，所以这一步取到的恰是直接前驱，即 $\alpha_i=S(\alpha_{i+1})$。从 $\lambda$ 起反向取 $n$ 次后继，便得到 $\alpha=\lambda+\underline n$。若 $n=0$，这就是 $\alpha=\lambda+\underline0=\lambda$。
 
 **唯一性。** 假设 $\lambda+\underline m=\mu+\underline n$，两边的起点都满足要求。若 $\lambda<\mu$，则 $\mu$ 是非零极限序数。每当 $\xi<\mu$，便有 $S(\xi)\leq\mu$，而等号会使 $\mu$ 成为后继序数。故 $S(\xi)<\mu$。从 $\lambda$ 出发，有限次使用这个结论得到
 
