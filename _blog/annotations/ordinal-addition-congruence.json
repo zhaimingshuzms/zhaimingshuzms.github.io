@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "24afc5e3-deb5-48c8-b8e2-db60b4cb2214",
+      "anchor": {
+        "block": "b-e67fa2a3",
+        "kind": "math",
+        "quote": "\n\\boxed{\\alpha\\sim\\beta\\quad\\Longleftrightarrow\\quad\nL(\\alpha)=L(\\beta).}\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "等价类的定义，$L$运算后结果相等"
+    }
+  ]
+}
