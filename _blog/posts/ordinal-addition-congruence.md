@@ -73,7 +73,7 @@ $$
 \alpha=\lambda+\underline n,
 $$
 
-其中 $\lambda$ 为零序数或非零极限序数，$n\in\mathbb N$。
+其中 $\lambda$ 为零序数或非零极限序数，$n\in\mathbb N$。称 $\lambda$ 为 $\alpha$ 的**极限部分**（limit part），记作 $\pi(\alpha)$，称 $\underline n$ 为 $\alpha$ 的**有限尾项**（finite part）。
 
 **存在性。** 为了在每一步都有确定的取值，沿用[基础笔记 02 第 7 节](/blog/ordinal-limit-structure/#后继与并集的一元代数结构)的并集运算 $U(\xi)=\bigcup\xi$。当 $\xi=S(\beta)$ 时，$U(\xi)=\beta=\operatorname{pred}(\xi)$。当 $\xi$ 为零或非零极限序数时，$U(\xi)=\xi$。例如，$U(\omega)=\omega$ 表示运算已经停在原处，此时 $\operatorname{pred}(\omega)$ 无定义。
 
@@ -97,7 +97,16 @@ $$
 
 与假设矛盾。对称地也排除 $\mu<\lambda$。起点相同后，每次取后继都严格增大，故 $m=n$。$\square$
 
-记 $\pi(\alpha)=\lambda$，称 $\underline n$ 为 $\alpha$ 的**有限尾项**。例如 $\pi(S(\omega))=\omega$。这里舍去的是最后一次后继，保留下来的 $\omega$ 仍是无限序数。
+从 $\alpha$ 出发，取 $n$ 次直接前驱，就回到了极限部分 $\pi(\alpha)$。当 $n=0$ 时，$\alpha$ 本身就是这一段的起点。
+
+| 序数 $\alpha$ | 极限部分 $\pi(\alpha)$ | 有限尾项 $\underline n$ |
+| --- | --- | --- |
+| $\underline3$ | $\underline0$ | $\underline3$ |
+| $\omega$ | $\omega$ | $\underline0$ |
+| $S(\omega)$ | $\omega$ | $\underline1$ |
+| $\omega+\omega+\underline3$ | $\omega+\omega$ | $\underline3$ |
+
+第一行用到的是 $\underline3=\underline0+\underline3$。一般地，有限序数的极限部分都是 $\underline0$。这里仍沿用前文的约定，$\underline0$ 不算作极限序数。
 
 ### 2.2 段的起点与下一个极限序数
 
@@ -138,7 +147,13 @@ $$
 
 最后一个等号也可以直接从最小性看出。只要 $\lambda\leq\xi<L(\lambda)$，区间 $(\xi,L(\lambda))$ 中就没有极限序数，所以 $L(\xi)=L(\lambda)$。反过来，从 $\lambda$ 出发的每个有限次后继都严格小于 $L(\lambda)$，两边互相包含。
 
-于是开头问题的全部答案就是
+这个区间包含左端点 $\lambda$，而其中每个元素都大于或等于 $\lambda$。所以，$\alpha$ 的极限部分正是它所在等价类的最小元，即
+
+$$
+\boxed{\lambda=\pi(\alpha)=\min[\alpha].}
+$$
+
+回到开头的问题，$\omega$ 和 $S(\omega)$ 的极限部分都是 $\omega$，这一段的全部元素就是
 
 $$
 [\omega]=\{\omega,S(\omega),S(S(\omega)),\ldots\}.
