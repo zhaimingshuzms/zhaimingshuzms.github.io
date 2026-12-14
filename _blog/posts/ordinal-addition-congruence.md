@@ -83,7 +83,9 @@ $$
 \alpha_0=\alpha,\qquad \alpha_{n+1}=U(\alpha_n).
 $$
 
-这一列满足 $\alpha_{n+1}\leq\alpha_n$。由替换公理，值域 $\{\alpha_n:n\in\mathbb N\}$ 是非空的序数集合。取其中的最小元 $\alpha_k$。由于下一项 $\alpha_{k+1}$ 也在值域中，最小性给出 $\alpha_k\leq\alpha_{k+1}$，所以 $\alpha_{k+1}=\alpha_k$。
+由替换公理，值域 $A=\{\alpha_n:n\in\mathbb N\}$ 是一个集合，且 $\alpha_0=\alpha\in A$。由于 $\alpha_{n+1}\leq\alpha_n$，对每个 $n$ 都有 $\alpha_n\leq\alpha$，即 $\alpha_n\in S(\alpha)$。因此 $A$ 是序数 $S(\alpha)$ 的非空子集，由 $S(\alpha)$ 上的严格良序性可知，$A$ 有最小元，记为 $\alpha_k$。
+
+由于下一项 $\alpha_{k+1}$ 也在 $A$ 中，最小性给出 $\alpha_k\leq\alpha_{k+1}$，所以 $\alpha_{k+1}=\alpha_k$。
 
 现在取使 $\alpha_{n+1}=\alpha_n$ 成立的**最小**自然数 $n$，记 $\lambda=\alpha_n$。由 $U$ 的取值规则，$\lambda$ 为零或非零极限序数。对每个 $i<n$，有 $\alpha_{i+1}<\alpha_i$，所以这一步取到的恰是直接前驱，即 $\alpha_i=S(\alpha_{i+1})$。从 $\lambda$ 起反向取 $n$ 次后继，便得到 $\alpha=\lambda+\underline n$。若 $n=0$，这就是 $\alpha=\lambda+\underline0=\lambda$。
 
