@@ -252,7 +252,7 @@ $$
 
 ## 5. 如果只要求零和一等价，会发生什么？
 
-回到最初的交换律反例。在商结构里，
+回到最初的交换律反例。$\underline1+\omega=\omega$，而 $\omega+\underline1=S(\omega)$。这两个和原本不同，到了商结构里，$[\underline1]=[\underline0]$ 是加法的单位元，于是
 
 $$
 [\underline1]\mathbin{\oplus}[\omega]
@@ -260,28 +260,104 @@ $$
 =[\omega]\mathbin{\oplus}[\underline1].
 $$
 
-原因很具体，$[\underline1]$ 已经是商加法的单位元。现在反过来，只要求 $\underline0$ 与 $\underline1$ 等价，并要求这个关系与序数加法相容，究竟有多少对序数必须被归入同一类？
+前面我们先规定忽略有限尾项，再验证这样做与加法相容。现在把问题倒过来。**如果一开始只把 $\underline0$ 和 $\underline1$ 归到同一类，又希望在加法里能换用同类的代表元，还得把哪些序数归到一起？**
 
-**推论 SQ3.1。** $\sim$ 是使 $\underline0$ 与 $\underline1$ 等价的最细加法同余。
+下文仍用 $\sim$ 表示第 2 节按极限部分划分的关系，另用 $\equiv$ 表示任意一个满足 $\underline0\equiv\underline1$ 的加法同余。我们暂时不知道 $\equiv$ 把序数分成了哪些类。
 
-**证明。** 任取满足要求的加法同余 $\equiv$。由 $\underline0\equiv\underline1$，在左边同时加上任意 $\xi$，得到
+### 5.1 为什么连 ω 和它的后继也要同类？
+
+先从有限序数试起。既然 $\underline0\equiv\underline1$，就在两边同时左加 $\underline1$，得到
+
+$$
+\underline1+\underline0\equiv\underline1+\underline1,
+\quad\text{即}\quad
+\underline1\equiv\underline2.
+$$
+
+再在原式两边同时左加 $\underline2$，就有 $\underline2\equiv\underline3$。这样继续下去，由传递性，每个有限序数都和 $\underline0$ 同类。
+
+那 $\omega$ 附近呢？把 $\omega$ 加在右边，$\underline0+\omega$ 和 $\underline1+\omega$ 都等于 $\omega$，只得到 $\omega\equiv\omega$。换到左边，事情就有意思了。仍从 $\underline0\equiv\underline1$ 出发，分别在两边左加 $\omega$ 和 $\omega+\underline1$，得到
+
+$$
+\begin{aligned}
+\omega&\equiv\omega+\underline1,\\
+\omega+\underline1&\equiv\omega+\underline2.
+\end{aligned}
+$$
+
+于是 $\omega$、$\omega+\underline1$、$\omega+\underline2$ 也得归到同一类。我们只在最开始要求零和一等价，为什么这个要求会影响到每一段？
+
+关键在于左边可以加**任意序数** $\xi$。由自反性，$\xi\equiv\xi$。把它和 $\underline0\equiv\underline1$ 一起代入第 4 节的加法相容条件，就有
 
 $$
 \xi=\xi+\underline0\equiv\xi+\underline1=S(\xi).
 $$
 
-有限次应用传递性就有 $\lambda\equiv\lambda+\underline n$。于是凡是起点相同的两个序数，在 $\equiv$ 下都必须等价。也就是说，$\alpha\sim\beta$ 总能推出 $\alpha\equiv\beta$。而第 4 节已经证明 $\sim$ 自身满足要求，故它恰好只合并了这些必需的序数对。$\square$
+换句话说，**每个序数都必须与自己的后继同类。**
 
-有人可能会想，既然每个有限序数都和零等价，取上确界之后 $\omega$ 也会和零等价吗？比较下面两行。
+### 5.2 “最细”是什么意思？
+
+如果把所有序数都归到一类，上面的要求当然也能满足。我们更想知道，哪些合并是无论如何都避不开的？
+
+说 $\sim$ 比 $\equiv$ 更细或同样细，意思是每个 $\sim$ 等价类都包含在某个 $\equiv$ 等价类里。写成对任意两个序数的判断，就是
+
+$$
+\alpha\sim\beta\quad\Longrightarrow\quad\alpha\equiv\beta.
+$$
+
+例如，$\sim$ 把 $\underline0$ 和 $\omega$ 分在两类。即使 $\equiv$ 把这两类合在一起，上面的蕴含仍然可以成立。
+
+**推论 SQ3.1。** $\sim$ 是使 $\underline0$ 与 $\underline1$ 等价的最细加法同余。
+
+**证明。** 设 $\alpha\sim\beta$。由第 2 节，它们有相同的极限部分 $\lambda$，可以写成
+
+$$
+\alpha=\lambda+\underline m,\qquad
+\beta=\lambda+\underline n.
+$$
+
+从 $\lambda$ 出发，每取一次后继都留在同一个 $\equiv$ 等价类中。分别走 $m$ 步和 $n$ 步，利用对称性和传递性便有
+
+$$
+\alpha=\lambda+\underline m
+\equiv\lambda
+\equiv\lambda+\underline n=\beta.
+$$
+
+所以，$\sim$ 合并的每一对序数，任何满足要求的 $\equiv$ 都必须合并。另一方面，$\pi(\underline0)=\pi(\underline1)=\underline0$，且第 4 节已经证明 $\sim$ 与加法相容。可见 $\sim$ 自己就满足要求，合并到这里已经足够。$\square$
+
+用代数的语言说，$\sim$ 就是**由 $(\underline0,\underline1)$ 生成的加法同余**，记作 $\operatorname{Cg}(\underline0,\underline1)$。把这个结论和第 2 节的判据写在一起，就得到
+
+$$
+(\alpha,\beta)\in\operatorname{Cg}(\underline0,\underline1)
+\iff \pi(\alpha)=\pi(\beta).
+$$
+
+### 5.3 有限序数都和零同类，ω 呢？
+
+每个有限序数都和 $\underline0$ 同类，而 $\omega$ 又是全体有限序数的上确界。能否由此推出 $\underline0\equiv\omega$？
+
+从 $\underline0$ 走到任意一个给定的 $\underline n$，只要取有限次后继。但对每个自然数 $n$ 都有 $\underline n<\omega$，所以有限次后继到不了 $\omega$。这只说明刚才的推法行不通。要证明这两个条件确实允许我们把零和 $\omega$ 分开，还需要一个反例。
+
+刚才证明的最细同余 $\sim$ 就是这样的反例。它满足全部要求，却有
+
+$$
+\pi(\underline0)=\underline0\ne\omega=\pi(\omega).
+$$
+
+所以 $\underline0$ 和 $\omega$ 可以分属两类。若想看清取上确界时发生了什么，可以把两种计算顺序分开。
+
+- **先取极限部分，再求上确界。** 每个有限序数的极限部分都是 $\underline0$，得到的常值序列的上确界仍是 $\underline0$。
+- **先求上确界，再取极限部分。** 有限序数的上确界是 $\omega$，而 $\omega$ 的极限部分就是它自己。
 
 $$
 \begin{aligned}
 \sup_{n\in\mathbb N}\pi(\underline n)&=\underline0,\\
-\pi\left(\sup_{n\in\mathbb N}\underline n\right)&=\pi(\omega)=\omega.
+\pi\left(\sup_{n\in\mathbb N}\underline n\right)&=\omega.
 \end{aligned}
 $$
 
-第 4 节证明的是保持二元加法。这个例子说明，额外要求保持递增序列的上确界，会改变问题本身。
+第 4 节证明了 $\pi$ 保持二元加法，这两行说明它并不保持递增序列的上确界。回到图 1，在加法同余下，一旦零和一同类，每一列内部的点就必须同类，而不同列仍可以各自成类。
 
 ## 6. 压缩一次以后，还有多少个位置？
 
