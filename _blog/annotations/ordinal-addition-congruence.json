@@ -24,6 +24,18 @@
         "start": 0
       },
       "body": "非常重要，描述了任意序数的结构"
+    },
+    {
+      "id": "fcf006c1-f813-4759-a5a8-306de3012a2b",
+      "anchor": {
+        "block": "b-67991d6e",
+        "kind": "text",
+        "quote": "$\\sim$ 就是由 $(\\underline0,\\underline1)$ 生成的加法同余，记作 $\\operatorname{Cg}(\\underline0,\\underline1)$",
+        "prefix": "用代数的语言说，",
+        "suffix": "。把这个结论和第 2 节的判据写在一起，就得到",
+        "start": 8
+      },
+      "body": "很优美"
     }
   ]
 }
