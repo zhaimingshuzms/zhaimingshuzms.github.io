@@ -167,7 +167,6 @@
     break-inside: avoid;
 }
 .post-epigraph p { margin: 0; letter-spacing: .035em; color: var(--text); }
-.post-epigraph footer { margin-top: .55rem; color: var(--muted); font-size: .86em; letter-spacing: .09em; }
 .post-toc { margin: 0 0 1.6rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg-soft); }
 .post-toc summary { cursor: pointer; width: fit-content; color: var(--cyan); }
 .post-toc ul { padding-left: 1.3rem; }

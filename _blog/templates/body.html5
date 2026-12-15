@@ -1,7 +1,6 @@
 $if(epigraph)$
 <aside class="post-epigraph" aria-label="题记">
 <p>$epigraph$</p>
-<footer>—— 翟明舒</footer>
 </aside>
 $endif$
 $if(toc)$
