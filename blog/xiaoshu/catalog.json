@@ -92,6 +92,19 @@
           "date": "2026-12-13"
         }
       ]
+    },
+    {
+      "slug": "modern-ai-systems",
+      "name": "现代 AI 系统入门",
+      "url": "/blog/projects/modern-ai-systems/",
+      "posts": [
+        {
+          "slug": "modern-ai-systems-outline",
+          "title": "第一阶段大纲 · 从大模型到智能体",
+          "url": "/blog/modern-ai-systems-outline/",
+          "date": "2026-12-15"
+        }
+      ]
     }
   ]
 }
