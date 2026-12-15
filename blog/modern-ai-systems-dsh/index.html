@@ -56,26 +56,40 @@
 <summary>文章目录</summary>
 <nav aria-label="文章目录">
 <ul>
-<li><a href="#第一个输入框先空着" id="toc-第一个输入框先空着">第一个输入框，先空着</a></li>
-<li><a href="#把模型接进-dsh" id="toc-把模型接进-dsh">把模型接进 DSH</a></li>
+<li><a href="#直接用-dsh-里的-flash" id="toc-直接用-dsh-里的-flash">直接用 DSH 里的 Flash</a></li>
+<li><a href="#第一个输入框先空着" id="toc-第一个输入框先空着">还可以用百炼的免费额度</a></li>
 <li><a href="#别告诉它文件名" id="toc-别告诉它文件名">别告诉它文件名</a></li>
 </ul>
 </nav>
 </details>
+<blockquote>
+<p><strong>本文写于 2026 年 12 月 15 日。</strong> 下文的界面、模型版本和计费规则按当天的官方说明核对。你读到这里时，同一个模型名可能已经对应了新版本，试用活动也可能已经结束。发出第一条消息前，请以当前账号显示的可用额度和服务商最新的计费说明为准。</p>
+</blockquote>
 <p>你把<a href="/blog/modern-ai-systems-outline/">刚才剪下来的那行字</a>粘进左边的对话框，按下回车。</p>
 <p>“DeepSeek Harness 怎么配置？”</p>
 <p>“先别关掉我。”</p>
 <p>把你用惯的 AI 留在左边。在右边打开 <a href="https://www.deepseek.com/harness/">DeepSeek Harness（DSH）下载页</a>，选 Windows 64 位或 macOS（Apple 芯片），下载并安装桌面版。</p>
-<h2 id="第一个输入框先空着">第一个输入框，先空着</h2>
-<p>第一次打开 DSH，如果看到登录窗口，选 <strong>API Key</strong>，再点 <strong>稍后配置</strong>。这里收的是 DeepSeek 官方的密钥。今天我们用阿里云百炼提供的免费额度，可以跳过 DeepSeek 登录，稍后再填百炼的密钥。</p>
-<p>我们选的是 12 月 14 日更新的 <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek V4.1 Flash 1214</a>。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 官方 API</a> 按量计费。<a href="https://help.aliyun.com/zh/model-studio/model-pricing">百炼北京区</a> 给符合条件的新用户提供 100 万 Token 的试用额度，通常有效 90 天。Token 是模型读写文字时的计量单位。</p>
+<h2 id="直接用-dsh-里的-flash">直接用 DSH 里的 Flash</h2>
+<p>用 DeepSeek 账号登录 DSH，跟着提示完成初始设置。遇到充值提示可以先跳过。用这条路，<strong>不用注册阿里云，也不用自己填 API Key</strong>。</p>
+<p>新建会话，打开模型菜单，选 <strong>DeepSeek 账号下的 Flash</strong>。就在写这篇文章的前一天，DeepSeek 把官方的 <code>deepseek-flash</code> <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">更新到了 V4.1 Flash 1214</a>。即使菜单里没写“1214”，也不用另找一个带日期的选项。想知道今天用的是哪一版，可以看<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">官方价格表</a>里的“模型版本”一行。</p>
+<p>“那我现在画一张图，要花钱吗？”</p>
+<p>从侧栏的账号菜单打开 <strong>设置 → 账号</strong>。等余额加载完，留意钱写在哪一行。</p>
+<ul>
+<li><strong>赠金余额</strong>是平台送的额度。你可以用它做练习。加载成功后如果没有这一行，就先按没有赠金来算。</li>
+<li><strong>充值余额</strong>是你充进去的钱。DSH 调用官方模型按用量计费，先扣赠金，赠金用完后会接着扣充值余额。</li>
+</ul>
+<p>有可用赠金，或者愿意用充值余额，就直接去<a href="#别告诉它文件名">画第七页的图</a>。如果没有赠金，或想在免费额度用完时自动停下，下面还有一条路。</p>
+<h2 id="第一个输入框先空着">还可以用百炼的免费额度</h2>
+<p>两边都能用同一版 Flash，区别在于这笔账记在哪里。选 DeepSeek 账号，用的是 DeepSeek 的余额。选阿里云百炼，用的是百炼的额度。我把百炼写在这里，主要是因为它有一个开关，叫 <strong>免费额度用完即停</strong>。</p>
+<p>写作时，<a href="https://help.aliyun.com/zh/model-studio/model-pricing">百炼北京区</a> 给符合条件的新用户提供 100 万 Token 的试用额度，通常有效 90 天。Token 是模型读写文字时的计量单位。</p>
 <ol type="1">
 <li>在电脑上打开<a href="https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota">百炼的免费额度页</a>，登录阿里云，按提示完成实名认证。确认地域为 <strong>华北 2（北京）</strong>。</li>
 <li>搜索 <code>deepseek-v4.1-flash-1214</code>，核对这一行的<strong>剩余额度和到期时间</strong>。<code>1214</code> 别省，带日期和不带日期的型号各算各的额度。</li>
 <li>在这一行打开 <strong>免费额度用完即停</strong>，确认显示已开启，等片刻让设置生效。这个开关默认关闭，关着时额度用完会自动转为按量付费。</li>
 </ol>
 <p><strong>没有有效额度，或开不了开关，就先停在这里。</strong> 刚开通的额度通常会在两小时内到账，可以稍后再查。<a href="https://help.aliyun.com/zh/model-studio/new-free-quota">查看额度规则</a></p>
-<h2 id="把模型接进-dsh">把模型接进 DSH</h2>
+<h3 id="把模型接进-dsh">把模型接进 DSH</h3>
+<p>已经登录 DSH 的读者可以直接往下做。如果还在欢迎窗口，选 <strong>API Key → 稍后配置</strong>。这里的输入框留给 DeepSeek 官方密钥，百炼的密钥要填在下面的设置里。</p>
 <p>打开<a href="https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key">北京区的 API Key 页面</a>，点 <strong>创建 API Key</strong>。选默认业务空间，权限选 <strong>自定义</strong>，把可访问的模型限定为刚才的 <code>deepseek-v4.1-flash-1214</code>。</p>
 <p>API Key 就是 DSH 向百炼调用模型时用的密钥。创建成功后，先留着这个窗口，完整的密钥通常只显示一次。拿到它的人可以用你的额度，别把它发进聊天框，也别截进求助的图片里。</p>
 <p>回到 DSH，从侧栏的账号菜单打开 <strong>设置 → 模型 → 添加模型提供商</strong>，切换到 <strong>自定义模型 API</strong>。把两个窗口并排放好。</p>
@@ -123,7 +137,8 @@
 <p>昨晚，文件名是个意外。今天，你决定故意为难它一次。</p>
 <p>在桌面上新建一个空文件夹，叫 <code>page7</code>。下载<a href="/assets/blog/modern-ai-systems/run_2.csv">练习表格 run_2.csv</a>，从“下载”文件夹里把它拖进 <code>page7</code>。如果浏览器直接显示了表格，右键点击链接，选“链接另存为”。</p>
 <p>给表格起个只有你知道的名字。看得见末尾的 <code>.csv</code> 就保留它，看不见也不用补。文件内容会交给云端模型处理，这次只放这份练习数据。</p>
-<p>在 DSH 里点 <strong>选择工作区</strong>，选中 <code>page7</code> 文件夹。确认当前会话用的还是刚才的模型，把下面这段话发给它。</p>
+<p>在 DSH 里点 <strong>选择工作区</strong>，选中 <code>page7</code> 文件夹。新建会话，在输入框上方、工作区旁边的模式菜单里选 <strong>标准模式</strong>。<a href="https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import">聊天模式</a>只能跟你对话，读不到这张表。</p>
+<p>再看一眼模型菜单，确认选的是刚才查过额度的那个账号和模型。把下面这段话发给它。</p>
 <blockquote>
 <p>请自己找出当前文件夹里唯一的 CSV 文件，读出两组分数。画一张从零开始的柱状图，在柱顶标出分数，保存为同一文件夹里的 page7.svg。只读这份表，只新建这张图，不安装软件。做完告诉我，你读的是哪个文件？</p>
 </blockquote>
