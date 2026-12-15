@@ -45,7 +45,7 @@
         <h1>01 · 快速配置 DSH，画出第七页的图</h1>
         <p class="post-meta">
             <time datetime="2026-12-15">2026-12-15</time>
-<span>DeepSeek Harness · DSH · DeepSeek · 阿里云百炼</span>        </p>
+<span>DeepSeek Harness · DSH · DeepSeek · API</span>        </p>
     </header>
     <div id="annotation-author-tools" class="annotation-tools"></div>
     <div class="post-body">
@@ -57,20 +57,20 @@
 <nav aria-label="文章目录">
 <ul>
 <li><a href="#直接用-dsh-里的-flash" id="toc-直接用-dsh-里的-flash">直接用 DSH 里的 Flash</a></li>
-<li><a href="#第一个输入框先空着" id="toc-第一个输入框先空着">还可以用百炼的免费额度</a></li>
+<li><a href="#第一个输入框先空着" id="toc-第一个输入框先空着">欢迎页上的 API Key 是做什么的？</a></li>
 <li><a href="#别告诉它文件名" id="toc-别告诉它文件名">别告诉它文件名</a></li>
 </ul>
 </nav>
 </details>
 <blockquote>
-<p><strong>本文写于 2026 年 12 月 15 日。</strong> 下文的界面、模型版本和计费规则按当天的官方说明核对。你读到这里时，同一个模型名可能已经对应了新版本，试用活动也可能已经结束。发出第一条消息前，请以当前账号显示的可用额度和服务商最新的计费说明为准。</p>
+<p><strong>本文写于 2026 年 12 月 15 日。</strong> 下文的界面、模型版本和计费规则按当天的官方说明核对。你读到这里时，同一个模型名可能已经对应了新版本，赠金规则也可能有变化。发出第一条消息前，请先核对账号余额和 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 最新的计费说明</a>。</p>
 </blockquote>
 <p>你把<a href="/blog/modern-ai-systems-outline/">刚才剪下来的那行字</a>粘进左边的对话框，按下回车。</p>
 <p>“DeepSeek Harness 怎么配置？”</p>
 <p>“先别关掉我。”</p>
 <p>把你用惯的 AI 留在左边。在右边打开 <a href="https://www.deepseek.com/harness/">DeepSeek Harness（DSH）下载页</a>，选 Windows 64 位或 macOS（Apple 芯片），下载并安装桌面版。</p>
 <h2 id="直接用-dsh-里的-flash">直接用 DSH 里的 Flash</h2>
-<p>用 DeepSeek 账号登录 DSH，跟着提示完成初始设置。遇到充值提示可以先跳过。用这条路，<strong>不用注册阿里云，也不用自己填 API Key</strong>。</p>
+<p>用 DeepSeek 账号登录 DSH，跟着提示完成初始设置。遇到充值提示可以先跳过。<strong>用账号登录就能选模型，无需再填 API Key。</strong></p>
 <p>新建会话，打开模型菜单，选 <strong>DeepSeek 账号下的 Flash</strong>。就在写这篇文章的前一天，DeepSeek 把官方的 <code>deepseek-flash</code> <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">更新到了 V4.1 Flash 1214</a>。即使菜单里没写“1214”，也不用另找一个带日期的选项。想知道今天用的是哪一版，可以看<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">官方价格表</a>里的“模型版本”一行。</p>
 <p>“那我现在画一张图，要花钱吗？”</p>
 <p>从侧栏的账号菜单打开 <strong>设置 → 账号</strong>。等余额加载完，留意钱写在哪一行。</p>
@@ -78,60 +78,21 @@
 <li><strong>赠金余额</strong>是平台送的额度。你可以用它做练习。加载成功后如果没有这一行，就先按没有赠金来算。</li>
 <li><strong>充值余额</strong>是你充进去的钱。DSH 调用官方模型按用量计费，先扣赠金，赠金用完后会接着扣充值余额。</li>
 </ul>
-<p>有可用赠金，或者愿意用充值余额，就直接去<a href="#别告诉它文件名">画第七页的图</a>。如果没有赠金，或想在免费额度用完时自动停下，下面还有一条路。</p>
-<h2 id="第一个输入框先空着">还可以用百炼的免费额度</h2>
-<p>两边都能用同一版 Flash，区别在于这笔账记在哪里。选 DeepSeek 账号，用的是 DeepSeek 的余额。选阿里云百炼，用的是百炼的额度。我把百炼写在这里，主要是因为它有一个开关，叫 <strong>免费额度用完即停</strong>。</p>
-<p>写作时，<a href="https://help.aliyun.com/zh/model-studio/model-pricing">百炼北京区</a> 给符合条件的新用户提供 100 万 Token 的试用额度，通常有效 90 天。Token 是模型读写文字时的计量单位。</p>
+<p>确认余额够用，也接受上面的计费方式，就可以直接去<a href="#别告诉它文件名">画第七页的图</a>。如果只想免费试试，先确认还有赠金，留意用量。换成 API Key 也不会多出一份免费额度。</p>
+<h2 id="第一个输入框先空着">欢迎页上的 API Key 是做什么的？</h2>
+<p>“我已经登录了。那把钥匙是给谁的？”</p>
+<p>给程序的。你在 DSH 里说“帮我画张图”，DSH 要把请求发给 DeepSeek。程序之间约好怎样发出请求、怎样接收回答，这套接口就叫 API。API Key 是程序调用接口时用来表明身份的密钥。</p>
+<h3 id="把模型接进-dsh">用官方密钥接入 DSH</h3>
+<p>如果想试试这个入口，用同一个 DeepSeek 账号就够了。</p>
 <ol type="1">
-<li>在电脑上打开<a href="https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota">百炼的免费额度页</a>，登录阿里云，按提示完成实名认证。确认地域为 <strong>华北 2（北京）</strong>。</li>
-<li>搜索 <code>deepseek-v4.1-flash-1214</code>，核对这一行的<strong>剩余额度和到期时间</strong>。<code>1214</code> 别省，带日期和不带日期的型号各算各的额度。</li>
-<li>在这一行打开 <strong>免费额度用完即停</strong>，确认显示已开启，等片刻让设置生效。这个开关默认关闭，关着时额度用完会自动转为按量付费。</li>
+<li>打开 <a href="https://platform.deepseek.com/api_keys">DeepSeek 开放平台的 API Keys 页面</a>，登录后确认平台余额，创建并复制一把密钥。</li>
+<li>在 DSH 欢迎页选 <strong>API Key</strong>，粘贴密钥，点 <strong>保存并继续</strong>。如果已经进入主界面，打开 <strong>设置 → 模型 → DeepSeek API</strong>，把密钥填进 <strong>API 密钥</strong> 一栏并保存。保留默认地址即可。</li>
+<li>新建会话，在模型菜单里选 <strong>DeepSeek API</strong> 下的 <strong>Flash</strong>。它在<a href="https://api-docs.deepseek.com/zh-cn/">官方 API 示例</a>里的模型名是 <code>deepseek-flash</code>。</li>
 </ol>
-<p><strong>没有有效额度，或开不了开关，就先停在这里。</strong> 刚开通的额度通常会在两小时内到账，可以稍后再查。<a href="https://help.aliyun.com/zh/model-studio/new-free-quota">查看额度规则</a></p>
-<h3 id="把模型接进-dsh">把模型接进 DSH</h3>
-<p>已经登录 DSH 的读者可以直接往下做。如果还在欢迎窗口，选 <strong>API Key → 稍后配置</strong>。这里的输入框留给 DeepSeek 官方密钥，百炼的密钥要填在下面的设置里。</p>
-<p>打开<a href="https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key">北京区的 API Key 页面</a>，点 <strong>创建 API Key</strong>。选默认业务空间，权限选 <strong>自定义</strong>，把可访问的模型限定为刚才的 <code>deepseek-v4.1-flash-1214</code>。</p>
-<p>API Key 就是 DSH 向百炼调用模型时用的密钥。创建成功后，先留着这个窗口，完整的密钥通常只显示一次。拿到它的人可以用你的额度，别把它发进聊天框，也别截进求助的图片里。</p>
-<p>回到 DSH，从侧栏的账号菜单打开 <strong>设置 → 模型 → 添加模型提供商</strong>，切换到 <strong>自定义模型 API</strong>。把两个窗口并排放好。</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>DSH 里的字段</th>
-<th>填什么</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>提供商 ID（Provider ID）</td>
-<td><code>bailianpage</code></td>
-</tr>
-<tr class="even">
-<td>基础 URL（API 地址）</td>
-<td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td>
-</tr>
-<tr class="odd">
-<td>API 协议</td>
-<td><code>OpenAI Chat Completions</code></td>
-</tr>
-<tr class="even">
-<td>API 密钥</td>
-<td>从刚才的百炼窗口复制，直接粘贴到这里</td>
-</tr>
-<tr class="odd">
-<td>模型 ID</td>
-<td>手动添加 <code>deepseek-v4.1-flash-1214</code></td>
-</tr>
-</tbody>
-</table>
-<p>这里选 OpenAI Chat Completions，只是告诉 DSH 用哪种格式和百炼通信。你不用注册 OpenAI 账号。</p>
-<p>保存后，<strong>新建会话，在模型选择器里选中 <code>bailianpage</code> 下的 <code>deepseek-v4.1-flash-1214</code></strong>。</p>
-<p>要是你看到的界面和这里对不上，左边那位还在。把 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.zh.md">DSH 的配置说明</a>和你看见的按钮名称一起发给它。</p>
+<p>密钥只填在专门的密钥栏里。左边那位可以帮你找按钮，别把密钥或带有密钥的截图发给它。</p>
+<p>如果界面和这里对不上，把 <a href="https://deepseek-harness.github.io/deepseek-harness/guide/providers">DSH 配置说明</a>的链接发给左边的 AI，告诉它你看到了什么。</p>
 <blockquote>
-<p>我想在 DSH 里用百炼北京区的免费额度接入 deepseek-v4.1-flash-1214。我现在看到的按钮有……请根据这份说明，只告诉我下一步点哪里。遇到可能收费的操作先停下，密钥我自己填。</p>
+<p>我正在给 DSH 配置 DeepSeek 官方 API，想用 deepseek-flash。我现在看到的按钮有……请根据这份说明，只告诉我下一步点哪里。遇到可能收费的操作先停下，密钥我自己填。</p>
 </blockquote>
 <h2 id="别告诉它文件名">别告诉它文件名</h2>
 <p>昨晚，文件名是个意外。今天，你决定故意为难它一次。</p>

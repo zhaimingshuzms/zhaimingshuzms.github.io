@@ -4,13 +4,13 @@ date: 2026-12-15
 slug: modern-ai-systems-dsh
 project: modern-ai-systems
 epigraph: "用 AI 打败 AI。"
-tags: [DeepSeek Harness, DSH, DeepSeek, 阿里云百炼]
+tags: [DeepSeek Harness, DSH, DeepSeek, API]
 summary: "给一份表格起个只有你知道的名字，看看新装的 AI 能不能自己找到它，画出一张图。"
 ---
 
 # 01 · 快速配置 DSH，画出第七页的图
 
-> **本文写于 2026 年 12 月 15 日。** 下文的界面、模型版本和计费规则按当天的官方说明核对。你读到这里时，同一个模型名可能已经对应了新版本，试用活动也可能已经结束。发出第一条消息前，请以当前账号显示的可用额度和服务商最新的计费说明为准。
+> **本文写于 2026 年 12 月 15 日。** 下文的界面、模型版本和计费规则按当天的官方说明核对。你读到这里时，同一个模型名可能已经对应了新版本，赠金规则也可能有变化。发出第一条消息前，请先核对账号余额和 [DeepSeek 最新的计费说明](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
 
 你把[刚才剪下来的那行字](/blog/modern-ai-systems-outline/)粘进左边的对话框，按下回车。
 
@@ -22,7 +22,7 @@ summary: "给一份表格起个只有你知道的名字，看看新装的 AI 能
 
 ## 直接用 DSH 里的 Flash
 
-用 DeepSeek 账号登录 DSH，跟着提示完成初始设置。遇到充值提示可以先跳过。用这条路，**不用注册阿里云，也不用自己填 API Key**。
+用 DeepSeek 账号登录 DSH，跟着提示完成初始设置。遇到充值提示可以先跳过。**用账号登录就能选模型，无需再填 API Key。**
 
 新建会话，打开模型菜单，选 **DeepSeek 账号下的 Flash**。就在写这篇文章的前一天，DeepSeek 把官方的 `deepseek-flash` [更新到了 V4.1 Flash 1214](https://api-docs.deepseek.com/zh-cn/news/news261214/)。即使菜单里没写“1214”，也不用另找一个带日期的选项。想知道今天用的是哪一版，可以看[官方价格表](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)里的“模型版本”一行。
 
@@ -33,45 +33,27 @@ summary: "给一份表格起个只有你知道的名字，看看新装的 AI 能
 - **赠金余额**是平台送的额度。你可以用它做练习。加载成功后如果没有这一行，就先按没有赠金来算。
 - **充值余额**是你充进去的钱。DSH 调用官方模型按用量计费，先扣赠金，赠金用完后会接着扣充值余额。
 
-有可用赠金，或者愿意用充值余额，就直接去[画第七页的图](#别告诉它文件名)。如果没有赠金，或想在免费额度用完时自动停下，下面还有一条路。
+确认余额够用，也接受上面的计费方式，就可以直接去[画第七页的图](#别告诉它文件名)。如果只想免费试试，先确认还有赠金，留意用量。换成 API Key 也不会多出一份免费额度。
 
-## 还可以用百炼的免费额度 {#第一个输入框先空着}
+## 欢迎页上的 API Key 是做什么的？ {#第一个输入框先空着}
 
-两边都能用同一版 Flash，区别在于这笔账记在哪里。选 DeepSeek 账号，用的是 DeepSeek 的余额。选阿里云百炼，用的是百炼的额度。我把百炼写在这里，主要是因为它有一个开关，叫 **免费额度用完即停**。
+“我已经登录了。那把钥匙是给谁的？”
 
-写作时，[百炼北京区](https://help.aliyun.com/zh/model-studio/model-pricing) 给符合条件的新用户提供 100 万 Token 的试用额度，通常有效 90 天。Token 是模型读写文字时的计量单位。
+给程序的。你在 DSH 里说“帮我画张图”，DSH 要把请求发给 DeepSeek。程序之间约好怎样发出请求、怎样接收回答，这套接口就叫 API。API Key 是程序调用接口时用来表明身份的密钥。
 
-1. 在电脑上打开[百炼的免费额度页](https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota)，登录阿里云，按提示完成实名认证。确认地域为 **华北 2（北京）**。
-2. 搜索 `deepseek-v4.1-flash-1214`，核对这一行的**剩余额度和到期时间**。`1214` 别省，带日期和不带日期的型号各算各的额度。
-3. 在这一行打开 **免费额度用完即停**，确认显示已开启，等片刻让设置生效。这个开关默认关闭，关着时额度用完会自动转为按量付费。
+### 用官方密钥接入 DSH {#把模型接进-dsh}
 
-**没有有效额度，或开不了开关，就先停在这里。** 刚开通的额度通常会在两小时内到账，可以稍后再查。[查看额度规则](https://help.aliyun.com/zh/model-studio/new-free-quota)
+如果想试试这个入口，用同一个 DeepSeek 账号就够了。
 
-### 把模型接进 DSH
+1. 打开 [DeepSeek 开放平台的 API Keys 页面](https://platform.deepseek.com/api_keys)，登录后确认平台余额，创建并复制一把密钥。
+2. 在 DSH 欢迎页选 **API Key**，粘贴密钥，点 **保存并继续**。如果已经进入主界面，打开 **设置 → 模型 → DeepSeek API**，把密钥填进 **API 密钥** 一栏并保存。保留默认地址即可。
+3. 新建会话，在模型菜单里选 **DeepSeek API** 下的 **Flash**。它在[官方 API 示例](https://api-docs.deepseek.com/zh-cn/)里的模型名是 `deepseek-flash`。
 
-已经登录 DSH 的读者可以直接往下做。如果还在欢迎窗口，选 **API Key → 稍后配置**。这里的输入框留给 DeepSeek 官方密钥，百炼的密钥要填在下面的设置里。
+密钥只填在专门的密钥栏里。左边那位可以帮你找按钮，别把密钥或带有密钥的截图发给它。
 
-打开[北京区的 API Key 页面](https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key)，点 **创建 API Key**。选默认业务空间，权限选 **自定义**，把可访问的模型限定为刚才的 `deepseek-v4.1-flash-1214`。
+如果界面和这里对不上，把 [DSH 配置说明](https://deepseek-harness.github.io/deepseek-harness/guide/providers)的链接发给左边的 AI，告诉它你看到了什么。
 
-API Key 就是 DSH 向百炼调用模型时用的密钥。创建成功后，先留着这个窗口，完整的密钥通常只显示一次。拿到它的人可以用你的额度，别把它发进聊天框，也别截进求助的图片里。
-
-回到 DSH，从侧栏的账号菜单打开 **设置 → 模型 → 添加模型提供商**，切换到 **自定义模型 API**。把两个窗口并排放好。
-
-| DSH 里的字段 | 填什么 |
-| --- | --- |
-| 提供商 ID（Provider ID） | `bailianpage` |
-| 基础 URL（API 地址） | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| API 协议 | `OpenAI Chat Completions` |
-| API 密钥 | 从刚才的百炼窗口复制，直接粘贴到这里 |
-| 模型 ID | 手动添加 `deepseek-v4.1-flash-1214` |
-
-这里选 OpenAI Chat Completions，只是告诉 DSH 用哪种格式和百炼通信。你不用注册 OpenAI 账号。
-
-保存后，**新建会话，在模型选择器里选中 `bailianpage` 下的 `deepseek-v4.1-flash-1214`**。
-
-要是你看到的界面和这里对不上，左边那位还在。把 [DSH 的配置说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.zh.md)和你看见的按钮名称一起发给它。
-
-> 我想在 DSH 里用百炼北京区的免费额度接入 deepseek-v4.1-flash-1214。我现在看到的按钮有……请根据这份说明，只告诉我下一步点哪里。遇到可能收费的操作先停下，密钥我自己填。
+> 我正在给 DSH 配置 DeepSeek 官方 API，想用 deepseek-flash。我现在看到的按钮有……请根据这份说明，只告诉我下一步点哪里。遇到可能收费的操作先停下，密钥我自己填。
 
 ## 别告诉它文件名
 
