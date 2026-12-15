@@ -1,3 +1,9 @@
+$if(epigraph)$
+<aside class="post-epigraph" aria-label="题记">
+<p>$epigraph$</p>
+<footer>—— 翟明舒</footer>
+</aside>
+$endif$
 $if(toc)$
 <details class="post-toc">
 <summary>文章目录</summary>

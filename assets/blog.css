@@ -154,6 +154,20 @@
     padding: .25rem 0;
 }
 .post-body .katex-display { width: max-content; min-width: 100%; margin: .25rem 0; }
+.post-epigraph {
+    max-width: 34em;
+    margin: 0 0 2.25rem auto;
+    padding: .4rem 0 0;
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+    font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+    line-height: 1.95;
+    text-align: right;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+}
+.post-epigraph p { margin: 0; letter-spacing: .035em; color: var(--text); }
+.post-epigraph footer { margin-top: .55rem; color: var(--muted); font-size: .86em; letter-spacing: .09em; }
 .post-toc { margin: 0 0 1.6rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg-soft); }
 .post-toc summary { cursor: pointer; width: fit-content; color: var(--cyan); }
 .post-toc ul { padding-left: 1.3rem; }

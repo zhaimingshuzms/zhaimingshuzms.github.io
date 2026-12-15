@@ -7,7 +7,7 @@
     <meta name="description" content="{% block description %}翟明舒的数学笔记与研究进展。{% endblock %}">
     <title>{% block title %}博客{% endblock %} · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
-    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="/assets/blog.css?v={{ 'epigraph' if post is defined and post.epigraph else 'projects' }}">
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
     <script defer src="/assets/xiaoshu.js?v=2"></script>

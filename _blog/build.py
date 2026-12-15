@@ -6,6 +6,7 @@ import re
 import subprocess
 from dataclasses import dataclass, field
 from datetime import date
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -31,6 +32,7 @@ class Post:
     summary: str
     body: str
     project: str = DEFAULT_PROJECT
+    epigraph: str = ""
 
 
 @dataclass
@@ -65,6 +67,9 @@ def read_post(path: Path) -> Post:
     tags = meta.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
         raise ValueError(f"{path}: tags must be a list of strings")
+    epigraph = meta.get("epigraph", "")
+    if not isinstance(epigraph, str):
+        raise ValueError(f"{path}: epigraph must be a string")
 
     # The page template already displays the title. Keep the Markdown standalone.
     first_line, _, rest = body.lstrip("\n").partition("\n")
@@ -72,7 +77,8 @@ def read_post(path: Path) -> Post:
         body = rest
 
     return Post(title, date.fromisoformat(str(meta["date"])), slug, tags,
-                meta.get("summary", "").strip(), body, (project or "").strip() or DEFAULT_PROJECT)
+                meta.get("summary", "").strip(), body, (project or "").strip() or DEFAULT_PROJECT,
+                epigraph=epigraph.strip())
 
 
 def group_projects(posts: list[Post]) -> list[Project]:
@@ -99,10 +105,13 @@ def group_projects(posts: list[Post]) -> list[Project]:
 
 
 def article_html(post: Post) -> str:
+    # Pandoc inserts template variables as raw HTML. Keep the author's epigraph plain text.
+    epigraph = ["--variable", "epigraph=" + escape(post.epigraph)] if post.epigraph else []
     result = subprocess.run(
         ["pandoc", "--from=markdown-smart-raw_html-raw_tex", "--to=html5",
          "--mathml", "--wrap=none", "--toc", "--toc-depth=2",
-         "--template", str(TEMPLATES / "body.html5"), "--metadata", "pagetitle=" + post.title],
+         "--template", str(TEMPLATES / "body.html5"), "--metadata", "pagetitle=" + post.title,
+         *epigraph],
         input=post.body, encoding="utf-8", stdout=subprocess.PIPE, check=True,
     )
     return result.stdout

@@ -1,13 +1,14 @@
 ---
-title: "第一阶段导读 · 为什么总得由我把报错贴回去？"
+title: "前言"
 date: 2026-12-15
 slug: modern-ai-systems-outline
 project: modern-ai-systems
+epigraph: "所谓“未知的未知”，有时就藏在一句“我一直都是这么做的”里。"
 tags: [大模型, DeepSeek Harness, 智能体, 插件]
 summary: "你把报错从屏幕右边贴到左边，AI 又请你把文件名发过去。如果换个聪明十倍的模型，这一趟还得跑吗？"
 ---
 
-# 第一阶段导读 · 为什么总得由我把报错贴回去？
+# 前言
 
 > 你先跑一下。要是报错，把完整的报错信息贴给我。
 
