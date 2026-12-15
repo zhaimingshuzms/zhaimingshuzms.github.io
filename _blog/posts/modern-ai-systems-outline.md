@@ -84,62 +84,8 @@ summary: "周四深夜，明早组会要用的幻灯片上还留着“此处放�
 
 你们挑了 [DeepSeek Harness（DSH）](https://www.deepseek.com/harness/) 来试。翻到插件列表，你认出了几个老熟人。编辑文件，执行命令，都是昨晚你在两个窗口之间忙活的事。
 
-配置到一半，屏幕上出现了一个空白的输入框，等你填入 [API Key](#按需查阅-chatgpt-与-claude-的订阅方式)。
+你在搜索框里打下“DeepSeek Harness 怎么配置”，正要按回车，忽然想起了什么。
 
-“等等，我已经买过会员了呀。”
+你把这行字剪了下来，往左挪了十厘米。
 
-你看了一眼左边，又看了一眼右边，忽然笑了。左边是你订阅的 ChatGPT。它正一步一步地教你，怎么让右边的新助手用上 Claude。
-
-## 第七页，第二遍 {#请已有的-ai-指导搭建-以-dsh-为例}
-
-你还不大放心把整周的实验交给它。于是新建了一个练习文件夹，往里面放了一份寒酸得很的数据。第一行是 60，第二行是 90。
-
-“写个程序算一下平均值，结果存到文件里。”
-
-你看着运行记录一行行添上去。打开结果文件，里面写着 75。
-
-你偷偷把 90 改成了 80。
-
-“数据更新了。再跑一遍。”
-
-这一次，你没看它在对话框里答了什么。你盯着那个文件，等它的修改时间跳了一下，才重新打开。
-
-70。
-
-你把那两份实验数据也复制到练习文件夹里，开了一段新对话，把昨晚最初那句“帮我画张图”又发了一遍。
-
-它还是有事要问你。
-
-“我看到了 `run_1.csv` 和 `run_2.csv`。两次实验都画吗？”
-
-你想起那天午后，仪器刚刚预热完，师兄把一份标准样品递给你。
-
-“只画第二次。第一次是校准用的。”
-
-昨晚它要你读一遍屏幕。今天它要你回想那天下午。
-
-## 下周的三篇论文 {#换一个没学过的任务-不知道该搜什么时先问什么}
-
-下周轮到你讲论文。群里发来三篇，你点开第一篇，选中标题，按下 Ctrl+C，切到文献库的搜索框。
-
-手指挪到 V 键上，停了停。
-
-你还不知道自己用的文献管理软件有没有合适的插件，甚至不大确定这件事该搜什么词。
-
-你切回了对话框。
-
-“我每周都得把论文标题一个个贴进文献库，查有没有收录过。有没有办法让你先查一遍？拿不准是不是同一篇的，留给我看。”
-
-“你用的是哪款文献管理软件？”
-
-你把软件的名字敲了进去。
-
-第一篇论文的标题还在剪贴板里。
-
----
-
-### 关于订阅和模型接入 {#按需查阅-chatgpt-与-claude-的订阅方式}
-
-如果你正打算订阅，先看 [OpenAI 支持地区](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)和 [Anthropic 服务条件](https://www.anthropic.com/legal/supported-regions)。[ChatGPT 的订阅说明](https://help.openai.com/en/articles/7905739-chatgpt-ios-app-upgrading-to-a-paid-subscription)涵盖官网和 iOS，Claude 分别提供了[官网](https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan)和 [iOS](https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios) 的说明。考虑用 Apple 礼品卡时，购买前请核对[兑换地区](https://support.apple.com/zh-cn/108285)和[余额适用范围](https://support.apple.com/zh-cn/118245)。
-
-用符合条件的订阅账号登录 Codex 或 Claude Code，和[在 DSH 里用 API Key 接入模型](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.zh.md)，走的是两条不同的计费路径。[ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) 和 [Claude Pro](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) 的订阅费均不包含开发者平台的 API 用量。
+[下一篇 · 快速配置 DSH，画出第七页的图](/blog/modern-ai-systems-dsh/)

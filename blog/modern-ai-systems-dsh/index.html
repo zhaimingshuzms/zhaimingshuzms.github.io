@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="给一份表格起个只有你知道的名字，看看新装的 AI 能不能自己找到它，画出一张图。">
+    <title>01 · 快速配置 DSH，画出第七页的图 · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/modern-ai-systems/">← 现代 AI 系统入门</a>
+<article>
+    <header class="post-heading">
+        <h1>01 · 快速配置 DSH，画出第七页的图</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-15">2026-12-15</time>
+<span>DeepSeek Harness · DSH · DeepSeek · 阿里云百炼</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <aside class="post-epigraph" aria-label="题记">
+<p>用 AI 打败 AI。</p>
+</aside>
+<details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#第一个输入框先空着" id="toc-第一个输入框先空着">第一个输入框，先空着</a></li>
+<li><a href="#把模型接进-dsh" id="toc-把模型接进-dsh">把模型接进 DSH</a></li>
+<li><a href="#别告诉它文件名" id="toc-别告诉它文件名">别告诉它文件名</a></li>
+</ul>
+</nav>
+</details>
+<p>你把<a href="/blog/modern-ai-systems-outline/">刚才剪下来的那行字</a>粘进左边的对话框，按下回车。</p>
+<p>“DeepSeek Harness 怎么配置？”</p>
+<p>“先别关掉我。”</p>
+<p>把你用惯的 AI 留在左边。在右边打开 <a href="https://www.deepseek.com/harness/">DeepSeek Harness（DSH）下载页</a>，选 Windows 64 位或 macOS（Apple 芯片），下载并安装桌面版。</p>
+<h2 id="第一个输入框先空着">第一个输入框，先空着</h2>
+<p>第一次打开 DSH，如果看到登录窗口，选 <strong>API Key</strong>，再点 <strong>稍后配置</strong>。这里收的是 DeepSeek 官方的密钥。今天我们用阿里云百炼提供的免费额度，可以跳过 DeepSeek 登录，稍后再填百炼的密钥。</p>
+<p>我们选的是 12 月 14 日更新的 <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek V4.1 Flash 1214</a>。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 官方 API</a> 按量计费。<a href="https://help.aliyun.com/zh/model-studio/model-pricing">百炼北京区</a> 给符合条件的新用户提供 100 万 Token 的试用额度，通常有效 90 天。Token 是模型读写文字时的计量单位。</p>
+<ol type="1">
+<li>在电脑上打开<a href="https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota">百炼的免费额度页</a>，登录阿里云，按提示完成实名认证。确认地域为 <strong>华北 2（北京）</strong>。</li>
+<li>搜索 <code>deepseek-v4.1-flash-1214</code>，核对这一行的<strong>剩余额度和到期时间</strong>。<code>1214</code> 别省，带日期和不带日期的型号各算各的额度。</li>
+<li>在这一行打开 <strong>免费额度用完即停</strong>，确认显示已开启，等片刻让设置生效。这个开关默认关闭，关着时额度用完会自动转为按量付费。</li>
+</ol>
+<p><strong>没有有效额度，或开不了开关，就先停在这里。</strong> 刚开通的额度通常会在两小时内到账，可以稍后再查。<a href="https://help.aliyun.com/zh/model-studio/new-free-quota">查看额度规则</a></p>
+<h2 id="把模型接进-dsh">把模型接进 DSH</h2>
+<p>打开<a href="https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key">北京区的 API Key 页面</a>，点 <strong>创建 API Key</strong>。选默认业务空间，权限选 <strong>自定义</strong>，把可访问的模型限定为刚才的 <code>deepseek-v4.1-flash-1214</code>。</p>
+<p>API Key 就是 DSH 向百炼调用模型时用的密钥。创建成功后，先留着这个窗口，完整的密钥通常只显示一次。拿到它的人可以用你的额度，别把它发进聊天框，也别截进求助的图片里。</p>
+<p>回到 DSH，从侧栏的账号菜单打开 <strong>设置 → 模型 → 添加模型提供商</strong>，切换到 <strong>自定义模型 API</strong>。把两个窗口并排放好。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>DSH 里的字段</th>
+<th>填什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>提供商 ID（Provider ID）</td>
+<td><code>bailianpage</code></td>
+</tr>
+<tr class="even">
+<td>基础 URL（API 地址）</td>
+<td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td>
+</tr>
+<tr class="odd">
+<td>API 协议</td>
+<td><code>OpenAI Chat Completions</code></td>
+</tr>
+<tr class="even">
+<td>API 密钥</td>
+<td>从刚才的百炼窗口复制，直接粘贴到这里</td>
+</tr>
+<tr class="odd">
+<td>模型 ID</td>
+<td>手动添加 <code>deepseek-v4.1-flash-1214</code></td>
+</tr>
+</tbody>
+</table>
+<p>这里选 OpenAI Chat Completions，只是告诉 DSH 用哪种格式和百炼通信。你不用注册 OpenAI 账号。</p>
+<p>保存后，<strong>新建会话，在模型选择器里选中 <code>bailianpage</code> 下的 <code>deepseek-v4.1-flash-1214</code></strong>。</p>
+<p>要是你看到的界面和这里对不上，左边那位还在。把 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.zh.md">DSH 的配置说明</a>和你看见的按钮名称一起发给它。</p>
+<blockquote>
+<p>我想在 DSH 里用百炼北京区的免费额度接入 deepseek-v4.1-flash-1214。我现在看到的按钮有……请根据这份说明，只告诉我下一步点哪里。遇到可能收费的操作先停下，密钥我自己填。</p>
+</blockquote>
+<h2 id="别告诉它文件名">别告诉它文件名</h2>
+<p>昨晚，文件名是个意外。今天，你决定故意为难它一次。</p>
+<p>在桌面上新建一个空文件夹，叫 <code>page7</code>。下载<a href="/assets/blog/modern-ai-systems/run_2.csv">练习表格 run_2.csv</a>，从“下载”文件夹里把它拖进 <code>page7</code>。如果浏览器直接显示了表格，右键点击链接，选“链接另存为”。</p>
+<p>给表格起个只有你知道的名字。看得见末尾的 <code>.csv</code> 就保留它，看不见也不用补。文件内容会交给云端模型处理，这次只放这份练习数据。</p>
+<p>在 DSH 里点 <strong>选择工作区</strong>，选中 <code>page7</code> 文件夹。确认当前会话用的还是刚才的模型，把下面这段话发给它。</p>
+<blockquote>
+<p>请自己找出当前文件夹里唯一的 CSV 文件，读出两组分数。画一张从零开始的柱状图，在柱顶标出分数，保存为同一文件夹里的 page7.svg。只读这份表，只新建这张图，不安装软件。做完告诉我，你读的是哪个文件？</p>
+</blockquote>
+<p>如果弹出权限请求，先看清它要操作哪些文件。只同意这次练习需要的读写。要是它只贴出一段代码，先检查工作区是否选对，再请它直接把图保存到文件夹里。</p>
+<p>打开 <code>page7</code>，把新出现的 <code>page7.svg</code> 拖进浏览器。A 组应该是 <strong>60</strong>，B 组应该是 <strong>90</strong>，第二根柱子正好是第一根的一倍半。</p>
+<p>再看一眼它报出的文件名。</p>
+<p>你盯着那个荒唐的名字，忽然觉得好笑。为了不让它猜中，你花在给文件起名上的时间，竟然比画图还长。</p>
+<p>左边的对话框还开着。你想了想，敲下一句。</p>
+<p>“我每周五都得画这张图。下个星期，连刚才那段话也能省掉吗？”</p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "modern-ai-systems-dsh", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/modern-ai-systems/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>

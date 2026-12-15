@@ -99,6 +99,12 @@
       "url": "/blog/projects/modern-ai-systems/",
       "posts": [
         {
+          "slug": "modern-ai-systems-dsh",
+          "title": "01 · 快速配置 DSH，画出第七页的图",
+          "url": "/blog/modern-ai-systems-dsh/",
+          "date": "2026-12-15"
+        },
+        {
           "slug": "modern-ai-systems-outline",
           "title": "前言",
           "url": "/blog/modern-ai-systems-outline/",
