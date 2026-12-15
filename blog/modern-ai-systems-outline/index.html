@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d1728">
-    <meta name="description" content="两个系统用的是同一个大模型，一个只能读文件，另一个只能写文件。它们能分出强弱吗？把读和写组合起来，又会多出什么能力？">
-    <title>第一阶段大纲 · 怎样比较两个 AI 系统的能力？ · 翟明舒</title>
+    <meta name="description" content="今天请 AI 算一次平均值，明天换一份数据，还要再问一遍吗？从注册登录、提供数据到配置编程助手，用同一个练习走完全过程。">
+    <title>第一阶段大纲 · 从第一次对话到跑通第一个程序 · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v=projects">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
@@ -42,10 +42,10 @@
 <a class="back-link" href="/blog/projects/modern-ai-systems/">← 现代 AI 系统入门</a>
 <article>
     <header class="post-heading">
-        <h1>第一阶段大纲 · 怎样比较两个 AI 系统的能力？</h1>
+        <h1>第一阶段大纲 · 从第一次对话到跑通第一个程序</h1>
         <p class="post-meta">
             <time datetime="2026-12-15">2026-12-15</time>
-<span>大模型 · 工具调用 · 智能体</span>        </p>
+<span>大模型 · AI 编程 · 智能体</span>        </p>
     </header>
     <div id="annotation-author-tools" class="annotation-tools"></div>
     <div class="post-body">
@@ -53,53 +53,57 @@
 <summary>文章目录</summary>
 <nav aria-label="文章目录">
 <ul>
-<li><a href="#基本对象-一次回答与一次行动" id="toc-基本对象-一次回答与一次行动">01　基本对象 · 一次回答与一次行动</a></li>
-<li><a href="#定义-说一个系统更强是什么意思" id="toc-定义-说一个系统更强是什么意思">02　定义 · 说一个系统更强，是什么意思？</a></li>
-<li><a href="#反例-两个系统总能分出强弱吗" id="toc-反例-两个系统总能分出强弱吗">03　反例 · 两个系统总能分出强弱吗？</a></li>
-<li><a href="#构造-读和写合起来只是取并集吗" id="toc-构造-读和写合起来只是取并集吗">04　构造 · 读和写合起来，只是取并集吗？</a></li>
-<li><a href="#回到模型-能力相同构造也相同吗" id="toc-回到模型-能力相同构造也相同吗">05　回到模型 · 能力相同，构造也相同吗？</a></li>
+<li><a href="#第一次对话-我打开的是应用还是模型" id="toc-第一次对话-我打开的是应用还是模型">01　第一次对话 · 我打开的是应用，还是模型？</a></li>
+<li><a href="#换一种输入-为什么告诉它文件名还不够" id="toc-换一种输入-为什么告诉它文件名还不够">02　换一种输入 · 为什么告诉它文件名还不够？</a></li>
+<li><a href="#从一个答案到一个程序-明天换了数据怎么办" id="toc-从一个答案到一个程序-明天换了数据怎么办">03　从一个答案到一个程序 · 明天换了数据怎么办？</a></li>
+<li><a href="#让-ai-在电脑上做事-谁来保存和运行代码" id="toc-让-ai-在电脑上做事-谁来保存和运行代码">04　让 AI 在电脑上做事 · 谁来保存和运行代码？</a></li>
+<li><a href="#换一份数据再试-怎样知道程序真的跑通了" id="toc-换一份数据再试-怎样知道程序真的跑通了">05　换一份数据再试 · 怎样知道程序真的跑通了？</a></li>
 </ul>
 </nav>
 </details>
-<p><strong>贯穿问题</strong>　固定同一个大模型，只改变系统能使用的工具，怎样判断它能完成哪些任务？</p>
-<p><strong>共同算例</strong>　文件里存着一个事先未知的整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。我们分别尝试三项任务，每次都从原文件开始。</p>
-<ol type="1">
-<li>报出原数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</li>
-<li>把文件里的数改成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>。</li>
-<li>把文件里的数改成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>。</li>
-</ol>
-<h2 id="基本对象-一次回答与一次行动">01　基本对象 · 一次回答与一次行动</h2>
+<p><strong>贯穿练习</strong>　今天有两个测量值 60 和 90，明天还会有新数据。请 AI 算过一次平均值后，怎样让电脑以后都能自己算？</p>
+<h2 id="第一次对话-我打开的是应用还是模型">01　第一次对话 · 我打开的是应用，还是模型？</h2>
 <ul>
-<li>一次调用中，大模型接收什么，输出什么？</li>
-<li>模型回答“已清零”和文件真的变成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>，分别要检查什么？</li>
-<li>怎样区分模型的输出、系统执行的动作和外部环境的状态？</li>
+<li><strong>动手</strong>　从 ChatGPT 与 Claude 中选一个，确认服务地区，找到官方入口，注册或登录，发出第一个问题。</li>
+<li><strong>自检</strong>　请它列出两个数的平均值算式，核对结果 75。在这个过程中，账号、应用和大模型各起什么作用？</li>
+<li><strong>排查</strong>　进不了官网、登不进账号、登录后发不了消息，分别从哪里查起？</li>
 </ul>
-<h2 id="定义-说一个系统更强是什么意思">02　定义 · 说一个系统更强，是什么意思？</h2>
+<h3 id="遇到升级提示时-这一步需要付费吗">遇到升级提示时 · 这一步需要付费吗？</h3>
 <ul>
-<li>怎样区分“这一次碰巧做对了”和“同一种方法对所有允许的初值都有效”？</li>
-<li>在给定的任务范围内，怎样定义系统 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 能完成的任务集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal C(S)</annotation></semantics></math>？</li>
-<li>怎样用集合的包含关系表达“至少一样强”“严格更强”和“能力相同”？</li>
+<li>怎样判断遇到的是用量限制、套餐限制，还是服务不可用？</li>
+<li>如果需要订阅，官网和 iOS 应用内购买怎样选？考虑 Apple 礼品卡前要核对哪些条件？</li>
+<li>付款后怎样确认权益生效、查找收据和管理续费？已扣款却没生效时怎样核对账号？</li>
 </ul>
-<h2 id="反例-两个系统总能分出强弱吗">03　反例 · 两个系统总能分出强弱吗？</h2>
+<h2 id="换一种输入-为什么告诉它文件名还不够">02　换一种输入 · 为什么告诉它文件名还不够？</h2>
 <ul>
-<li>系统 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 只能读取文件。即使知道原数，能保证把文件清零吗？</li>
-<li>系统 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> 只能用指定的整数覆盖文件，写入时得不到原值。若原数分别是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>，它能分辨这两种情形吗？</li>
-<li>仅用“报出原数”和“清零”这两项任务，能否判定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal C(R)</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal C(W)</annotation></semantics></math> 的包含关系？</li>
+<li><strong>动手</strong>　把两个数分行存进 <code>data.txt</code>。在各自独立的新对话中，分别试试只发文件名、粘贴内容和上传文件。</li>
+<li><strong>自检</strong>　先让它列出读到的数，再求平均值。三次对话分别给了模型哪些信息？只凭答对了 75，能断定它读到了文件吗？</li>
+<li><strong>排查</strong>　找不到上传入口、附件无法读取、回答沿用了旧数据，如何逐项检查？</li>
 </ul>
-<h2 id="构造-读和写合起来只是取并集吗">04　构造 · 读和写合起来，只是取并集吗？</h2>
+<h2 id="从一个答案到一个程序-明天换了数据怎么办">03　从一个答案到一个程序 · 明天换了数据怎么办？</h2>
 <ul>
-<li>让系统 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">RW</annotation></semantics></math> 既能读又能写，并允许后一步使用前一步的结果。怎样构造一个把原数加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 的流程？</li>
-<li>假定读写和加法都准确无误，期间也没有其他人改动文件，怎样验证这个流程对任意初值都正确？</li>
-<li>“把原数加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>”能否帮我们判定下面的等式是否成立？</li>
+<li><strong>想法</strong>　用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 表示求平均值的规则。拿到这一次的结果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>90</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">f(60,90)=75</annotation></semantics></math>，和拿到一段能计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 的程序，差在哪里？</li>
+<li><strong>动手</strong>　把“帮我算平均值”改写成编程请求。让 AI 生成一段 Python 代码，每次从 <code>data.txt</code> 读取一列数字，把平均值写入 <code>result.txt</code>。</li>
+<li><strong>自检</strong>　程序从哪里读、怎么算、往哪里写？只看到聊天窗口里的一段代码，电脑上已经发生了哪些变化？</li>
+<li><strong>排查</strong>　如果代码把两个数写死了，或者只在屏幕上显示答案，怎样补充要求？</li>
 </ul>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mo>=</mo><mo accent="false">?</mo></mover><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∪</mo><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-\mathcal C(RW) \stackrel{?}{=} \mathcal C(R) \cup \mathcal C(W)
-</annotation></semantics></math></p>
-<h2 id="回到模型-能力相同构造也相同吗">05　回到模型 · 能力相同，构造也相同吗？</h2>
+<h2 id="让-ai-在电脑上做事-谁来保存和运行代码">04　让 AI 在电脑上做事 · 谁来保存和运行代码？</h2>
 <ul>
-<li>如果模型只负责辨认用户想做哪件事，能否由程序预先规定每项任务的操作顺序？</li>
-<li>如果改由模型根据每一步的结果选择下一步，运行框架（Harness）怎样执行操作、传回结果，支持模型继续决策？</li>
-<li>假如固定流程和这样构造的智能体（Agent）都能完成这三项任务，仅凭任务集合，能看出模型在哪些步骤做了决定吗？</li>
+<li><strong>动手</strong>　安装 Python 和 VS Code，打开练习文件夹，把上一节的代码保存为 <code>average.py</code>，与 <code>data.txt</code> 放在一起。怎样自己运行一次？</li>
+<li><strong>再试一种方式</strong>　选用 Codex 或 Claude Code，安装对应扩展并登录。让助手在同一文件夹里检查代码、运行程序并报告结果。</li>
+<li><strong>自检</strong>　对照两次操作，查看实际执行的命令和生成的文件。哪些步骤由模型决定，哪些由工具执行？从这里认识智能体（Agent）与运行框架（Harness）。</li>
+<li><strong>排查</strong>　扩展装好后找不到入口、助手看不到文件、系统找不到 Python、运行时弹出权限请求，分别怎么办？</li>
+</ul>
+<h3 id="登录编程助手时-为什么会看到-api-key">登录编程助手时 · 为什么会看到 API Key？</h3>
+<ul>
+<li>使用已有账号登录和通过开发者平台调用 API，分别适用于什么情况？</li>
+<li>怎样确认当前使用的是订阅权益还是单独计费的 API？如果选择 API，如何配置密钥并查看用量？</li>
+</ul>
+<h2 id="换一份数据再试-怎样知道程序真的跑通了">05　换一份数据再试 · 怎样知道程序真的跑通了？</h2>
+<ul>
+<li><strong>动手</strong>　保持代码不变，只把 <code>data.txt</code> 里的 90 改成 80。自己重新运行程序，打开 <code>result.txt</code>，核对结果是否从 75 变成 70。</li>
+<li><strong>自检</strong>　再增加第三个数 100，结果应为 80。两次改动分别能发现哪类错误？</li>
+<li><strong>排查</strong>　如果结果始终是 75，怎样沿着“读取输入、执行计算、写入结果”逐步定位？怎样把报错和最小示例交给 AI，修复后再验证？</li>
 </ul>
 
     </div>
