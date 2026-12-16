@@ -4,8 +4,8 @@ date: 2026-12-16
 slug: modern-ai-systems-chatgpt
 project: modern-ai-systems
 epigraph: "那天，一个账号少了一笔钱，另一个账号多了个 Plus。"
-tags: [ChatGPT Plus, iOS, iPhone, iPad, Apple 礼品卡, DSH]
-summary: "支付宝说付款成功，ChatGPT 显示 Free。App Store 说兑换成功，ChatGPT 还是 Free。第三次，你终于知道该去哪里看了。"
+tags: [ChatGPT Plus, ChatGPT Pro, iOS, iPhone, iPad, Apple 礼品卡, DSH]
+summary: "用 iPhone 或 iPad 订好 ChatGPT Plus，你又问了 DSH 一句，“要是用到月中想升 Pro，剩下的半个月怎么算？”"
 ---
 
 # 02 · 用 iOS 订阅 ChatGPT Plus
@@ -44,7 +44,7 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 
 下面以美区 App Store 为例。**已有可用的付款方式，就不用买礼品卡。**
 
-已有可用的商店账户，直接[下载 ChatGPT](#点一次升级先别付款)。已经登录的，直接[看升级页面](#升级套餐)。已经扣款的，先[查订单](#ipad-上是-plus电脑上怎么还是-free)。
+已有可用的商店账户，直接[下载 ChatGPT](#点一次升级先别付款)。已经登录的，直接[看升级页面](#升级套餐)。已经订了 Plus，可以直接看[怎么升级到 Pro](#plus-to-pro)。
 
 ### 第一次注册美区 Apple 账户 {#注册美区-apple-账户icloud-怎么办}
 
@@ -62,7 +62,7 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 
 ## 点一次“升级”，先别付款 {#升级套餐}
 
-以前订过的，先查一下 **系统设置 → 你的姓名 → 订阅** 和 [ChatGPT 网页版](https://chatgpt.com/)个人工作区的 **设置 → 账单**。已有有效订阅，先[找回原来的 Plus](#ipad-上是-plus电脑上怎么还是-free)。
+以前订过的，先查一下 **系统设置 → 你的姓名 → 订阅** 和 [ChatGPT 网页版](https://chatgpt.com/)个人工作区的 **设置 → 账单**。如果 Plus 仍然有效，就不用再买一份。
 
 在 ChatGPT 聊天顶部点 **升级（Upgrade）**。找不到就点侧栏头像，在设置顶部找。选 **Plus**，停在确认购买之前。
 
@@ -88,19 +88,13 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 2. **选卡。** 店内地区选美国，找 **Apple Gift Card US** 或 **App Store & iTunes USA**。核对商品说明中可兑换的商店。旧款 [Apple Store 充值卡](https://support.apple.com/zh-cn/108285)和 [OpenAI 礼品卡](https://help.openai.com/zh-hans-cn/articles/20001491)都付不了这笔内购。
 3. **付款取码。** 选美元面额和数量，按提示填写收件邮箱。核对人民币实付金额和退款条件后再付款。回 **Pockyt Shop → 订单 → 订单详情**，等订单处理完成后取兑换码，也可以查收邮件。已经扣款却没拿到码，先找商家查单。
 
-支付宝说“付款成功”。你回到 ChatGPT，头像旁边还是 Free。
-
-这你倒是料到了。你手里刚多了一张卡。
+支付宝说“付款成功”。你把兑换码复制下来，切回 App Store。
 
 打开 **App Store → 头像**，确认登录的是准备付款的 Apple 账户。[美区礼品卡](https://www.apple.com/legal/internet-services/itunes/giftcards/us/terms.html)要在美区账户兑换，余额不能转给另一个账户。
 
 点 **兑换代码 → 手动输入代码**，填入[以 X 开头的 16 位兑换码](https://support.apple.com/zh-cn/108285)，点 **兑换**。实体卡也能[用摄像头扫描](https://support.apple.com/zh-cn/118242)。回到头像页，确认[姓名下方的余额](https://support.apple.com/zh-cn/119902)增加了。
 
-App Store 说“兑换成功”。
-
-你又回到 ChatGPT。
-
-Free。
+App Store 说“兑换成功”。这次，不用等 DSH 问，你就知道下一步该去哪儿了。
 
 ## 回到 ChatGPT，确认订阅 Plus {#兑换与订阅}
 
@@ -113,23 +107,39 @@ Free。
 - **系统设置 → 你的姓名 → 订阅 → ChatGPT**，查看订阅是否有效，记下下次续订日期。
 - **ChatGPT → 侧栏头像 → 设置**，核对原来的账号是否已显示 **Plus**。
 
-把付钱的 Apple 账户记作 $A$，聊天的 ChatGPT 账号记作 $C$。这笔订阅关联着一对账号 $(A,C)$，两个邮箱可以不同。换设备继续聊天，找 $C$。要停掉下个月的扣款，找 $A$。
+把付钱的 Apple 账户记作 $A$，聊天的 ChatGPT 账号记作 $C$。这笔订阅关联着一对账号 $(A,C)$，两个邮箱可以不同。换设备继续聊天，用 $C$ 登录。想给这笔订阅换个套餐，先去找 $A$。
 
-## 扣了钱，怎么还是 Free？ {#ipad-上是-plus电脑上怎么还是-free}
+## 从 Plus 升级到 Pro {#plus-to-pro}
 
-**先别再买一次。** 打开 **App Store → 头像 → App 与购买记录 → [购买记录](https://support.apple.com/zh-cn/118212)**，查找 ChatGPT Plus 这笔订单。支付宝的购卡记录、Apple 的余额变化，都不能单独证明你买了 Plus。
+“假如我这个月的 Plus 才用了一半，今天想升 Pro，剩下的半个月怎么算？”
 
-把[官方排查说明](https://help.openai.com/zh-hans-cn/articles/20001056)发给 DSH 或手边的 AI。下面这段话，按你查到的结果改一改。
+你又打开了支付宝。刚准备算该买多大面额的礼品卡，忽然想起 DSH 开头那句问话。
 
-> Apple 的订阅页显示 ChatGPT 有效，应用里仍是 Free。请一次只让我核对一项，告诉我在哪里看。我用 A、C1、C2 指代账号，只告诉你是否一致。先检查已有订单，不要让我重新付款。
+“你现在看到什么？”
 
-确认是原来的 $A$ 和 $C$ 后，打开 **ChatGPT 应用 → 设置 → 恢复购买**。没看到入口就再点 **账号**。如果提示已关联其他账号，先找回当初登录的 $C$。如果注册时用 Apple 隐藏了邮箱，仍要[用当初的 Apple 账户登录](https://help.openai.com/zh-hans-cn/articles/6950777)。恢复购买无法转移订阅。仍对不上，再联系 [OpenAI 支持](https://help.openai.com/)。
+这回你自己先关掉了支付宝。
 
-## 只想订一个月 {#下个月还会扣钱吗}
+### 先找到正在用的那份 Plus
 
-在 **系统设置 → 你的姓名 → 订阅 → ChatGPT** 点[取消订阅](https://support.apple.com/zh-cn/118428)并确认。看到红色的到期提示，说明已取消续订。Apple 可能在[下一期开始前的 24 小时内](https://www.apple.com/legal/internet-services/itunes/us/terms.html)扣款，建议提前两天处理。[卸载应用](https://help.openai.com/zh-hans-cn/articles/7232927)或[等余额用完](https://help.openai.com/zh-hans-cn/articles/20001043)都不能代替取消续订。
+1. 在 iPhone 或 iPad 上打开 **设置 → 你的姓名 → 订阅 → ChatGPT**。确认当前方案是 Plus，点 [**查看所有方案**](https://support.apple.com/zh-cn/118448)。
+2. 在列表里找 **ChatGPT Pro**。写作时，[美区 App Store](https://apps.apple.com/us/app/chatgpt/id6448311069)列有 **Pro 100、Pro 200、Pro 500**，参考月费分别为 100、200、500 美元。各档的[使用额度和超高速模式](https://help.openai.com/zh-hans-cn/articles/9793128)有区别，你的账户能选哪些，以眼前的列表为准。
+3. 点开目标档位，先看**本次要付多少钱、什么时候生效、下次何时续费**。先别急着确认，尤其是打算用礼品卡余额付款的时候。
 
-想退回已付的钱，另用付款账户登录 [reportaproblem.apple.com](https://reportaproblem.apple.com/)，点 **我需要 → 请求退款**，选择原因和对应的订阅，提交给 Apple 审核。[仍在待处理的订单](https://support.apple.com/zh-cn/118223)要等邮件收据。
+### 剩下的半个月怎么算？
+
+如果 Apple 把这次变更认定为[同一订阅组内的升级](https://developer.apple.com/cn/app-store/subscriptions/)，Pro 会立即生效。翻开 [Apple 的账单示例](https://developer.apple.com/cn/help/app-store-connect/reference/reporting/subscriber-report/)，你会看到两笔记录。
+
+一笔是新套餐的全价，另一笔是旧套餐未用部分按比例退回的钱。**用礼品卡余额支付时，别只准备两个套餐的月费差额。** 具体扣款和退款以 Apple 的订单为准。
+
+看清金额和日期后，按 Apple 的提示确认升级。回到订阅页核对新方案和续订日期，再用原来的 $C$ 登录 ChatGPT，打开 **设置 → 我的套餐**，看看显示的是哪一档 Pro。
+
+### 列表里没有想要的 Pro 呢？
+
+先别为它充值。把[应用内升级说明](https://help.openai.com/zh-hans-cn/articles/7905739)和[避免重复订阅的说明](https://help.openai.com/zh-hans-cn/articles/20001043)交给 DSH，再把你看见的选项打给它。
+
+> 我的 Plus 由 Apple 收费，订阅页上只有这些选项……请帮我查一下，下一步会修改现有订阅，还是另外开一份？如果还不能判断，告诉我该看哪一行。先不要付款。
+
+如果原来的 Plus 就是在网页上买的，用同一个账号登录 [ChatGPT](https://chatgpt.com/)，从头像菜单选 **升级套餐**，查看可用的 Pro 方案。如果要从 Apple 改为网页付费，先关闭 Apple 端的自动续订，等当前付费期结束后再订。网页订单用不了 Apple 礼品卡余额。
 
 ## 又是那十厘米 {#还有一个窗口}
 
