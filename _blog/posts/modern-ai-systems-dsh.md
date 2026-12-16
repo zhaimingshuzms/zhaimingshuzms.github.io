@@ -81,4 +81,4 @@ summary: "给一份表格起个只有你知道的名字，看看新装的 AI 能
 
 “我每周五都得画这张图。下个星期，连刚才那段话也能省掉吗？”
 
-[下一篇 · 用 iOS 订阅 ChatGPT Plus](/blog/modern-ai-systems-chatgpt/)
+[下一篇 · 用 iOS 订阅 ChatGPT](/blog/modern-ai-systems-chatgpt/)

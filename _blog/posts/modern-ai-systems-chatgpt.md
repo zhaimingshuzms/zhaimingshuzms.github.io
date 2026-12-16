@@ -1,14 +1,14 @@
 ---
-title: "02 · 用 iOS 订阅 ChatGPT Plus"
+title: "02 · 用 iOS 订阅 ChatGPT"
 date: 2026-12-16
 slug: modern-ai-systems-chatgpt
 project: modern-ai-systems
-epigraph: "那天，一个账号少了一笔钱，另一个账号多了个 Plus。"
+epigraph: "初探！改变时代的 AI 模型"
 tags: [ChatGPT Plus, ChatGPT Pro, iOS, iPhone, iPad, Apple 礼品卡, DSH]
 summary: "用 iPhone 或 iPad 订好 ChatGPT Plus，你又问了 DSH 一句，“要是用到月中想升 Pro，剩下的半个月怎么算？”"
 ---
 
-# 02 · 用 iOS 订阅 ChatGPT Plus
+# 02 · 用 iOS 订阅 ChatGPT
 
 > **本文写于 2026 年 12 月 16 日。** iPhone 和 iPad 都可以跟着做。我用的是 iPad，App Store 从我用礼品卡充入的 Apple 账户余额里扣了款。菜单和订阅流程按当天的官方资料核对，支付宝购卡入口参考社区记录。
 >
