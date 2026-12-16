@@ -99,6 +99,12 @@
       "url": "/blog/projects/modern-ai-systems/",
       "posts": [
         {
+          "slug": "modern-ai-systems-chatgpt",
+          "title": "02 · 用 iPad 和 Apple 礼品卡订阅 ChatGPT Plus",
+          "url": "/blog/modern-ai-systems-chatgpt/",
+          "date": "2026-12-16"
+        },
+        {
           "slug": "modern-ai-systems-dsh",
           "title": "01 · 快速配置 DSH，画出第七页的图",
           "url": "/blog/modern-ai-systems-dsh/",
