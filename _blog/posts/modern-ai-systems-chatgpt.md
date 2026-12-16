@@ -10,7 +10,9 @@ summary: "支付宝说付款成功，ChatGPT 显示 Free。App Store 说兑换�
 
 # 02 · 用 iOS 订阅 ChatGPT Plus
 
-> **本文写于 2026 年 12 月 16 日。** iPhone 和 iPad 都可以跟着做。我用的是 iPad，App Store 从我用礼品卡充入的 Apple 账户余额里扣了款。菜单和价格按当天的官方资料核对，支付宝购卡入口参考社区记录。
+> **本文写于 2026 年 12 月 16 日。** iPhone 和 iPad 都可以跟着做。我用的是 iPad，App Store 从我用礼品卡充入的 Apple 账户余额里扣了款。菜单和订阅流程按当天的官方资料核对，支付宝购卡入口参考社区记录。
+>
+> **开始前，请先检查网络。** 视网络环境而定，你可能需要使用系统代理或 TUN（虚拟网卡）模式。请确认 ChatGPT 应用实际使用的出口 IP 位于 [OpenAI 支持的地区](https://help.openai.com/zh-hans-cn/articles/7947663)。考虑到在中国大陆公开传播这类教程可能涉及的合规问题，本文不展开具体配置方法。
 
 [上一次](/blog/modern-ai-systems-dsh/)，你给表格起了个谁也猜不到的名字，DeepSeek Harness（DSH）还是找到了它。
 
@@ -34,17 +36,13 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 
 ## 没买卡，能走到哪一步？ {#我有一个美区账号}
 
-你正要问礼品卡该买多少美元，DSH 却先问起了地区。
+“我现在就在支付宝里。搜什么？”
 
-“我有美区 Apple 账户。”
+“你在这台 iPad 上，已经能和 ChatGPT 说上话了吗？”
 
-“那你现在在哪儿？”
+你退出支付宝，在主屏幕上翻了两页。连 ChatGPT 都还没装。
 
-商店地区决定你能用哪张礼品卡。你所在的地方能不能用 ChatGPT，要查 [OpenAI 的支持地区名单](https://help.openai.com/zh-hans-cn/articles/7947663)。
-
-**截至写作日，中国大陆、香港和澳门均未列入名单。** 从未支持地区访问，账号可能被暂停或封禁。即使在境外订了会员，回来后[也可能无法登录](https://help.openai.com/zh-hans-cn/articles/9131992)。如果你身在这些地区，先别为订阅买卡。
-
-下面以居住在美国、使用当地 App Store 为例。**已有可用的付款方式，就不用买礼品卡。** 其他受支持地区的读者，用自己的商店和当地价格核对即可。
+下面以美区 App Store 为例。**已有可用的付款方式，就不用买礼品卡。**
 
 已有可用的商店账户，直接[下载 ChatGPT](#点一次升级先别付款)。已经登录的，直接[看升级页面](#升级套餐)。已经扣款的，先[查订单](#ipad-上是-plus电脑上怎么还是-free)。
 
@@ -70,23 +68,19 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 
 [同一个升级入口](https://help.openai.com/zh-hans-cn/articles/7905739)，接下来可能看到不同的页面。
 
-- **Apple 弹出系统订阅框。** 看清套餐、币种、金额和续订周期。已有可用的付款方式或足够的账户余额，可以直接去[确认订阅](#兑换与订阅)。要买礼品卡，先关掉确认框。
+- **Apple 弹出系统订阅框。** 认准 **ChatGPT Plus** 和 **按月续订**，看清币种和实际金额。已有可用的付款方式或足够的账户余额，可以直接去[确认订阅](#兑换与订阅)。要买礼品卡，先关掉确认框。
 - **浏览器打开 ChatGPT 结账页。** 这笔网页订单用不了 Apple 账户余额。只想走 App Store 内购，就停在这里。
 - **按钮是灰的。** 如果提示暂时无法内购，按提示稍后再试，先别充值。
-
-### 二十美元，够吗？ {#二十美元够吗}
-
-[美区商店](https://apps.apple.com/us/app/chatgpt/id6448311069)的购买清单上，标着 20 美元的那行写着 **500 Credits**。往上几行，你才找到了标价 **19.99 美元**的 ChatGPT Plus。下单时认准 **ChatGPT Plus** 和 **按月续订**。
-
-如果最终应付 19.99 美元，20 美元余额能剩一美分。假如还要另加 1.20 美元的税，合计 21.19 美元，就差 1.19 美元。这只是算例，请看本次购买的[实际金额和适用税费](https://www.apple.com/legal/internet-services/itunes/us/terms.html)。
-
-符合条件的购买会[优先扣 Apple 账户余额](https://www.apple.com/legal/internet-services/itunes/giftcards/us/terms.html)，不足时可能扣到其他付款方式。即便余额够，[部分购买仍要求登记信用卡，有些订阅也无法用余额支付](https://support.apple.com/zh-cn/118245)。
 
 ## 用支付宝买卡，去 App Store 兑换 {#一张礼品卡怎样变成一个月的-plus}
 
 “刚才那个框里，根本没有支付宝啊。”
 
 “待会儿支付宝上显示付款成功，你买到的是什么？”
+
+“一张礼品卡。”
+
+买卡前先看一眼 Apple 的提示。[有些购买即使使用余额，也需要登记信用卡](https://support.apple.com/zh-cn/118245)。
 
 这里用第三方商户 **Pockyt Shop** 举例。下面是[社区图文](https://www.jxxy.net/ai/articles/astronaut-1216-alipay-giftcard-chatgpt-subscription/)和[购卡记录](https://github.com/kbsnail/AI-Subscription-Guide-CN/blob/main/guides/apple-gift-card-pockyt.md)里的入口，活动和库存会变。也可以在 [Apple 美国官网](https://www.apple.com/shop/buy-giftcard/giftcard)查看电子礼品卡。
 
@@ -98,7 +92,7 @@ DSH 的[自动电脑操作](https://deepseek-harness.github.io/deepseek-harness/
 
 这你倒是料到了。你手里刚多了一张卡。
 
-打开 **App Store → 头像**，确认登录的是准备付款的 Apple 账户。美区礼品卡只能关联美国账户、在美国使用，余额不能转给另一个账户。
+打开 **App Store → 头像**，确认登录的是准备付款的 Apple 账户。[美区礼品卡](https://www.apple.com/legal/internet-services/itunes/giftcards/us/terms.html)要在美区账户兑换，余额不能转给另一个账户。
 
 点 **兑换代码 → 手动输入代码**，填入[以 X 开头的 16 位兑换码](https://support.apple.com/zh-cn/108285)，点 **兑换**。实体卡也能[用摄像头扫描](https://support.apple.com/zh-cn/118242)。回到头像页，确认[姓名下方的余额](https://support.apple.com/zh-cn/119902)增加了。
 
