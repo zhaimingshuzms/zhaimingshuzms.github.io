@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>第七页 · 两组分数对比</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: clamp(1rem, 6vw, 5rem) 1rem; background: #0d1728; color: #edf4fb; font: 16px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 58rem; margin: auto; }
+  header, .row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  header { justify-content: space-between; padding-bottom: 1.2rem; border-bottom: 1px solid #344860; }
+  .kicker { margin: 0; color: #8edcce; font: 600 .82rem/1.4 monospace; letter-spacing: .13em; }
+  h1 { margin: .2rem 0 0; font: 700 clamp(1.8rem, 4.6vw, 2.65rem)/1.4 "Noto Serif CJK SC", SimSun, serif; }
+  section { display: grid; grid-template-columns: 15rem minmax(0,1fr); align-items: start; gap: 2rem; margin-top: 2rem; }
+  h2 { font-size: 1rem; margin: 0 0 .65rem; }
+  p { color: #bccbde; margin: .75rem 0; font-size: .94rem; }
+  button { font: inherit; border: 1px solid #50647d; border-radius: .45rem; background: transparent; color: inherit; padding: .52rem 1.15rem; cursor: pointer; font-weight: 600; }
+  button:hover:enabled, button[aria-pressed="true"] { border-color: #8edcce; background: #1f3f4a; color: #b7f6e8; }
+  button:focus-visible { outline: 3px solid #93d4eb; outline-offset: 3px; }
+  button:disabled { opacity: .45; cursor: default; }
+  #choose { background: #8edcce; color: #102137; border-color: transparent; width: 100%; }
+  #choose:hover { background: #b7f6e8; }
+  .examples button { flex: 1; padding-inline: .4rem; }
+  .examples { margin-bottom: 1.7rem; }
+  .row { justify-content: space-between; }
+  #status { margin: 0; color: #cbd6e4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  #status.error { color: #ffbfa8; }
+  #chart { background: #fff; border-radius: .6rem; overflow: hidden; aspect-ratio: 3/2; margin-bottom: 1.15rem; }
+  #chart:empty::before { content: "请选择一份有效的表格"; display: grid; place-items: center; height: 100%; color: #526375; }
+  #chart svg { display: block; width: 100%; height: auto; }
+  .format { margin: .8rem 0; padding-left: .85rem; border-left: 2px solid #496880; color: #c6d8ea; font: .92rem/1.55 monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+  @media (max-width: 720px) {
+    section { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: 1rem; }
+    .examples { margin-bottom: .85rem; }
+    .format, .file-heading { display: none; }
+    #chart { margin-bottom: .75rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="kicker">PAGE 07 &nbsp; / &nbsp; CSV → SVG</p><h1>第七页的图</h1></div>
+    <span>两组分数对比 · 满分 100</span>
+  </header>
+  <section aria-label="绘图工具">
+    <div>
+      <h2>试试两份样表</h2>
+      <div class="row examples">
+        <button id="last" aria-pressed="true">上周</button>
+        <button id="thisWeek" aria-pressed="false">本周</button>
+      </div>
+      <h2 class="file-heading">换成自己的表格</h2>
+      <input hidden id="file" type="file" accept=".csv,text/csv" aria-label="打开 CSV 文件">
+      <button id="choose">选择 CSV</button>
+      <p>表头为 group,score，A、B 两组各一行。分数范围为 0 到 100。</p>
+      <pre id="preview" class="format" aria-label="当前数据" hidden></pre>
+      <p>表格只在浏览器内读取，不会上传。</p>
+    </div>
+    <div>
+      <div id="chart"></div>
+      <div class="row">
+        <p id="status" role="status"></p>
+        <button id="download" disabled>下载 SVG</button>
+      </div>
+    </div>
+  </section>
+  <noscript>请启用 JavaScript 来读取表格和绘图。</noscript>
+</main>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const file = byId('file'), chart = byId('chart'), download = byId('download');
+  const message = byId('status');
+  const examples = [byId('last'), byId('thisWeek')];
+  let revision = 0;
+
+  // Only the two unquoted columns and groups in the exercise are supported.
+  function scores(text) {
+    const rows = text.trim().split(/\r\n?|\n/).map(row => row.trim()).filter(Boolean);
+    const fields = row => row.split(',').map(cell => cell.trim());
+    if (!rows.length || fields(rows.shift()).join(',') !== 'group,score') {
+      throw new Error('请检查第一行，表头应为 group,score。');
+    }
+    const result = new Map();
+    for (const row of rows) {
+      const cells = fields(row);
+      const [name, value] = cells;
+      if (!['A', 'B'].includes(name) || cells.length > 2) {
+        throw new Error('每行只填组名和分数，例如 A,60。');
+      }
+      if (result.has(name)) throw new Error(name + ' 组出现了两次。');
+      if (!value) throw new Error(name + ' 组缺了分数。');
+      if (!/^\d+(\.\d+)?$/.test(value) || Number(value) > 100) {
+        throw new Error(name + ' 组的分数应为 0 到 100 之间的数字。');
+      }
+      result.set(name, Number(value));
+    }
+    return ['A', 'B'].map(name => {
+      if (!result.has(name)) throw new Error(name + ' 组缺了分数。');
+      return result.get(name);
+    });
+  }
+
+  function draw(values) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const add = (type, attrs, text) => {
+      const el = document.createElementNS(ns, type);
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+      if (text !== undefined) el.textContent = text;
+      svg.append(el);
+    };
+    svg.setAttribute('viewBox', '0 0 720 480');
+    svg.setAttribute('width', '720');
+    svg.setAttribute('height', '480');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('font-family', 'Segoe UI, Microsoft YaHei, sans-serif');
+    svg.setAttribute('fill', '#172a43');
+    add('title', {}, 'A 组 ' + values[0] + ' 分，B 组 ' + values[1] + ' 分');
+    add('rect', {width: 720, height: 480, fill: '#ffffff'});
+    for (const tick of [0, 25, 50, 75, 100]) {
+      const y = 410 - 3.4 * tick;
+      add('line', {x1: 89, x2: 677, y1: y, y2: y, stroke: tick ? '#dce4ee' : '#8093a9', 'stroke-width': 2});
+      add('text', {x: 72, y: y + 7, 'text-anchor': 'end', 'font-size': 21, fill: '#52667e'}, tick);
+    }
+    values.forEach((score, index) => {
+      const x = index ? 514 : 250, h = score * 3.4;
+      add('rect', {x: x - 70, y: 410 - h, width: 140, height: h, fill: index ? '#117b76' : '#345da8'});
+      const label = {x, 'text-anchor': 'middle', 'font-weight': 700};
+      add('text', {...label, y: 396 - h, 'font-size': String(score).length > 8 ? 19 : 32}, score);
+      add('text', {...label, y: 451, 'font-size': 26}, index ? 'B 组' : 'A 组');
+    });
+    return svg;
+  }
+
+  async function show(source, label, active) {
+    const current = ++revision;
+    chart.replaceChildren();
+    byId('preview').hidden = true;
+    download.disabled = true;
+    examples.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    message.className = '';
+    message.textContent = '读取中…';
+    try {
+      if (source.size > 65536) throw new Error('请使用小于 64 KB 的两组练习表。');
+      const text = typeof source === 'string' ? source : await source.text();
+      if (current !== revision) return;
+      const values = scores(text);
+      byId('preview').textContent = 'group,score\nA,' + values[0] + '\nB,' + values[1];
+      byId('preview').hidden = false;
+      chart.append(draw(values));
+      message.textContent = label + ' · A ' + values[0] + ' / B ' + values[1];
+      download.disabled = false;
+    } catch (error) {
+      if (current !== revision) return;
+      message.className = 'error';
+      message.textContent = error.message;
+    }
+  }
+
+  examples.forEach((button, index) => {
+    button.onclick = () => show('group,score\nA,60\nB,' + (index ? 75 : 90), button.textContent + '示例', button);
+  });
+  byId('choose').onclick = () => file.click();
+  file.onchange = () => {
+    const chosen = file.files[0];
+    if (chosen) show(chosen, chosen.name);
+    file.value = '';
+  };
+  download.onclick = () => {
+    const svg = new XMLSerializer().serializeToString(chart.firstElementChild);
+    const link = document.createElement('a');
+    link.download = 'page7.svg';
+    link.href = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml;charset=utf-8'}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
+  examples[0].click();
+</script>
+</body>
+</html>

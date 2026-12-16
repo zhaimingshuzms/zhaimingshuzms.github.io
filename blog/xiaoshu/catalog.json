@@ -99,6 +99,12 @@
       "url": "/blog/projects/modern-ai-systems/",
       "posts": [
         {
+          "slug": "modern-ai-systems-codex",
+          "title": "03 · 在 Windows 上配置 Codex，做一个画图工具",
+          "url": "/blog/modern-ai-systems-codex/",
+          "date": "2026-12-16"
+        },
+        {
           "slug": "modern-ai-systems-chatgpt",
           "title": "02 · 用 iOS 订阅 ChatGPT",
           "url": "/blog/modern-ai-systems-chatgpt/",

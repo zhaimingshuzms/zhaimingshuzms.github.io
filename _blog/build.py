@@ -52,6 +52,12 @@ def name_key(name: str) -> list[str | int]:
     return [int(part) if part.isdecimal() else part for part in re.split(r"(\d+)", spelling)]
 
 
+def publication_key(post: Post) -> tuple[date, int]:
+    # Break same-day ties by chapter number, leaving an unnumbered preface first.
+    chapter = re.match(r"^(\d+)\s*·", post.title)
+    return post.date, int(chapter[1]) if chapter else 0
+
+
 def read_post(path: Path) -> Post:
     text = path.read_text(encoding="utf-8-sig")
     header, separator, body = text.removeprefix("---\n").partition("\n---\n")
@@ -182,7 +188,7 @@ def build(output: Path) -> None:
     posts = [read_post(path) for path in sorted((SOURCE / "posts").glob("*.md"))]
     if len({post.slug for post in posts}) != len(posts):
         raise ValueError("Each post must have a unique slug")
-    posts.sort(key=lambda post: post.date, reverse=True)
+    posts.sort(key=publication_key, reverse=True)
 
     index = templates.get_template("index.html")
     listing = templates.get_template("project.html")
@@ -196,7 +202,7 @@ def build(output: Path) -> None:
     for project in projects:
         orders = [
             ("", "最新在前", project.posts),
-            ("oldest/", "最早在前", sorted(project.posts, key=lambda post: post.date)),
+            ("oldest/", "最早在前", sorted(project.posts, key=publication_key)),
             ("by-title/", "按名称", sorted(project.posts, key=lambda post: name_key(post.title))),
         ]
         for suffix, label, ordered_posts in orders:
