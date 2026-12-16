@@ -151,4 +151,4 @@ App Store 说“兑换成功”。这次，不用等 DSH 问，你就知道下�
 
 你把聊天记录翻到最上面。原来今天它问的第一句话，你到现在才听懂。
 
-[下一篇 · 在 Windows 上配置 Codex，做一个画图工具](/blog/modern-ai-systems-codex/)
+[下一篇 · 配置 Codex，把鼠标交给 AI](/blog/modern-ai-systems-codex/)
