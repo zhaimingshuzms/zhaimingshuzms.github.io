@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d1728">
-    <meta name="description" content="你照着 AI 的指点打开菜单，里面压根没有它说的那一项。这回，先别截图。让 Codex 和 DSH 各自来找一次。">
-    <title>03 · 配置 Codex，把鼠标交给 AI · 翟明舒</title>
+    <meta name="description" content="AI 让你点菜单里的第三项。你数了一遍，第三项是“退出”。这回，先别截图，选 Codex 或 DSH，让它自己看一眼。">
+    <title>03 · 初试 Computer Use，用 Codex 或 DSH 操作电脑 · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
@@ -42,10 +42,10 @@
 <a class="back-link" href="/blog/projects/modern-ai-systems/">← 现代 AI 系统的可达性与构建（适用于中国大陆）</a>
 <article>
     <header class="post-heading">
-        <h1>03 · 配置 Codex，把鼠标交给 AI</h1>
+        <h1>03 · 初试 Computer Use，用 Codex 或 DSH 操作电脑</h1>
         <p class="post-meta">
             <time datetime="2026-12-16">2026-12-16</time>
-<span>Codex · DSH · Computer Use · 代码生成</span>        </p>
+<span>Computer Use · Codex · DSH · 代码生成</span>        </p>
     </header>
     <div id="annotation-author-tools" class="annotation-tools"></div>
     <div class="post-body">
@@ -57,10 +57,10 @@
 <nav aria-label="文章目录">
 <ul>
 <li><a href="#挑一件你本来就要做的事" id="toc-挑一件你本来就要做的事">挑一件你本来就要做的事</a></li>
-<li><a href="#上次在-ipad-上买的电脑上怎么用" id="toc-上次在-ipad-上买的电脑上怎么用">在自己的电脑上打开 Codex</a></li>
+<li><a href="#上次在-ipad-上买的电脑上怎么用" id="toc-上次在-ipad-上买的电脑上怎么用">用手头的助手就好</a></li>
 <li><a href="#先别写程序看看你在哪儿" id="toc-先别写程序看看你在哪儿">它读到了文件，能看到窗口吗？</a></li>
 <li><a href="#computer-use点完以后再看一眼" id="toc-computer-use点完以后再看一眼">Computer Use，点完以后再看一眼</a></li>
-<li><a href="#把同一件事交给它们两次" id="toc-把同一件事交给它们两次">把同一件事交给它们两次</a></li>
+<li><a href="#把同一件事交给它们两次" id="toc-把同一件事交给它们两次">让它先走一步</a></li>
 <li><a href="#把重复的那一段留下" id="toc-把重复的那一段留下">把重复的那一段留下</a></li>
 </ul>
 </nav>
@@ -88,7 +88,9 @@
 </blockquote>
 <p>第三行尤其值得想一想。你平时做这件事，在哪一步会把手指搁在鼠标上，迟疑那么一小会儿？</p>
 <p>把停下来的位置定在那次点击之前。</p>
-<h2 id="上次在-ipad-上买的电脑上怎么用">在自己的电脑上打开 Codex</h2>
+<h2 id="上次在-ipad-上买的电脑上怎么用">用手头的助手就好</h2>
+<p><strong>Codex 和 DSH 任选一个就能做完这次练习。</strong> 如果你已经跟着<a href="/blog/modern-ai-systems-dsh/">第一篇</a>装好了 DSH，选好练习文件夹作为工作区，开一个标准模式会话，就可以<a href="#先别写程序看看你在哪儿">接着往下试</a>。熟悉工作区的读者也可以直接看<a href="#在-dsh-里开启">怎么在 DSH 里开启电脑操作</a>。</p>
+<p>已经装好 Codex 的读者可以直接看<a href="#在-codex-里开启">怎么在 Codex 里开启电脑操作</a>。第一次用 Codex 的话，我们从登录开始。</p>
 <p><a href="/blog/modern-ai-systems-chatgpt/">上一篇</a>里，我们把付款的 Apple 账户记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，聊天的 ChatGPT 账号记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>。现在回到电脑前，用得上的是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>。</p>
 <p>Codex 是 OpenAI 的编程智能体。给它一个本地项目，它可以读文件、写代码、运行程序，再根据结果修改。今天我们还要试试，它能不能走出这个文件夹，去看看你刚才打开的窗口。</p>
 <ol type="1">
@@ -97,16 +99,16 @@
 <li>在侧栏切换到 <strong>Codex</strong>，先保留默认模型。在电脑上新建一个练习文件夹。任务用得上文件，就把副本放进去。通过 <strong>添加项目</strong> 或 <strong>打开文件夹</strong> 选中这个目录，在这个<a href="https://learn.chatgpt.com/docs/projects">本地项目</a>里新建对话。</li>
 <li>在输入框下方的<a href="https://learn.chatgpt.com/docs/permission-modes">权限菜单</a>选 <strong>请求批准（Ask for approval）</strong>。项目里的文件可能被直接修改，遇到超出允许范围的操作时，它会停下来问你。如果看到沙盒设置提示，按应用的引导完成即可。</li>
 </ol>
-<p>如果拿不准该下载哪个版本，或找不到某个入口，就请<a href="/blog/modern-ai-systems-dsh/">第一篇装好的 DSH</a> 帮忙。</p>
+<p>如果拿不准该下载哪个版本，或找不到某个入口，可以请你平时用的 AI 帮忙。</p>
 <blockquote>
 <p>我用的是【系统和版本】，电脑的处理器是【型号】。我想在桌面应用中用 ChatGPT 账号登录 Codex，打开一个本地文件夹。请对照官方说明，看看我现在这一步该选什么。先告诉我怎么确认选对了。</p>
 </blockquote>
 <h2 id="先别写程序看看你在哪儿">它读到了文件，能看到窗口吗？</h2>
-<p>先问 Codex 一句。</p>
+<p>先问你选的助手一句。</p>
 <blockquote>
-<p>暂时不要修改文件，也不要操作其他应用。请告诉我当前项目关联了哪个文件夹，里面有什么。再说说，你能据此判断我在【应用名】里正打开哪个窗口吗？</p>
+<p>暂时不要修改文件，也不要操作其他应用。请告诉我当前工作文件夹叫什么，里面有什么。再说说，你能据此判断我在【应用名】里正打开哪个窗口吗？</p>
 </blockquote>
-<p>第一问很容易核对。回到电脑上那个文件夹，看看名字、内容对不对。如果它请你上传文件，去项目菜单里的 <strong>编辑项目 → 添加文件夹</strong> 检查一下，刚才选的目录有没有关联进来。</p>
+<p>第一问很容易核对。回到电脑上那个文件夹，看看名字、内容对不对。如果它请你上传文件，在 DSH 里检查当前工作区，在 Codex 里打开 <strong>编辑项目 → 添加文件夹</strong>，看看刚才选的目录有没有关联进来。</p>
 <p>第二问就有点为难它了。你可以在软件里改掉一行字，迟迟不按保存。此刻，硬盘上的文件和你眼前的窗口，谁也没有出错，偏偏说了两件不同的事。</p>
 <p><strong>允许 AI 读文件、允许它看窗口、允许它替你点击，是三件可以分开考虑的事。</strong></p>
 <p>这就到了今天真正想试的地方。</p>
@@ -119,7 +121,7 @@ s_0 \xrightarrow{a_1} s_1 \xrightarrow{\;?\;} \cdots
 </annotation></semantics></math></p>
 <p>我想把第二个箭头上的问号多留一会儿。</p>
 <p>它以为点完会弹出一个菜单，结果却弹出了确认框。接下来，是继续找第三项，退回去，还是停下来问你？<strong>它得看过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>，才知道原来的打算还算不算数。</strong></p>
-<p>Codex 和 DSH 都可以试。手头只有一个能用，先试一个就好。</p>
+<p>接下来，只看你选的助手和电脑系统对应的那一段就好。</p>
 <h3 id="在-codex-里开启">在 Codex 里开启</h3>
 <p>打开 ChatGPT 桌面应用的 <strong>设置 → Computer use</strong>，在 <strong>Control</strong> 下找 <strong>Any App</strong>。看到 <strong>Install</strong> 就按提示安装，已经安装则检查开关。部分版本把这个入口放在 <strong>Computer Use</strong> 插件页。</p>
 <p>回到 Codex 对话，在输入框里提及 <code>@Computer</code>，或者直接请它“使用 Computer Use 操作某个应用”。第一次请求访问时，核对应用名称，先只允许这一次。</p>
@@ -134,8 +136,8 @@ s_0 \xrightarrow{a_1} s_1 \xrightarrow{\;?\;} \cdots
 <li><strong>Linux</strong> 上，目前 <a href="https://learn.chatgpt.com/docs/linux/linux-app">ChatGPT 桌面预览版</a>可以使用本地项目和 Codex。两家的桌面操作暂未覆盖 Linux。可以直接去做<a href="#把重复的那一段留下">最后的代码练习</a>，也可以自己点击，把每次出现的新界面描述给 AI，看看哪几次来回最费事。</li>
 </ul>
 <p>还记得开头那个险些让你点到“退出”的菜单吗？在 Mac 版 ChatGPT 里，你还可以直接对 <a href="https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-your-mac">Skydive</a> 说：“先别点，把你说的那一项圈给我看。”它能实时标注屏幕，也能在你授权后替你操作。写作时，个人用户需要 macOS 26 或更高版本和符合条件的 Pro 账号。</p>
-<h2 id="把同一件事交给它们两次">把同一件事交给它们两次</h2>
-<p>把开头那三行字找回来。选一个你想先试的助手，发给它，再补上一句。</p>
+<h2 id="把同一件事交给它们两次">让它先走一步</h2>
+<p>把开头那三行字找回来，发给你选的助手，再补上一句。</p>
 <blockquote>
 <p>请用电脑操作查看这个窗口。先别点击，告诉我你看到了什么、准备做的第一步，以及你预计点完会出现什么。看不到就直说。</p>
 </blockquote>
@@ -146,7 +148,8 @@ s_0 \xrightarrow{a_1} s_1 \xrightarrow{\;?\;} \cdots
 </blockquote>
 <p>这一次，留意那句“实际发生了什么”。如果它说“应该已经打开了”，你可以追问，“你从哪儿看出来的？”</p>
 <p>等你和它对眼前的界面达成一致，再请它继续到约定的地方。遇到意料之外的确认框，先停下来。要是它走错了窗口，直接在对话里停止任务。涉及密码、支付、发送或删除的那一步，留给自己。</p>
-<p><strong>现在，把窗口恢复原样。</strong> 如果改过文件，换一份和开始时相同的副本。在另一个助手里新开对话，发给它同样的三行字，照刚才的方式走一遍。上一位在哪儿绕了路，先别告诉它。</p>
+<p>做到这里，你已经亲手试过一次 Computer Use 了。可以直接去<a href="#把重复的那一段留下">把重复的那一段留下</a>。</p>
+<p><strong>两个助手都有，想比一比呢？</strong> 先把窗口恢复原样。如果改过文件，换一份和开始时相同的副本。在另一个助手里新开对话，发给它同样的三行字，照刚才的方式走一遍。上一位在哪儿绕了路，先别告诉它。</p>
 <p>两遍做完，你大概就有了自己的答案。</p>
 <ul>
 <li>哪一次，你最早能确认它看见了和你一样的东西？</li>
@@ -156,18 +159,18 @@ s_0 \xrightarrow{a_1} s_1 \xrightarrow{\;?\;} \cdots
 <p>你甚至可以再试一次。这回，先把那个菜单展开，或者换个选中的对象，只改一处。看看它会不会跟着改变第一步。</p>
 <p>如果一位助手更快，另一位却在你犹豫的地方恰好停了下来，下次你会把这件事交给谁？</p>
 <h2 id="把重复的那一段留下">把重复的那一段留下</h2>
-<p>你把两段对话往上翻了翻。</p>
+<p>你把刚才的对话往上翻了翻。</p>
 <p>有些地方，你得看一眼才知道怎么办。还有些地方，换谁来做，哪怕闭着眼睛，你也知道下一步是什么。</p>
-<p>挑出其中一段每回都一样的工作，回到刚才的 Codex 本地项目。手头只有文件的读者，也可以直接从平时反复处理这些文件的步骤里挑一段。</p>
+<p>挑出其中一段每回都一样的工作，在 DSH 的工作区或 Codex 的本地项目里打开练习文件夹。手头只有文件的读者，也可以直接从平时反复处理这些文件的步骤里挑一段。</p>
 <blockquote>
 <p>我每次都会做【这几步】。给你【输入】，我希望得到【结果】。请先判断，哪些步骤可以写成程序，哪些还需要我看过界面才能决定。</p>
 <p>把能独立完成的那一段做成适合我这台电脑的小工具。只在练习文件夹里新建文件，保留原件。请用副本试一次，告诉我怎样运行、怎样核对结果。需要安装软件时先问我。</p>
 </blockquote>
-<p>给自己留一份 Codex 没见过的输入。等它做完，关掉对话，照它写的办法再跑一次。你能独自拿到预期的结果，这个工具就算真正到了你手里。</p>
+<p>给自己留一份助手没见过的输入。等它做完，关掉对话，照它写的办法再跑一次。你能独自拿到预期的结果，这个工具就算真正到了你手里。</p>
 <p>如果把那几步记作函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，以前每来一份新材料 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，你都要请 AI 帮忙算一次 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>。这回，它把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 留下了。</p>
-<p>你突然想起，刚才为了让 DSH 用上别人写的软件，你特意给了它看屏幕、点鼠标的本事。</p>
+<p>你突然想起，刚才为了让助手用上别人写的软件，你特意给了它看屏幕、点鼠标的本事。</p>
 <p>现在，你手里也有了一个自己做的工具。</p>
-<p>“要是我想把它交给 DSH 用，还得专门画个按钮，让它来点吗？”</p>
+<p>“要是我想把这个工具交给 AI 用，还得专门画个按钮，让它来点吗？”</p>
 
     </div>
 </article>
