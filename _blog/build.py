@@ -40,6 +40,7 @@ class Project:
     slug: str
     name: str
     posts: list[Post] = field(default_factory=list)
+    epigraph: str = ""
 
     @property
     def url(self) -> str:
@@ -83,18 +84,24 @@ def read_post(path: Path) -> Post:
 
 def group_projects(posts: list[Post]) -> list[Project]:
     path = SOURCE / "projects.yml"
-    names = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if names is None:
-        names = {}
-    if not isinstance(names, dict):
-        raise ValueError(f"{path}: expected a mapping of project slugs to names")
+    definitions = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if definitions is None:
+        definitions = {}
+    if not isinstance(definitions, dict):
+        raise ValueError(f"{path}: expected a mapping of project slugs to names or settings")
     projects = {}
-    for slug, name in names.items():
+    for slug, definition in definitions.items():
         if not isinstance(slug, str) or not SLUG.fullmatch(slug):
             raise ValueError(f"{path}: invalid project slug {slug!r}")
+        name, epigraph = definition, ""
+        if isinstance(definition, dict):
+            name = definition.get("name")
+            epigraph = definition.get("epigraph", "")
         if not isinstance(name, str) or not name.strip():
             raise ValueError(f"{path}: expected a project name for {slug!r}")
-        projects[slug] = Project(slug, name.strip())
+        if not isinstance(epigraph, str):
+            raise ValueError(f"{path}: epigraph for {slug!r} must be a string")
+        projects[slug] = Project(slug, name.strip(), epigraph=epigraph.strip())
     projects.setdefault(DEFAULT_PROJECT, Project(DEFAULT_PROJECT, "未分类"))
     for post in posts:
         if post.project not in projects:

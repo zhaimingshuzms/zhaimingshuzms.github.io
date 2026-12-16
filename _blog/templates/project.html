@@ -1,9 +1,15 @@
 {% extends "base.html" %}
+{% block description %}{{ project.epigraph or super() }}{% endblock %}
 {% block title %}{{ project.name }} · {{ current_order }}{% endblock %}
 {% block current %}location{% endblock %}
 {% block main %}
 <a class="back-link" href="/blog/">← 全部项目</a>
 <h1 class="project-title">{{ project.name }}</h1>
+{% if project.epigraph %}
+<aside class="post-epigraph project-epigraph" aria-label="专栏题记">
+    <p>{{ project.epigraph }}</p>
+</aside>
+{% endif %}
 <nav class="post-sort" aria-label="文章排序">
     <span>排序</span>
     {% for suffix, label, _ in orders %}
