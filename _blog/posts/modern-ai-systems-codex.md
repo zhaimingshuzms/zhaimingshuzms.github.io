@@ -170,3 +170,5 @@ $$
 现在，你手里也有了一个自己做的工具。
 
 “要是我想把这个工具交给 AI 用，还得专门画个按钮，让它来点吗？”
+
+[下一篇 · 给 AI 安装新的能力：Plugin、Skill 与 MCP](/blog/modern-ai-systems-plugins/)
