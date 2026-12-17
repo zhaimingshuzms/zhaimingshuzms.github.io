@@ -285,7 +285,7 @@
         const profile = (english && catalog.profile.en) || catalog.profile;
         if (/明舒|研究方向|作者简介|个人经历|mingshu|the author/iu.test(question) && profile.text) {
             const excerpt = profile.intro || profile.text.trim().slice(0,170);
-            return {text:label("From Mingshu’s profile\n", "个人介绍原文\n") + excerpt, sources:[{title:profile.title,url:profile.url}]};
+            return {text:label("From Mingshu's profile\n", "个人介绍原文\n") + excerpt, sources:[{title:profile.title,url:profile.url}]};
         }
         if (/项目|目录|有哪些文章|\bprojects?\b/iu.test(question)) {
             return {text:label("Blog projects", "公开项目目录（" + projects.length + " 个项目）"),
