@@ -5,3 +5,6 @@ integer-multiplication: 图灵机上的大整数乘法
 modern-ai-systems:
   name: 现代 AI 系统的可达性与构建（适用于中国大陆）
   epigraph: 吞下已知的未知，照见未知的未知。
+think-and-practice:
+  name: "Think & Practice · 具身智能体的能力边界"
+  epigraph: "让昨天解出的题，成为今天解题的工具。"

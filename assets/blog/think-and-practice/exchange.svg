@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="392" viewBox="0 0 900 392" role="img" aria-labelledby="title desc">
+  <title id="title">把盒里的红柱和圆圈里的蓝柱交换位置，最后盖好盒子。</title>
+  <desc id="desc">从左到右依次是起点、暂存、终点。盒子只能放一根圆柱。中间一帧中，黄盖放在左下，红柱暂放在右下，蓝柱仍在原来的圆圈内，盒子已经腾空。最后蓝柱放进盒里并盖好黄盖，红柱立在圆圈内。</desc>
+  <defs>
+    <linearGradient id="board" x2=".22" y2="1">
+      <stop stop-color="#1b354d"/><stop offset="1" stop-color="#12273d"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#72ccdf" opacity=".23"/>
+      <circle cx="13" cy="9" r=".95" fill="#72ccdf" opacity=".23"/>
+    </pattern>
+    <linearGradient id="red">
+      <stop stop-color="#db444a"/><stop offset=".24" stop-color="#ff7068"/><stop offset=".47" stop-color="#ff574f"/><stop offset="1" stop-color="#b93246"/>
+    </linearGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#1864c3"/><stop offset=".26" stop-color="#4baaff"/><stop offset=".55" stop-color="#288bfa"/><stop offset="1" stop-color="#1b4fb7"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff4ae"/><stop offset="1" stop-color="#ffc23d"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#72dcf5" stop-opacity=".05"/><stop offset="1" stop-color="#77dfa9" stop-opacity=".17"/>
+    </linearGradient>
+    <g id="table">
+      <rect x="6" y="8" width="278" height="257" rx="21" fill="#0a1120" stroke="#34506b" stroke-width="1.4"/>
+      <rect x="6" y="1" width="278" height="257" rx="21" fill="url(#board)" stroke="#50809b" stroke-width="1.5"/>
+      <rect x="9" y="5" width="272" height="249" rx="19" fill="url(#dots)"/>
+      <path d="M24 33v-6q0-8 8-8h6M252 19h6q8 0 8 8v6M24 226v6q0 8 8 8h6M252 240h6q8 0 8-8v-6" fill="none" stroke="#72bed3" stroke-width="1.7" opacity=".6"/>
+      <ellipse cx="214" cy="111" rx="46" ry="23" fill="#3ce9ef" fill-opacity=".045" stroke="#8eeef2" stroke-width="3"/>
+    </g>
+    <g id="pin">
+      <ellipse cx="6" cy="4" rx="32" ry="13" fill="#061225" opacity=".44"/>
+      <path d="M-27-53H27V0A27 13 0 0 1-27 0Z" stroke-width="1.6"/>
+      <path d="M-15-41V-1" fill="none" stroke="#fff" opacity=".18" stroke-width="3"/>
+    </g>
+    <g id="coral">
+      <use xlink:href="#pin" fill="url(#red)" stroke="#ff8a7f"/>
+      <ellipse cy="-53" rx="27" ry="13" fill="#ff8c82" stroke="#ffc0ac" stroke-width="1.7"/>
+      <path d="M-19-55Q-13-61-2-61" fill="none" stroke="#ffe0d1" stroke-width="2"/>
+    </g>
+    <g id="azure">
+      <use xlink:href="#pin" fill="url(#blue)" stroke="#78baff"/>
+      <ellipse cy="-53" rx="27" ry="13" fill="#65baff" stroke="#afe2ff" stroke-width="1.7"/>
+      <path d="M-19-55Q-13-61-2-61" fill="none" stroke="#def5ff" stroke-width="2"/>
+    </g>
+    <!-- The two visible walls are transparent, so the contents remain legible. -->
+    <g id="case-back" transform="translate(82 66)">
+      <path d="M-60 75 0 110 72 77 9 47Z" fill="#071326" opacity=".7"/>
+      <path d="M-61 0 0-31 61 0V69L0 100-61 69Z" fill="#234762" stroke="#96d7ee" stroke-width="2"/>
+      <path d="M0-31V38L61 69V0Z" fill="#152e45"/>
+      <path d="M-60 69 0 38 60 69 0 99Z" fill="#416780" stroke="#87bcd1" stroke-width="1.6"/>
+      <path d="M0-30V38" stroke="#7099b9" stroke-width="1.4"/>
+    </g>
+    <g id="case-front" transform="translate(82 66)">
+      <path d="M-61 0 0 31 61 0V69L0 100-61 69Z" fill="url(#glass)" stroke="#a4e4f3" stroke-width="2"/>
+      <path d="M0 31V100M-61 63 0 94 61 63" fill="none" stroke="#a4e4f3" stroke-width="1.6"/>
+      <path d="M-53 26V53M-47 35V46" stroke="#b6e4ef" opacity=".56" stroke-width="2.6"/>
+    </g>
+    <g id="lid">
+      <path d="M-66 0V9L0 43 66 9V0Z" fill="#cb871c" stroke="#ffd765" stroke-width="1.7"/>
+      <path d="M-66 0 0 34V43L-66 9Z" fill="#ffd053"/>
+      <path d="M-66 0 0-34 66 0 0 34Z" fill="url(#top)" stroke="#ffdf77" stroke-width="2.5"/>
+      <path d="M-50 0 0-25 50 0 0 25Z" fill="none" stroke="#ab7017" stroke-opacity=".5" stroke-width="1.6"/>
+      <path d="M-51-4-4-28" stroke="#fff8cf" stroke-width="2.4"/>
+    </g>
+    <g id="next" stroke="#65cddd" fill="none" stroke-width="2.3">
+      <path d="M-45 0H45M35-7 45 0 35 7"/>
+    </g>
+  </defs>
+  <rect width="900" height="392" fill="#0d1728"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g text-anchor="middle" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+      <text x="450" y="39" font-weight="600" font-size="28" fill="#f4f8ff">把盒里的红柱和圆圈里的蓝柱交换位置，最后盖好盒子。</text>
+      <g font-size="27" font-weight="600" fill="#b8e6f3">
+        <text x="149" y="93">起点</text>
+        <text x="450" y="93" fill="#7ef2e6">暂存</text>
+        <text x="751" y="93">终点</text>
+      </g>
+    </g>
+    <use xlink:href="#next" x="300" y="83"/>
+    <use xlink:href="#next" x="600" y="83"/>
+    <g transform="translate(4 112)">
+      <use xlink:href="#table"/>
+      <use xlink:href="#case-back"/>
+      <use xlink:href="#coral" x="82" y="132"/>
+      <use xlink:href="#case-front"/>
+      <use xlink:href="#lid" x="82" y="57" opacity=".87"/>
+      <use xlink:href="#azure" x="214" y="111"/>
+    </g>
+    <g transform="translate(305 112)">
+      <use xlink:href="#table"/>
+      <use xlink:href="#case-back"/>
+      <use xlink:href="#case-front"/>
+      <use xlink:href="#azure" x="214" y="111"/>
+      <path d="M18 221 84 255 154 222 85 187Z" fill="#060f20" opacity=".55"/>
+      <use xlink:href="#lid" x="82" y="205"/>
+      <use xlink:href="#coral" x="214" y="222"/>
+    </g>
+    <g transform="translate(606 112)">
+      <use xlink:href="#table"/>
+      <use xlink:href="#case-back"/>
+      <use xlink:href="#azure" x="82" y="132"/>
+      <use xlink:href="#case-front"/>
+      <use xlink:href="#lid" x="82" y="57" opacity=".87"/>
+      <use xlink:href="#coral" x="214" y="111"/>
+    </g>
+  </g>
+</svg>

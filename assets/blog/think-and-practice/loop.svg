@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Think &amp; Practice 的反馈回路</title>
+  <desc id="desc">思考阶段由冻结的基础模型直接给出动作、编写程序或组合技能。实践阶段在仿真中执行，按传感反馈纠偏，并在完成、异常或主动中断时带着新观测交还控制。跨回合的经验库从空白开始。控制接口、预算和评分规则固定。</desc>
+  <defs>
+    <linearGradient id="think" x2="1" y2=".2">
+      <stop stop-color="#193955"/><stop offset="1" stop-color="#132b49"/>
+    </linearGradient>
+    <linearGradient id="practice" x2="1" y2=".1">
+      <stop stop-color="#103b42"/><stop offset="1" stop-color="#13323e"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#4b819d" opacity=".32"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="600" fill="#0d1728"/>
+  <rect width="900" height="600" fill="url(#grid)"/>
+  <g font-family="'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="28" y="18" width="844" height="168" rx="20" fill="url(#think)" stroke="#629fca" stroke-width="2"/>
+    <g transform="translate(76 64)" fill="none" stroke="#96dbff" stroke-width="3">
+      <path d="M-18 7 0-14 18 7Z"/>
+      <g fill="#163855"><circle cy="-14" r="6"/><circle cx="-18" cy="7" r="6"/><circle cx="18" cy="7" r="6"/></g>
+    </g>
+    <text x="119" y="73" font-weight="bold" font-size="34" fill="#b1e0ff">Think · 思考</text>
+    <text x="840" y="71" text-anchor="end" font-size="26" fill="#cde4fc">基础模型决定下一步</text>
+    <g fill="#10263f" stroke="#497999" stroke-width="1.6">
+      <rect x="56" y="98" width="246" height="62" rx="12"/>
+      <rect x="327" y="98" width="246" height="62" rx="12"/>
+      <rect x="598" y="98" width="246" height="62" rx="12"/>
+    </g>
+    <g text-anchor="middle" font-size="28" fill="#eff7ff">
+      <text x="179" y="139">直接给动作</text>
+      <text x="450" y="139">编写程序</text>
+      <text x="721" y="139">组合技能</text>
+    </g>
+    <g fill="none" stroke-width="4">
+      <path d="M103 187V303m-10-12 10 12 10-12" stroke="#8ed2ff"/>
+      <path d="M797 314V198m-10 12 10-12 10 12" stroke="#7fe0d0"/>
+    </g>
+    <g font-size="28" font-weight="600">
+      <text x="137" y="242" fill="#abdfff">执行当前策略</text>
+      <text x="765" y="242" text-anchor="end" fill="#9bf0e0">带回新观测</text>
+    </g>
+    <g font-size="24" fill="#c3cfdf">
+      <text x="137" y="279">动作、代码或技能调用</text>
+      <text x="765" y="279" text-anchor="end">完成、中断或异常</text>
+    </g>
+    <rect x="28" y="315" width="844" height="181" rx="20" fill="url(#practice)" stroke="#59b9ae" stroke-width="2"/>
+    <g transform="translate(76 358)" fill="none" stroke="#81e1d4" stroke-width="3">
+      <path d="M-20-1A20 20 0 0 1 15-13L21-7M21-19V-7H9M20 1A20 20 0 0 1-15 13L-21 7M-21 19V7H-9"/>
+    </g>
+    <text x="119" y="371" font-weight="bold" font-size="34" fill="#a8f5e4">Practice · 实践</text>
+    <text x="840" y="369" font-size="26" text-anchor="end" fill="#cef3ea">在仿真中执行和检验</text>
+    <path d="M56 396H844M450 412V473" fill="none" stroke="#4e8988" stroke-width="1.6"/>
+    <g text-anchor="middle">
+      <g font-size="26" font-weight="600" fill="#a5ecdf">
+        <text x="252" y="431">回合内</text>
+        <text x="648" y="431">跨回合</text>
+      </g>
+      <g font-size="26" fill="#effffa">
+        <text x="252" y="470">执行、观察、局部纠偏</text>
+        <text x="648" y="470">从空库积累记忆和技能</text>
+      </g>
+    </g>
+    <rect x="28" y="521" width="844" height="62" rx="14" fill="#192535" stroke="#51657c" stroke-width="1.5"/>
+    <g font-size="26" text-anchor="middle">
+      <text x="156" y="561" fill="#ffe1a0" font-weight="bold">固定框架</text>
+      <path d="M265 538V566" stroke="#647489" stroke-width="2"/>
+      <text x="570" y="561" fill="#d7e1ed">观测与控制接口　·　预算　·　独立评分</text>
+    </g>
+  </g>
+</svg>
