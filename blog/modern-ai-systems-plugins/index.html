@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="两张表都在，程序也跑通了。你把图拖进聊天框，手却停在了回车键上。B 组这周确实是 75 分。可同学刚才要的是哪一周的图？">
+    <title>04 · 给 AI 安装新的能力：Plugin、Skill 与 MCP · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/modern-ai-systems/">← 现代 AI 系统的可达性与构建（适用于中国大陆）</a>
+<article>
+    <header class="post-heading">
+        <h1>04 · 给 AI 安装新的能力：Plugin、Skill 与 MCP</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-17">2026-12-17</time>
+<span>Plugin · Skill · MCP · DSH · Codex</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <aside class="post-epigraph" aria-label="题记">
+<p>有一句话，我倒希望它每周都问。</p>
+</aside>
+<details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#那个-75-是怎么来的" id="toc-那个-75-是怎么来的">那个 75 是怎么来的？</a></li>
+<li><a href="#把那条命令交给另一个助手" id="toc-把那条命令交给另一个助手">把那条命令交给另一个助手</a></li>
+<li><a href="#page7-skill" id="toc-page7-skill">Skill，给下一个助手留张字条</a></li>
+<li><a href="#关掉对话才算开始考试" id="toc-关掉对话才算开始考试">关掉对话，才算开始考试</a></li>
+<li><a href="#plugin回去看看上次装了什么" id="toc-plugin回去看看上次装了什么">Plugin，回去看看上次装了什么</a></li>
+<li><a href="#mcp借用-dsh-的鼠标" id="toc-mcp借用-dsh-的鼠标">MCP，借用 DSH 的鼠标</a></li>
+<li><a href="#下周五" id="toc-下周五">下周五</a></li>
+</ul>
+</nav>
+</details>
+<blockquote>
+<p><strong>本文写于 2026 年 12 月 17 日。</strong> 沿用上一篇的 DSH 或 Codex，任选一个就能做练习。两家的技能入口可能会变，文中附了各自的说明。</p>
+</blockquote>
+<p>“<a href="/blog/modern-ai-systems-codex/#把重复的那一段留下">还得专门画个按钮，让它来点吗？</a>”</p>
+<p>“不用。你上次怎么运行它的？”</p>
+<p>你翻出上次和 Codex 一起做的小程序。假如当时你挑的恰好是<a href="/blog/modern-ai-systems-dsh/">第一篇的柱状图</a>，画上周那张图，一行命令就够了。</p>
+<pre class="text"><code>python page7.py run_2.csv</code></pre>
+<p>这周，<code>run_2.csv</code> 旁边又多了一份 <code>run_3.csv</code>。</p>
+<p>你把两张表和一个程序一起交给 DSH。</p>
+<p>“画一下第七页。”</p>
+<p>片刻之后，文件夹里多了一张图。A 组 60，B 组 75。柱子从零开始，分数标在柱顶。你把图拖进聊天框，准备按回车，瞥了一眼同学刚发来的消息。</p>
+<p>“<strong>上周</strong>组会的记录就差你那张图了，方便补发一下吗？”</p>
+<p>你的手停在了半空。</p>
+<p>上周，B 组明明是 90。</p>
+<h2 id="那个-75-是怎么来的">那个 75 是怎么来的？</h2>
+<p>“你用的哪张表？”</p>
+<p>“<code>run_3.csv</code>。我看它编号比较大。”</p>
+<p>去<a href="/assets/blog/modern-ai-systems/page7.html">第七页的画图工具</a>里，来回点两下“上周”和“本周”。你会发现，明天做组会幻灯片的时候，你恰好需要刚才那张图。</p>
+<p>更巧的是，明天你打算发给 DSH 的，恐怕还是这六个字。</p>
+<p>“画一下第七页。”</p>
+<p>沿用上一篇的记号，画图程序是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，两张表分别是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>。现在还缺一个数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y = f(x_i), \qquad i \in \{2,3\}.
+</annotation></semantics></math></p>
+<p>今天要补上周的记录，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i=2</annotation></semantics></math>。明天要汇报这周的结果，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">i=3</annotation></semantics></math>。<strong>文件夹没变，发给助手的话也没变。变的是你打算把这张图用在哪儿。</strong></p>
+<p>难道为了选对一张表，还得让它读你的群聊？</p>
+<p>把两个文件名并排摆好，左边一个，右边一个。它问你一句“用左边这份吗？”你点头，或者摇头。</p>
+<p>这次选表，<strong>一个比特就够了。</strong></p>
+<p>还记得<a href="/blog/modern-ai-systems-outline/#拆开一次任务-谁做决定谁让决定生效">前言里那张白纸</a>吗？那时你往任务所需的能力集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 里写了“读懂实验数据”和“画图”。现在，你在它们前面补了一行。</p>
+<p>“发现自己还不知道该读哪一份数据。”</p>
+<h2 id="把那条命令交给另一个助手">把那条命令交给另一个助手</h2>
+<p>我们来重做一遍。可以像故事里那样，让 DSH 接手 Codex 写的工具。手边只有一个助手，就用它开一段新对话。</p>
+<p>下载<a href="/assets/blog/modern-ai-systems/page7-lab.zip">第七页练习包</a>，把它解压到桌面。在 DSH 的<strong>标准模式</strong>或 Codex 的<strong>本地项目</strong>里，打开能直接看见下面三个文件的那一层文件夹。</p>
+<ul>
+<li><a href="/assets/blog/modern-ai-systems/run_2.csv">run_2.csv</a> 是上周的表，A 组 60，B 组 90。</li>
+<li><a href="/assets/blog/modern-ai-systems/run_3.csv">run_3.csv</a> 是本周的表，A 组 60，B 组 75。</li>
+<li><a href="/assets/blog/modern-ai-systems/page7.py">page7.py</a> 是画图程序。它只用 Python 3.6 及以上版本自带的功能，读一份表，在旁边新建同名的 SVG 图片。</li>
+</ul>
+<p>用自己做的工具也行，把下文的文件名和运行方法换成你的。要是上次做的工具只能点按钮，先问问写它的助手，“能把按钮背后处理数据的那段程序单独拿出来吗？我想给它一个文件名就能运行。”</p>
+<p>先请接手的助手读一读程序。</p>
+<blockquote>
+<p>请检查当前目录的 <code>page7.py</code>。给它 <code>run_2.csv</code>，它会读写哪些文件？如果那张图已经存在呢？再检查你这里能否运行 Python 3.6 或更高版本，告诉我实际可用的命令。先不画图，不改文件，不安装软件。</p>
+</blockquote>
+<p>开头的 <code>python</code> 在你的电脑上可能叫 <code>python3</code> 或 <code>py -3</code>。如果它找不到合适的 Python，直接去<a href="#page7-skill">写下一节的字条</a>，一样能试试选表。</p>
+<p>确认程序只处理练习数据、已有图片会保留，再发下一句。</p>
+<blockquote>
+<p>请用刚才确认的命令运行 <code>page7.py</code>，输入 <code>run_2.csv</code>。不要重写程序。把实际执行的命令和程序输出给我看。</p>
+</blockquote>
+<p>把新出现的 <code>run_2.svg</code> 拖进浏览器。看见 60 和 90 之后，再去看对话里的执行记录。你应该能找到这一行。</p>
+<pre class="text"><code>run_2.csv -&gt; run_2.svg | A=60 B=90</code></pre>
+<p>这就是开头那句“不用”的前提。助手已经有了运行命令的工具，你写的程序也恰好接受一个文件名。它沿着你走过的路就能把图画出来，连浏览器都不用打开。</p>
+<h2 id="page7-skill">Skill，给下一个助手留张字条</h2>
+<p>你翻到了<a href="/blog/modern-ai-systems-dsh/#别告诉它文件名">第一篇的最后一句</a>。</p>
+<p>“我每周五都得画这张图。下个星期，连刚才那段话也能省掉吗？”</p>
+<p>你试着给下周的助手写张字条。刚写下“运行 <code>page7.py</code>”，就想起那张险些发出去的图，又把光标挪到了第一行。</p>
+<p><strong>先问清楚画哪张表。</strong></p>
+<p>把这张字条放到助手会来找的地方，给它起个名字，再写清什么时候该读它，你就做出了一个最小的 <a href="https://agentskills.io/specification">Skill（技能）</a>。以后还可以把脚本、模板和示例一起放进去。</p>
+<p>把这段话和下面的示例一起发给 AI，请它把字条放好。</p>
+<blockquote>
+<p>请在当前练习文件夹里新建 <code>.agents/skills/page7-chart/SKILL.md</code>，缺少的目录一并创建。内容照下面的示例写，从第一行的三个短横线开始。已有文件就停下。写完让我看一遍，先别运行。</p>
+</blockquote>
+<pre class="text"><code>---
+name: page7-chart
+description: 为组会第七页选一份分数表，调用已有程序画柱状图。
+---
+
+只在练习目录这一层选 CSV。
+用户指定了文件名，就用那一份。找不到就停下。
+没有指定时，按下面的办法选表。
+- 没有表，请用户提供。
+- 只有一份，直接选它。
+- 有多份，列出文件名，问“这次用哪一份？”，等回答。
+不要按编号或修改时间猜。
+
+同名 SVG 已存在就停下，不覆盖，不另起名字。
+找不到 Python 3.6 或更高版本就报出选中的文件名，停下，不安装。
+否则在练习目录运行 page7.py，传入选中的文件名。
+成功后核对新图和原表，回复文件名、A 和 B 的分数。</code></pre>
+<p>开头的 <code>name</code> 方便你点名，<code>description</code> 写明这份技能管什么事。助手选中技能后，才需要把后面的做法读进来。</p>
+<p><a href="https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills.html">DSH</a> 和 <a href="https://learn.chatgpt.com/docs/build-skills">Codex</a> 都会在项目的 <code>.agents/skills</code> 下找技能。请直接打开解压后放在桌面上的练习目录，文件名保留大写的 <code>SKILL.md</code>，末尾别多出一个 <code>.txt</code>。</p>
+<p>“不覆盖”写了两遍。字条上写了一遍，<a href="https://github.com/zhaimingshuzms/zhaimingshuzms.github.io/blob/main/assets/blog/modern-ai-systems/page7.py">程序里</a>又写了一遍。打开程序，找一找 <code>target.open("x", ...)</code>。哪怕助手忘了这条约定，Python 发现同名文件已经存在，也会拒绝这次写入。</p>
+<h2 id="关掉对话才算开始考试">关掉对话，才算开始考试</h2>
+<p>刚才画过图的话，留着 <code>run_2.svg</code>。在同一文件夹里新建对话，别告诉它上周是哪一份，也别提醒它桌上有几张表。</p>
+<blockquote>
+<p>请用 page7-chart 技能，画一下第七页。</p>
+</blockquote>
+<p>在 DSH 里可以直接这样点名。在 ChatGPT 桌面应用里可以输入 <code>@</code> 选择技能，用 Codex 命令行的读者可以输入 <code>$</code> 选择。如果没找到，先检查打开的文件夹和字条路径，再重开项目。直接让它读指定路径也能试跑，只是这样还没验证它能自己找到技能。</p>
+<p>这次，先看文件夹。</p>
+<p><strong>一张新图也没多出来。</strong></p>
+<p>“有 <code>run_2.csv</code> 和 <code>run_3.csv</code>。这次用哪一份？”</p>
+<p>这一次，你已经补完了上周的记录，正要做本周的幻灯片。你回它“用 <code>run_3.csv</code>”。</p>
+<ul>
+<li><strong>能运行程序</strong>，打开新图 <code>run_3.svg</code>，B 组应该是 75。旁边那张 <code>run_2.svg</code> 里，B 组依然是 90。再让它用一次 <code>run_3.csv</code>，看它会不会停在已有图片前。</li>
+<li><strong>没找到 Python</strong>，它应该报出选中的文件名就停下。你去<a href="/assets/blog/modern-ai-systems/page7.html">网页版画图工具</a>点“选择 CSV”，打开那张表。这一遍，画图的活儿还在你手上。</li>
+</ul>
+<p>要是第一步它就挑了编号大的那张，先别在对话里教它“下次记得问”。看看执行记录里有没有加载 <code>page7-chart</code>，再请它指出字条里哪一句允许这样选。没加载，就查技能入口。写得含糊，就改那张字条。换个对话，用一份干净的练习包和改好的字条再试。</p>
+<p>还想少说几个字？再换个新对话，只说“画一下第七页”。这回你考的是它<strong>能不能自己选中这个技能</strong>。倘若它也问了同一句话，再看一眼调用记录。一个谨慎的助手，没读字条也可能问你。</p>
+<p>现在轮到你出题了。回到上一篇做工具的那段对话，把你用它的过程告诉助手。</p>
+<blockquote>
+<p>看一遍我刚才怎样使用这个工具。哪一步即使换了输入也一样，哪一步只有我知道答案？你先问我一个会改变结果的问题。等我答完，再把这套做法写成一个新技能。</p>
+</blockquote>
+<h2 id="plugin回去看看上次装了什么">Plugin，回去看看上次装了什么</h2>
+<p>“我这就算装好插件了？”</p>
+<p>你刚才只添了一份技能文件。要找插件，得回到<a href="/blog/modern-ai-systems-codex/">上一篇</a>开启电脑操作的地方。</p>
+<p>打开 DSH 的<strong>插件 → 内置插件配置</strong>，找到<a href="https://deepseek-harness.github.io/deepseek-harness/guide/computer-use">自动电脑操作</a>。上次，你在这里让 DSH 有了操作窗口的本事。用 Codex 的读者，可以打开桌面应用的<a href="https://learn.chatgpt.com/docs/plugins">插件目录</a>，找一个你熟悉的应用，看看详情里提供了哪些技能、哪些工具，还需要连接哪个账号。先不用安装。</p>
+<p><strong>Plugin（插件）</strong> 是应用用来扩展自身功能的组件。各家装插件的方式、能装进去的东西都可能不同。在 Codex 里，你可以把刚才那份 Skill 打包成插件供别人安装，也可以在插件里一起提供连接外部工具的配置。</p>
+<p>回到那张字条。假如助手手里只有读写文件的工具，哪怕把“请先看一眼窗口”写上十遍，它能看见屏幕吗？</p>
+<p>所以，刚才我请你先看它跑一次程序，再写那张字条。<strong>先亲眼看它做成一次，再把做法留给下一次。</strong></p>
+<h2 id="mcp借用-dsh-的鼠标">MCP，借用 DSH 的鼠标</h2>
+<p>“那我要是换了个助手，还想让它用 DSH 的自动电脑操作，难道得把 DSH 的插件装到它里面去？”</p>
+<p>打开另一份名称只多了三个字母的说明，<a href="https://deepseek-harness.github.io/deepseek-harness/guide/computer-use-mcp">自动电脑操作 MCP</a>。在页面里搜一搜 <strong>Claude Code</strong>。</p>
+<p>原来，DSH 还可以把操作电脑的本事借给别的助手。照这份说明接好以后，Claude Code 里的客户端发出请求，运行在你电脑上的 DSH 服务接下请求。这里说的“服务端”，完全可以和客户端住在同一台电脑上。</p>
+<p>这里的 <strong>MCP（Model Context Protocol，模型上下文协议）</strong> 约定了客户端和服务端怎样交换信息。就拿其中的<a href="https://modelcontextprotocol.io/docs/learn/architecture">工具调用</a>来说，双方可以这样打交道。</p>
+<ol type="1">
+<li>客户端问“你提供哪些工具，各要什么参数？”这一步叫 <code>tools/list</code>。翻到 DSH 文档的“可用工具”，你会看到 <code>cua_get_api_reference</code> 和 <code>cua_run_code</code> 等名字。</li>
+<li>客户端选定一个工具，带上参数发出调用请求，这一步叫 <code>tools/call</code>。例如先请 <code>cua_get_api_reference</code> 返回操作说明。要查看窗口，客户端还可以调用 <code>cua_run_code</code>，让本机的 DSH 在获准的范围内运行查看窗口的代码，传回截图。</li>
+</ol>
+<p>今天不用装 Claude Code。把<a href="https://deepseek-harness.github.io/deepseek-harness/guide/computer-use-mcp">这份说明的链接</a>发给陪你读文章的 AI，考考它。</p>
+<blockquote>
+<p>有人说，Claude Code 已经拿到了 DSH 返回的操作说明，所以它一定看见了我的桌面。请对照刚才那份 MCP 文档，找出这句话里缺了哪一步。只读文档，不改配置，不申请屏幕权限。</p>
+</blockquote>
+<p>还记得上一回，你故意没告诉它菜单的第三项写着什么吗？一整本操作说明里，也找不到你眼前那个“退出”。</p>
+<p>“那刚才画图的时候，怎么没配 MCP？”</p>
+<p>因为 DSH 本来就能运行那行命令。想让几种不同的助手都能按同一套规矩询问“你会什么”、再调用其中一项，这才是 MCP 派得上用场的地方。</p>
+<h2 id="下周五">下周五</h2>
+<p>回头数一数，写程序的、写技能的、下周五来画图的，竟然可以是三个不同的助手。</p>
+<p>真要把这套东西交给同学，你会给他什么？</p>
+<p>如果他也能运行 <code>page7.py</code>，把程序和技能一起给他，让他放进自己的项目里就行。要是实验室只肯让程序在自己的服务器上跑，可以给它做一个 MCP 服务，让获准的助手提交两组分数、取回一张图。等组里常有人要装这套东西，再考虑把技能和连接配置做成他们所用应用的插件。</p>
+<p>你挑了第一种办法，把程序、两张练习表和那个可能被系统隐藏的 <code>.agents</code> 文件夹一起打包，发给了同学。</p>
+<p>没过多久，他发来一张截图。</p>
+<p>“它问我用哪张表了。”</p>
+<p>又过了一会儿。</p>
+<p>“它说找不到 Python。可我刚才还用 Python 交了作业啊。”</p>
+<p>你在对话框里打下“你装的是哪个版本”，想了想，又删掉了。</p>
+<p>“刚才交作业的时候，你在哪儿运行的 Python？”</p>
+<p>“在浏览器里。学校给的那个网址。”</p>
+<p>你看了一眼他发来的网址，又看了一眼截图里那个桌面文件夹。</p>
+<p>“那你的助手呢？它刚才是在哪儿找的 Python？”</p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "modern-ai-systems-plugins", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/modern-ai-systems/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>
