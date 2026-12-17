@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="机械臂分别练过开盖、取放和合盖。第一次遇到“把盒内外的两根圆柱交换位置”，它能用上哪些经验？一份从空技能库出发、用仿真检验跨任务迁移的研究设计。">
+    <title>Think &amp; Practice · 模型权重不变，机器人能学会新任务吗？ · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/think-and-practice/">← Think &amp; Practice · 具身智能体的能力边界</a>
+<article>
+    <header class="post-heading">
+        <h1>Think &amp; Practice · 模型权重不变，机器人能学会新任务吗？</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-17">2026-12-17</time>
+<span>具身智能 · 基础模型 · 机器人操作 · 持续学习</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#motivation" id="toc-motivation">一次换库实验留下的疑问</a></li>
+<li><a href="#loop" id="toc-loop">思考与实践之间，谁来决定下一步？</a></li>
+<li><a href="#harness" id="toc-harness">哪些东西可以改变？</a></li>
+<li><a href="#experiment" id="toc-experiment">第一阶段，怎样让经验经得起检验？</a></li>
+<li><a href="#frontier" id="toc-frontier">怎样才算能力边界扩大了？</a></li>
+<li><a href="#discussion" id="toc-discussion">接下来最想讨论的两件事</a></li>
+</ul>
+</nav>
+</details>
+<p><em>研究设计 v0.1 · 第一阶段仅做仿真，尚无本项目的实测结果。</em></p>
+<p>假设一只机械臂已经分别练过四件事。它能取下盒盖，能从敞口盒里拿出一根圆柱，能把桌上的圆柱放进空盒，也能把盖子盖回去。</p>
+<p>现在，把这四道题撤掉，换成一句话。</p>
+<blockquote>
+<p>把盒里的红柱和圆圈里的蓝柱交换位置，最后盖好盒子。</p>
+</blockquote>
+<p>盒子恰好容得下一根圆柱。夹爪一次也只能拿一样东西。它揭开盖子，夹起红柱，才发现红柱该去的地方还站着蓝柱。</p>
+<figure>
+<img src="/assets/blog/think-and-practice/exchange.svg" decoding="async" alt="换位任务示意。中间是一种可行的安排，先给盒盖和红柱各找一个临时落点。" />
+<figcaption aria-hidden="true">换位任务示意。中间是一种可行的安排，先给盒盖和红柱各找一个临时落点。</figcaption>
+</figure>
+<p>人很容易略过一个细节。<strong>在夹起红柱之前，就得想好下一次空出夹爪的办法。</strong> 假如上一次练习留下的抓取程序只会把物体送到最终目的地，今天最有用的操作，可能恰好是把这段程序拆开。</p>
+<p>这就是我想研究的问题。<strong>随着基础模型能力的提升，赋予模型更大的策略自由度，能否带来更强的具身泛化能力？</strong> 再往前走一步，模型能否把自己在环境里试出来的办法留下来，用它们解决原先难以完成的任务？</p>
+<p>第一步，我打算用同一个模型做两组实验。两组都从空技能库出发，练习相同的操作。一组每做完一道题就清空经验，另一组可以把自己的发现写成笔记和可执行程序。最后把两组放到同一张陌生的桌子前，给一样的推理和动作预算，看谁能在第一次尝试中完成换位。这里考察的是<strong>模型和它能调用的经验共同构成的系统</strong>。</p>
+<h2 id="motivation">一次换库实验留下的疑问</h2>
+<p><a href="https://arxiv.org/html/2610.18792v2#S3.SS3">SEAR 论文第 3.3 节和图 8</a>记录了一次换库实验。作者固定使用 GPT-5.6-sol，在 RoboLab 的 105 个仿真任务上，每个任务仍有两小时可以尝试，只改变它开始时能继承的经验库。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">任务开始时可用的库</th>
+<th style="text-align: right;">平均 TEST 成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">空库</td>
+<td style="text-align: right;">46.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">自己积累的库</td>
+<td style="text-align: right;">42.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kimi-k3 积累的库</td>
+<td style="text-align: right;">55.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Claude Opus 5 积累的库</td>
+<td style="text-align: right;">60.6%</td>
+</tr>
+</tbody>
+</table>
+<p>借来的库取自提供方<strong>开始对应任务之前</strong>的版本。作者也指出，把不同运行之间的波动算进去，使用自有库时的下降没有达到统计显著。我尤其好奇，从空库换到 Opus 的库，多出来的 13.7 个百分点究竟来自哪些任务？</p>
+<p>论文给了一个线索。空库条件下，模型在 21 个任务上从未成功。借助其他模型的库，其中 9 个任务出现过成功。新出现的成功里，最稳定的一例恰好有一道场景相同、目标相近的前序题。况且，接收模型在目标题上仍有两小时练习时间。</p>
+<p>如果把这两小时也拿掉，只给它一次从观察到执行结束的机会，昨天的经验还剩多少用处？我想从这里开始做 <strong>Think &amp; Practice</strong>。</p>
+<h2 id="loop">思考与实践之间，谁来决定下一步？</h2>
+<p>我把系统分成两种活动。区分它们的办法很简单，看看<strong>当前这一步是否需要再次请基础模型做决定</strong>。</p>
+<p><strong>Think（思考）</strong> 读取任务、观测和已有经验。模型可以直接给出下一段末端位姿与夹爪指令（Direct Action），可以写一段根据传感器反馈运行的程序（Code Agent），也可以调用、拆分或组合已有技能（Skill Orchestration）。一次任务里可以来回切换。决定把哪次失败写进记忆，也属于思考。</p>
+<p><strong>Practice（实践）</strong> 负责把决定放进环境中检验。它执行动作和程序，读取传感器，按已有条件做局部纠偏，记录实际发生了什么。能跨回合留下来的文字经验、可执行代码和适用条件，都放在这里。程序每一步都可以读取新的观测，即使这期间没有再次调用大模型。</p>
+<figure>
+<img src="/assets/blog/think-and-practice/loop.svg" loading="lazy" decoding="async" alt="模型决定怎么做，执行端按反馈行动。遇到意外可以提前交回控制，经验经验证后留给下一轮。" />
+<figcaption aria-hidden="true">模型决定怎么做，执行端按反馈行动。遇到意外可以提前交回控制，经验经验证后留给下一轮。</figcaption>
+</figure>
+<p>比如，机械臂发出了闭合指令，随后抬高两厘米。夹爪上去了，红柱却还在盒底。第一次遇到这种情况，模型可以回看前后两帧，换一个角度重抓。练习结束时，它有两种不同的东西可以留下。</p>
+<ul>
+<li>一条记忆。夹爪闭合并不保证抓取成功，抬起后还要观察目标有没有一起移动。</li>
+<li>一段程序。短距离试提，比较夹爪开度和目标的相对运动。目标没跟上就停止搬运，返回失败时的观测。如果目标被遮挡，就返回“无法判断”。</li>
+</ul>
+<p>到了换位任务，夹爪每次搬运都可以用上这段检查。可一旦程序认不出目标，模型仍然可以接手。一个很有价值的结果，是模型在抓取上省了几次判断，却把更多思考花在安排临时落点和修复错误上。<strong>即使总思考量增加，只要它开始稳定做成更难的事，这条路线就值得继续。</strong></p>
+<h2 id="harness">哪些东西可以改变？</h2>
+<p>第一阶段拟用 <a href="https://robosuite.ai/docs/overview.html">MuJoCo 与 robosuite</a> 搭一个单臂桌面环境。换位任务需要自行搭建。暂时冻结基础模型权重，不接入预训练的视觉语言动作模型（VLA），也不训练额外的小模型判断何时接管。</p>
+<p>我会固定实验框架（harness），让模型在里面选择策略。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">固定的部分</th>
+<th style="text-align: left;">模型可以决定的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">相机的彩色图与深度图、相机标定、末端位姿和夹爪开度</td>
+<td style="text-align: left;">看哪些观测，如何估计物体位置，什么时候再看一眼</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">同一套末端位姿控制器、夹爪接口和运动限幅</td>
+<td style="text-align: left;">给出短动作，写反馈控制程序，或调用自己积累的技能</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">隔离的 Python 运行环境、执行时限与控制权交还机制</td>
+<td style="text-align: left;">设置提前停止条件，决定何时求助、重试或放弃</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">存储接口、版本记录和独立评分器</td>
+<td style="text-align: left;">保存什么，复用什么，何时修订或撤回旧经验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>初始为空的是外部记忆和技能库。</strong> 机器人有基本的运动控制能力，模型也带着预训练知识进入实验。框架不提供“开盖”“抓取”“交换”这样的现成函数。任务开始时，模型只能从观测、通用计算工具和动作接口出发。</p>
+<p>第一版的接管机制只做几件确定的事。程序结束、主动交还、触发限幅、执行出错或连续运行达到上限时，框架都把最新观测和原因交还模型。停下来以后怎么办，由模型决定。这样就能先观察哪些情况下它需要帮助，将来再判断是否值得为此训练一个小模型。</p>
+<p>程序可以给自己写检查，但不能读取仿真器内部的物体真值、改写评分器或自行重置场景。以换位为例，评分器独立检查蓝柱入盒、红柱落圈、盖子就位，以及松爪后各物体是否保持稳定。哪怕程序自己报告了三次“抓取成功”，最终也只按场景结果计分。</p>
+<h2 id="experiment">第一阶段，怎样让经验经得起检验？</h2>
+<p>先固定一个模型，把两个问题拆开测。<strong>临场能自由选择做法，有没有帮助？允许把经验带到下一题，又增加了什么？</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">组别</th>
+<th style="text-align: left;">本回合可以怎么做</th>
+<th style="text-align: left;">下一回合能带走什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">直接输出位姿和夹爪动作</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">编写并运行控制程序</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">自由切换动作与程序</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">与 C 相同</td>
+<td style="text-align: left;">文字经验</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">与 C 相同，也可直接调用旧技能</td>
+<td style="text-align: left;">文字经验和可执行技能</td>
+</tr>
+</tbody>
+</table>
+<p>五组都能观察动作结果，在单次尝试内修正错误。B 的程序也能输出单步动作，因此 A、B、C 比较的是<strong>不同决策接口在相同预算下的实际效果</strong>。D 可以读笔记再写出程序，E 还可以直接加载经过练习的代码。E 与 D 的差距能告诉我们，保留可执行形式还有多少额外价值。</p>
+<h3 id="先练习再封存">先练习，再封存</h3>
+<p>练习时，五组按相同顺序、相同次数分别练开盖、取出、放入、合盖。每回合结束都清空对话，只允许表中指定的内容跨回合保留。练习时可以收到独立评分器的结果。新经验先作为候选，换一批练习场景复查，保留版本和失败记录，必要时回退。复查也从练习预算中扣除。</p>
+<p>我会保存起点、半程和终点三个版本，用开发场景观察学习过程。正式测试前锁定终点版本、任务划分和预算。每道测试题都开新会话，从同一只读快照启动。允许一次执行中的观察、思考和纠错，禁止重置后再试。测试结果不回写，上一道测试题也不能成为下一道的教材。</p>
+<h3 id="分开考三类题">分开考三类题</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">考题</th>
+<th style="text-align: left;">例子</th>
+<th style="text-align: left;">想知道什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">熟悉任务，新初态</td>
+<td style="text-align: left;">改变盒子的位置和朝向，再取出圆柱</td>
+<td style="text-align: left;">原来的操作是否更可靠</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">未见组合</td>
+<td style="text-align: left;">交换两根圆柱并盖好盒子</td>
+<td style="text-align: left;">能否为新目标重新安排练过的操作</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">旧办法会失效的组合</td>
+<td style="text-align: left;">原先放盖子的区域被占用，仍要求完成换位</td>
+<td style="text-align: left;">能否发现经验的适用条件已改变</td>
+</tr>
+</tbody>
+</table>
+<p>最后一类要先独立确认仍有可行解。练习集与测试集按<strong>任务组合</strong>划分，不能把做过的整套换位流程换个颜色就算作新题。正式评测还需准备多个不同组合，单独这一道题只够检查系统能否跑通。</p>
+<h3 id="把机会算清楚">把机会算清楚</h3>
+<p>练习和测试各有一份预算。五组使用相同的回合上限、模型调用次数与输入输出 token 上限、底层控制步数上限，以及程序执行时限。读入旧经验也计入输入。调用一次技能，里面走过的每一步都要计数。另记实际耗时和用量，避免一行函数调用藏起了整段试错。</p>
+<h3 id="用-100-个仿真回合做预实验">用 100 个仿真回合做预实验</h3>
+<p>先跑 <strong>C 和 E</strong>。每组把四项基础操作各练五回合，复查包含在内。再从三类考题中各选一道开发题，每题给十个初态，两组逐一配对。合计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>×</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">2\times(4\times5+3\times10)=100</annotation></semantics></math> 回合。这轮只用来检查观测够不够、基础操作能否完成、旧经验有没有被调用。正式评测另留任务组合和初态，样本量根据预实验的波动确定。</p>
+<p>如果出现差距，再拿 E 的同一份练习成果，分别只开放笔记、只开放程序，观察效果能否保留。临时拿走代码，问的是模型在执行时依赖什么。从第一天起就只准写笔记的 D 组，则能告诉我们，保存形式会怎样改变练习过程。</p>
+<h2 id="frontier">怎样才算能力边界扩大了？</h2>
+<p>想象有两道题。练习前，开盖成功率是 80%，换位是 20%。练习后，可能出现下面两份成绩单。<strong>这些数字只为说明指标。</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">情形</th>
+<th style="text-align: right;">开盖</th>
+<th style="text-align: right;">换位</th>
+<th style="text-align: right;">两题平均</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">练习前</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">结果一</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">结果二</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+</tbody>
+</table>
+<p>两个平均分完全一样。如果暂且把 40% 当作一道示例门槛，只有第二份成绩单多了一道过线的题。换成 50%，两份都没有。因此我想同时保留连续的成功率和一张随门槛变化的任务清单。</p>
+<p>对预先选定的任务集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>，给定每题的测试预算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_t(\tau;B)</annotation></semantics></math> 表示系统带着第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 个练习快照，在任务 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 的随机新初态上，单次尝试成功的概率。把达到可靠性要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的任务放在一起，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒞</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>τ</mi><mo>∈</mo><mi>𝒯</mi><mo>∣</mo><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal C_t(B,\alpha)
+=\{\tau\in\mathcal T\mid p_t(\tau;B)\geq\alpha\}.
+</annotation></semantics></math></p>
+<p>我会把报告分成三页。</p>
+<ol type="1">
+<li><strong>首试表现。</strong> 主比较是 E 相对 C 在未见组合上的首试成功率差。先在每个任务内按相同初态配对，再对任务等权平均。重复独立的练习过程，报告差值和不确定区间。</li>
+<li><strong>能力变化。</strong> 比较练习前后两个集合，逐项列出新增、保留和失去的任务。对接近门槛、证据不足的任务标记为待确认，用独立样本复核。有限次尝试中没成功，只能说在这份预算下还没观察到成功。</li>
+<li><strong>代价与失败。</strong> 并列展示模型调用、token、控制步数和耗时，回放一次成功迁移和一次错误复用。尤其要查清楚，旧技能在不合适的场景里有没有妨碍模型改用新办法。</li>
+</ol>
+<p>如果 E 只让开盖更稳，我会把结论限定在熟悉操作的可靠性上。如果 E 在未见组合上的优势无法重复，或者新增的任务伴随着同样多的旧任务退步，我就没有充分理由说能力边界整体扩大了。如果经验库一遇到布局改变就拖累系统，下一轮要优先研究的就是何时放弃旧经验。</p>
+<h2 id="discussion">接下来最想讨论的两件事</h2>
+<p><strong>模型越强，策略自由度越有价值吗？</strong> 单个模型跑完五组，仍然回答不了这个问题。下一阶段要在同一框架中更换不同能力的基础模型，分别比较 C 相对 A、B 的增益，再看这些增益是否随模型能力变化。更强的模型也可能只靠写程序就足够好，额外的选择反而很少被用到。</p>
+<p><strong>什么经验值得交给下一个模型？</strong> 固定接收模型和测试预算，分别给它空库、自己的库、另一个模型在相同练习课程中积累的库。假如一条“试提后先检查”的经验可以跨模型迁移，一套完整的换位程序却只能在原桌面上运行，我会更想知道，前者保留了什么，后者又偷偷依赖了什么。</p>
+<p>最后，我想把镜头停在机械臂刚刚揭开盒盖的那一刻。它还没碰到任何一根圆柱，却已经面临整道题的第一个决定。</p>
+<p><strong>盖子放在哪里，才能给下一步留出位置？</strong></p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "think-and-practice-design", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/think-and-practice/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>

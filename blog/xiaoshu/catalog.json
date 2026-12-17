@@ -81,6 +81,19 @@
       ]
     },
     {
+      "slug": "think-and-practice",
+      "name": "Think & Practice · 具身智能体的能力边界",
+      "url": "/blog/projects/think-and-practice/",
+      "posts": [
+        {
+          "slug": "think-and-practice-design",
+          "title": "Think & Practice · 模型权重不变，机器人能学会新任务吗？",
+          "url": "/blog/think-and-practice-design/",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
       "slug": "integer-multiplication",
       "name": "图灵机上的大整数乘法",
       "url": "/blog/projects/integer-multiplication/",
