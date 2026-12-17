@@ -13,8 +13,8 @@
     <script src="/assets/profile-language.js"></script>
     <link rel="stylesheet" href="/assets/site.css?v=celestial">
     <link rel="stylesheet" href="/assets/profile.css?v=vision">
-    <link rel="stylesheet" href="/assets/vision.css">
-    <script defer src="/assets/vision.js"></script>
+    <link rel="stylesheet" href="/assets/vision.css?v=music1">
+    <script defer src="/assets/vision.js?v=music1"></script>
 </head>
 <body class="vision-page" id="top">
     <div class="night" aria-hidden="true">
@@ -48,13 +48,25 @@
                 <p class="subtitle">当我说「我们」时</p>
             </div>
             <a class="begin" href="#origin">开始阅读<span aria-hidden="true"></span></a>
-            <a class="soundtrack" href="https://www.youtube.com/watch?v=cREAHvB02RQ" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 聆听铃木木乃美的《THERE IS A REASON》（新窗口打开）">
+            <button type="button" class="soundtrack" aria-label="在本页播放铃木木乃美的《There Is a Reason》" aria-controls="music-player" aria-expanded="false" hidden>
                 <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                     <path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/>
                 </svg>
                 <span><strong lang="en">There Is a Reason</strong>铃木木乃美</span>
-                <span aria-hidden="true">↗</span>
-            </a>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg>
+            </button>
+            <aside id="music-player" class="music-player" aria-label="音乐播放器" hidden>
+                <div class="music-bar">
+                    <span lang="en">There Is a Reason</span>
+                    <select aria-label="切换版本" title="切换版本">
+                        <option value="0n025cvqalc">原声带版</option>
+                        <option value="1re05dQMhzw">精选集版</option>
+                        <option value="cREAHvB02RQ">官方试听片段</option>
+                    </select>
+                    <button type="button" aria-label="停止播放并关闭" title="停止播放并关闭">×</button>
+                </div>
+                <div class="music-frame"></div>
+            </aside>
         </header>
 
         <nav class="chapter-nav" aria-label="章节">

@@ -1,3 +1,57 @@
+// Music is opt-in. Keep one visible player mounted while the reader scrolls.
+(() => {
+    const trigger = document.querySelector(".soundtrack");
+    const panel = document.getElementById("music-player");
+    const version = panel.querySelector("select");
+    const close = panel.querySelector("button");
+    const slot = panel.querySelector(".music-frame");
+
+    function play() {
+        const frame = document.createElement("iframe");
+        const url = new URL("https://www.youtube.com/embed/" + version.value);
+        url.search = new URLSearchParams({
+            autoplay: "1", playsinline: "1", controls: "1", rel: "0",
+            origin: location.origin
+        });
+        frame.title = "There Is a Reason · " + version.selectedOptions[0].textContent;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.src = url.href;
+        slot.replaceChildren(frame);
+    }
+
+    function setOpen(open) {
+        // Preserve the current paragraph when undocking the player on a phone.
+        const anchor = [...document.querySelectorAll(".chapter p, .coda p")]
+            .find(p => p.getBoundingClientRect().bottom > 0);
+        const top = anchor?.getBoundingClientRect().top;
+        const reading = anchor && top < document.getElementById("starfield").clientHeight;
+        panel.hidden = !open;
+        trigger.hidden = open;
+        trigger.setAttribute("aria-expanded", String(open));
+        document.documentElement.classList.toggle("listening", open);
+        document.dispatchEvent(new Event("vision:player"));
+        if (reading) {
+            window.scrollBy({top: anchor.getBoundingClientRect().top - top, behavior: "instant"});
+        }
+        if (open) {
+            play();
+            close.focus({preventScroll:true});
+        } else {
+            slot.replaceChildren();
+            if (scrollY < trigger.offsetTop) trigger.focus({preventScroll:true});
+        }
+    }
+
+    trigger.addEventListener("click", () => setOpen(true));
+    version.addEventListener("change", play);
+    close.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !panel.hidden && event.target !== version) setOpen(false);
+    });
+    trigger.hidden = false;
+})();
+
 (() => {
     const field = document.getElementById("starfield");
     const sky = document.getElementById("constellations");
@@ -286,6 +340,7 @@
     }
     window.addEventListener("scroll", queue, {passive:true});
     window.addEventListener("resize", resize);
+    document.addEventListener("vision:player", resize);
     reduced.addEventListener("change", queue);
     resize();
 })();
