@@ -113,7 +113,7 @@
       "posts": [
         {
           "slug": "modern-ai-systems-environment",
-          "title": "05 · AI 究竟运行在哪里？",
+          "title": "05 · 本地与远程执行环境（选读）",
           "url": "/blog/modern-ai-systems-environment/",
           "date": "2026-12-18"
         },
