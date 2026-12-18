@@ -222,6 +222,9 @@ def build(output: Path) -> None:
         catalog["projects"].append({"slug": project.slug, "name": project.name,
                                     "url": project.url, "posts": entries})
     pages[Path("xiaoshu", "catalog.json")] = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+    # Keep old article links working without listing merged posts in the catalog.
+    for redirect in (SOURCE / "redirects").glob("*.html"):
+        pages.setdefault(Path(redirect.stem, "index.html"), redirect.read_text(encoding="utf-8"))
     for path, content in pages.items():
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
