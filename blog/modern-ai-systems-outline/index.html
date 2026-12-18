@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d1728">
-    <meta name="description" content="周四深夜，明早组会要用的幻灯片上还留着“此处放图”四个字。AI 很快写完了程序，顺手给你安排了一份差事。">
+    <meta name="description" content="AI 写好了程序，为什么还要你来回复制报错？从一次画图经历出发，找出助手缺少的能力，再请它帮你补上。">
     <title>前言 · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
@@ -57,53 +57,41 @@
 <summary>文章目录</summary>
 <nav aria-label="文章目录">
 <ul>
-<li><a href="#ai-已经写好了代码为什么我还在来回复制" id="toc-ai-已经写好了代码为什么我还在来回复制">隔着半块屏幕</a></li>
-<li><a href="#拆开一次任务-谁做决定谁让决定生效" id="toc-拆开一次任务-谁做决定谁让决定生效">明天再说</a></li>
-<li><a href="#准备账号-谁在指导搭建谁在提供模型" id="toc-准备账号-谁在指导搭建谁在提供模型">昨晚那份差事</a></li>
+<li><a href="#ai-已经写好了代码为什么我还在来回复制" id="toc-ai-已经写好了代码为什么我还在来回复制">AI 写好了程序，为什么还要我传话？</a></li>
+<li><a href="#拆开一次任务-谁做决定谁让决定生效" id="toc-拆开一次任务-谁做决定谁让决定生效">怎样发现自己没想到的需求？</a></li>
+<li><a href="#准备账号-谁在指导搭建谁在提供模型" id="toc-准备账号-谁在指导搭建谁在提供模型">用手头的 AI，搭出下一个助手</a></li>
 </ul>
 </nav>
 </details>
-<p>星期四晚上十一点四十七分，你又翻到了第七页。</p>
-<p>明早组会要用的幻灯片，前六页已经改过三遍。第七页正中间，端端正正地留着四个字。</p>
+<p>周四深夜，明早组会要用的幻灯片还差最后一张图。翻到第七页，正中间还是那四个字。</p>
 <blockquote>
 <p>此处放图</p>
 </blockquote>
-<p>星期一留下这四个字的时候，你觉得画张图也就几分钟的事。</p>
-<p>直到五分钟前，你还这么觉得。</p>
-<h2 id="ai-已经写好了代码为什么我还在来回复制">隔着半块屏幕</h2>
-<p>屏幕左边开着和 AI 的对话，右边是刚从左边复制过来的程序。AI 在代码下面多写了一句。</p>
-<p>“你先跑一下。要是报错，把完整的报错信息贴给我。”</p>
-<p>你刚点下运行，右边就冒出一行红字。找不到 <code>data.csv</code>。</p>
-<p>你选中那行字，复制，切到左边，粘贴。这个动作做得太熟了，等回复的几秒钟里，左手的小指一直没离开 Ctrl 键。</p>
-<p>“能把文件夹里的文件名也贴给我吗？”</p>
-<p>你打开文件夹。两份数据，一份叫 <code>run_1.csv</code>，另一份叫 <code>run_2.csv</code>。它们离刚才那句话大概有十厘米远。</p>
-<p>“你就不能自己看一眼吗？”</p>
-<p>打完这句话，你觉得有点好笑。它能把整段程序写出来，却连十厘米外的两个文件名都看不见。就算换个聪明十倍的模型，难道它能猜到你昨晚给文件起了什么名字？</p>
-<p>你在后面又添了一句。</p>
-<p>“我得给你添点什么，你才能自己看？”</p>
-<h2 id="拆开一次任务-谁做决定谁让决定生效">明天再说</h2>
-<p>“如果你愿意，我可以教你在电脑上搭一个能读文件、运行程序的助手。你用的是什么操作系统？”</p>
-<p>右下角的时间跳到了十一点五十。</p>
-<p>“明天再说。”</p>
-<p>你把程序里的 <code>data.csv</code> 改成 <code>run_2.csv</code>，又跑了一遍。图放进第七页，恰好盖住了那四个字。</p>
-<p>第二天，组会散了。你关掉幻灯片，昨晚那句“你用的是什么操作系统？”又露了出来。</p>
-<p>你往上翻到那行报错。它昨晚只走了十厘米的路，偏偏少了你就走不完。</p>
-<p>假如把这件事出成一道集合题，题目大概会给出完成任务所需的能力集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>，再给出系统已有的能力集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，问还缺什么。写下 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>\</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">T \setminus A</annotation></semantics></math> 就可以交卷了。</p>
-<p>昨晚没人把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 给你。</p>
-<p>真给你一张白纸，你大概会写上“读懂实验数据”“画图”。可谁会想到要把“传回报错”也写进去呢？等你留意到左手在做什么，报错早就贴过去了。</p>
-<h2 id="准备账号-谁在指导搭建谁在提供模型">昨晚那份差事</h2>
-<p>你把光标移回对话框，先答了它昨晚的问题。</p>
-<p>“Windows。”</p>
-<p>发出去以后，你又补了一句。</p>
-<p>“咱们就拿昨晚这段对话试试吧。你看看，我发的这些消息里，哪些以后可以省掉？”</p>
-<p>这一次，你请它和你一起写下 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。</p>
-<p>你们从那行红字聊起。模型写完代码，可以请工具去运行。程序报了错，运行框架（Harness）就把报错送回模型。接下来，模型可以改程序、再试一次，也可以停下来等你拿主意。</p>
-<p>你把刚才那几行字又读了一遍。</p>
-<p>“这么说，昨晚这个 Harness 的活儿，有一半是我干的？”</p>
-<p>后来你才知道，这样围绕一个目标、根据每一步的结果决定下一步怎么做的系统，有个名字，叫智能体（Agent）。</p>
-<p>你们挑了 <a href="https://www.deepseek.com/harness/">DeepSeek Harness（DSH）</a> 来试。翻到插件列表，你认出了几个老熟人。编辑文件，执行命令，都是昨晚你在两个窗口之间忙活的事。</p>
-<p>你在搜索框里打下“DeepSeek Harness 怎么配置”，正要按回车，忽然想起了什么。</p>
-<p>你把这行字剪了下来，往左挪了十厘米。</p>
+<h2 id="ai-已经写好了代码为什么我还在来回复制">AI 写好了程序，为什么还要我传话？</h2>
+<p>AI 很快写好了画图程序。你把它复制到电脑上，一运行就报错，找不到 <code>data.csv</code>。</p>
+<p>你把报错贴回对话框。AI 让你把文件名也贴过来。</p>
+<p>文件夹就在旁边，离对话框不过十厘米。你正要复制，忽然想到一个问题。</p>
+<p><strong>我得给你添点什么，你才能自己看一眼？</strong></p>
+<p>这个问题值得多问几次。你让 AI 整理会议纪要，每次都得自己找上周的记录。让它帮忙操作软件，每点一下，又得给它截一张图。哪一步总要你接手，哪一步就值得仔细看看。</p>
+<h2 id="拆开一次任务-谁做决定谁让决定生效">怎样发现自己没想到的需求？</h2>
+<p>把完成任务需要的能力记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>，把当前系统已有的能力记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>。还缺哪些能力？写成集合就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>\</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">T \setminus A</annotation></semantics></math>。</p>
+<p>难就难在，<strong>一开始，没人把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 给你。</strong></p>
+<p>列一张画图所需的能力清单，你大概会写下读懂数据、选择图表、编写程序。直到第一次报错，你才发现还得有人运行程序、查看文件名、把结果传回来。</p>
+<p>这些容易漏掉的步骤，恰好都留在了聊天记录里。翻回最近一次让你忙前忙后的对话，试着问 AI 一句。</p>
+<blockquote>
+<p>为了完成这件事，我替你做了哪些重复操作？挑出一项，告诉我你缺少什么工具或信息，以及怎样验证你下次能自己完成。</p>
+</blockquote>
+<h2 id="准备账号-谁在指导搭建谁在提供模型">用手头的 AI，搭出下一个助手</h2>
+<p>拿第七页的图来说，给助手接上文件和命令行工具，再让它试一次。</p>
+<ol type="1">
+<li><strong>模型</strong>根据任务决定先看哪些数据，写出画图程序。</li>
+<li><strong>工具</strong>在获准访问的文件夹里读取文件、运行程序。</li>
+<li><strong>运行框架（Harness）</strong>负责安排工具调用，把运行结果或报错交回模型。</li>
+</ol>
+<p>模型根据结果决定下一步。缺了文件就检查目录，程序有错就修改重试，遇到两份同样符合要求的数据，就回来问你该用哪份。这样围绕目标、根据反馈继续行动的系统，叫作<strong>智能体（Agent）</strong>。</p>
+<p>昨晚，运行程序、传回报错的那部分工作，是你做的。现在，助手可以自己完成这一轮尝试了。</p>
+<p>这就是整个专题想和你一起练习的事。<strong>用已有的 AI 发现自己还缺什么，再请它帮你补上这项能力。</strong></p>
+<p>第一次练习，我们用 <a href="https://www.deepseek.com/harness/">DeepSeek Harness（DSH）</a>。先别关掉刚才的对话。你可以接着问它，怎样让 DSH 读到那张表格。</p>
 <p><a href="/blog/modern-ai-systems-dsh/">下一篇 · 快速配置 DSH，画出第七页的图</a></p>
 
     </div>
