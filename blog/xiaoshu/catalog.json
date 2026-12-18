@@ -112,12 +112,6 @@
       "url": "/blog/projects/modern-ai-systems/",
       "posts": [
         {
-          "slug": "modern-ai-systems-environment",
-          "title": "05 · 本地与远程执行环境（选读）",
-          "url": "/blog/modern-ai-systems-environment/",
-          "date": "2026-12-18"
-        },
-        {
           "slug": "modern-ai-systems-plugins",
           "title": "04 · 给 AI 安装新的能力：Plugin、Skill 与 MCP",
           "url": "/blog/modern-ai-systems-plugins/",
