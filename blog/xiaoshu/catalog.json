@@ -112,12 +112,6 @@
       "url": "/blog/projects/modern-ai-systems/",
       "posts": [
         {
-          "slug": "modern-ai-systems-diagnosis",
-          "title": "05 · 昨天还好好的，今天怎么就不行了？",
-          "url": "/blog/modern-ai-systems-diagnosis/",
-          "date": "2026-12-19"
-        },
-        {
           "slug": "modern-ai-systems-plugins",
           "title": "04 · 给 AI 安装新的能力：Plugin、Skill 与 MCP",
           "url": "/blog/modern-ai-systems-plugins/",
