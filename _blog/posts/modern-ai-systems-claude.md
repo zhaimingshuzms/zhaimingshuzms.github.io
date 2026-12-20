@@ -18,8 +18,6 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 > [**GoldCage（金丝笼）**](https://github.com/jidouqie/goldcage) 的作者是 [**jidouqie**](https://github.com/jidouqie)，抖音和 B 站昵称「**吉豆茄**」。感谢作者公开源码和部署文档。[在 B 站观看吉豆茄的演示（12 分 46 秒）](https://www.bilibili.com/video/BV1cwmQzSEJ8/)。
 
-在本机浏览器里打开 GoldCage 桌面，再点开桌面里的 Chrome。现在，屏幕上有了两个浏览器。
-
 还记得[上一篇](/blog/modern-ai-systems-plugins/#execution)的那个问题吗？**工具究竟在哪台电脑上执行？**
 
 ### 先分清两条线 {#route}
@@ -28,7 +26,7 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 ![虚线是本机的桌面交互。沿实线从右上角出发，跟着一条消息走到 Claude 服务。图中省略了返回路径。](/assets/blog/modern-ai-systems/goldcage-route.svg?v=2){loading=lazy decoding=async}
 
-**看虚线。** 你在外面的浏览器里敲字，按键传给本机的 `desktop` 容器，桌面画面再传回来。看起来像在远程操作一台电脑，其实这张桌面就运行在本机的 [Docker](https://docs.docker.com/get-docker/) 里。
+**看虚线。** 你在本机浏览器里敲字，按键传给本机的 `desktop` 容器，桌面画面再传回来。看起来像在远程操作一台电脑，其实这张桌面就运行在本机的 [Docker](https://docs.docker.com/get-docker/) 里。
 
 **看实线。** 点下发送，桌面里的 Claude 客户端或 Chrome 发出请求。`net` 容器里的 sing-box 网关把连接交给本机的 SOCKS5 代理端口，再由 OpenSSH 经加密隧道转到 VPS。VPS 将 HTTPS 流量转发给 Claude 服务。
 
@@ -42,24 +40,14 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 1. **选购前**，核对服务条款是否允许预期用途，再看网络延迟、流量限制、续费价格和取消方式。
 2. **开通后**，在本机[生成 SSH 密钥对](https://man.openbsd.org/ssh-keygen.1)，只把公钥交给服务器。首次连接时，通过服务商控制台核对主机指纹。另开一个终端，确认普通用户可以用密钥登录。
-3. **建立连接时**，可以用 OpenSSH 的 [`-D` 选项](https://man.openbsd.org/ssh.1#D)在本机提供 SOCKS 代理。确认 GoldCage 的网关能访问这个端口。桌面入口和代理端口都无需向公网开放。
 
-### 把搭环境这件事交给已有的助手 {#setup}
+### 让 Agent 帮你搭好环境 {#setup}
 
-从 [GoldCage 仓库](https://github.com/jidouqie/goldcage) 下载源码，解压后用 [DSH](/blog/modern-ai-systems-dsh/) 或 [Codex](/blog/modern-ai-systems-codex/) 打开项目。请它先读 README 和启动脚本，结合你的电脑说明需要安装什么、哪些目录会共享，再帮你完成配置。密码和私钥留在自己手里。
-
-有个细节值得提前知道。上图画的是**启动后的请求**。第一次安装时还要构建镜像，这两步用的[代理协议](https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md)不同。
-
-| 什么时候 | 要检查的配置 | 使用的协议 |
-| --- | --- | --- |
-| 构建镜像，下载软件 | `.env` 里的 `PROXY_URL` | HTTP 代理 |
-| 桌面已启动，应用要联网 | `proxy/sing-box.json` 里的上游地址和端口 | SOCKS5 代理 |
-
-`ssh -D` 提供的是 SOCKS 代理。只有代理软件同时支持 HTTP 和 SOCKS5 时，这两处才能共用一个端口。
-
-按[项目说明](https://github.com/jidouqie/goldcage#readme)选择对应系统的启动脚本。macOS 用 `mac/start.command`，Windows 用 `windows\start.bat`。
+把 [GoldCage 仓库链接](https://github.com/jidouqie/goldcage)发给 [DSH](/blog/modern-ai-systems-dsh/) 或 [Codex](/blog/modern-ai-systems-codex/)，告诉它你用的操作系统和已有的网络条件。请它读项目说明，帮你完成安装和配置，再确认桌面能打开、里面的浏览器能上网。密码和私钥留在自己手里。
 
 ## 账号 · 从一封邮件到一条短信 {#account}
+
+注册时看不懂页面提示，可以隐去个人信息，把提示发给刚才帮你搭环境的 Agent，问问它这一步在验证什么、接下来该在哪个窗口操作。登录链接和验证码留给自己。
 
 如果已经有能长期使用的邮箱，可以直接跳到[用邮箱注册 Claude](#email-login)。想为 Claude 单独开一个邮箱，可以用 Outlook。
 
