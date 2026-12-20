@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d1728">
-    <meta name="description" content="我在 GoldCage 里用上了 Claude 免费版。桌面在本机，VPS 做什么？我能收到第一条短信，下一条呢？最后留一道开放题，试着请 Claude 帮你研究怎样订阅它自己。">
+    <meta name="description" content="人到了支持地区，手机里还是那张 +86 的卡，能注册 Claude 吗？从中国大陆用户遇到的两道门槛出发，借吉豆茄的 GoldCage 理解运行环境，再看账号能否长期使用。">
     <title>05 · Final Boss：Claude · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
@@ -57,101 +57,119 @@
 <summary>文章目录</summary>
 <nav aria-label="文章目录">
 <ul>
-<li><a href="#environment" id="toc-environment">环境 · 我租了一台服务器，桌面却在自己电脑上</a></li>
+<li><a href="#access" id="toc-access">中国大陆用户面对的两道门槛</a></li>
+<li><a href="#environment" id="toc-environment">环境 · 桌面在哪里，网络请求从哪里发出？</a></li>
 <li><a href="#account" id="toc-account">账号 · 第一条短信和下一条短信</a></li>
 <li><a href="#pro" id="toc-pro">Final Boss · 如何升级到 Claude Pro？</a></li>
 <li><a href="#page-seven" id="toc-page-seven">第七页之后</a></li>
 </ul>
 </nav>
 </details>
-<p>在 GoldCage 里，Claude 终于回了我第一句话。</p>
-<p>照<a href="/blog/modern-ai-systems-chatgpt/">第二篇</a>的进度，接下来该拿出 iPad，打开支付宝，买一张 Apple 礼品卡了。</p>
-<p>先等等。</p>
-<p><strong>如果把第二篇里所有的 ChatGPT 都替换成 Claude，那篇教程还成立吗？</strong></p>
-<p>我已经用 Apple 账户余额订阅过 ChatGPT，也已经用上了 Claude 免费版。可这两件事加起来，离“我能给这个账号订阅 Claude Pro”还有多远？</p>
-<p>回头看，从准备到收到第一条回复，有两个问题绕不开。</p>
+<p>设想同一天，班级群里出现了两条消息。</p>
+<blockquote>
+<p>“刚到东京，已经连上机场 Wi-Fi 了。手机里只有一张国内的 +86 卡，能注册 Claude 吗？”</p>
+</blockquote>
+<blockquote>
+<p>“巧了，我刚落地上海。日本的手机号还在，刚才还收到了短信。我能注册吗？”</p>
+</blockquote>
+<p><strong>这两位同学，谁离用上 Claude 更近一步？</strong></p>
+<p>巧得很，两个人各自卡在了对方已经过了的那一关。</p>
+<h2 id="access">中国大陆用户面对的两道门槛</h2>
+<p>在<a href="/blog/modern-ai-systems-chatgpt/">第二篇</a>里，我们花了不少篇幅研究怎样把钱付出去。可对身处中国大陆、手里只有 +86 手机号的用户来说，Claude 的这层“围堵”在付款前就开始了。哪怕只想试试免费版，也会同时碰上两道门槛。</p>
+<p>截至 2026 年 12 月 20 日，Anthropic 的<a href="https://support.claude.com/zh-CN/articles/8461763">支持地区名单</a>里有日本，没有中国大陆。翻开<a href="https://support.claude.com/zh-CN/articles/8287232">注册验证说明</a>，你会发现，这份名单要用两次。</p>
+<p>第一次，看<strong>人在哪里</strong>。Claude 要求用户本人身处支持地区。<a href="https://support.claude.com/zh-CN/articles/8325609">免费版和 Pro 都有这一要求</a>。飞回上海的同学仍能收到日本号码的短信，变的是他的所在地。</p>
+<p>第二次，看<strong>号码来自哪里</strong>。新账号需要用支持地区的合格手机号接收验证码。飞到东京的同学换了网络，手机卡的归属地却没有跟着飞机一起移动。</p>
+<p>把两条消息拼在一起，就能看出为什么“换个网络”和“找个号码”都只说了一半。要把 Claude 用起来、再用下去，可以把需求拆成两项。</p>
 <ul>
-<li>谈<strong>环境</strong>时，我们说的究竟是哪台电脑？</li>
-<li>有了<strong>账号</strong>，今天能登录，往后还能不能一直用？</li>
+<li><strong>搭一套便于排查问题的运行环境。</strong> 先确认所在地是否受支持，再弄清客户端在哪里运行、请求从哪里发出。连接失败时，怎样找到出错的那一步？</li>
+<li><strong>注册一个自己能长期使用的账号。</strong> 怎样完成邮箱登录与手机验证？几个月后，如果再需要这个号码，谁能收到短信？</li>
 </ul>
-<h2 id="environment">环境 · 我租了一台服务器，桌面却在自己电脑上</h2>
-<p>我的服务器只有 1 个 CPU 核心、2 GB 内存。要在上面跑一整套桌面，再开浏览器和 Claude，够用吗？</p>
-<p><a href="/blog/modern-ai-systems-plugins/#execution">上一篇</a>我们学会了先问一句，<strong>工具究竟在哪台电脑上执行？</strong></p>
-<p>在我的方案里，打开 Windows 上的浏览器，就能看到另一张桌面。桌面上有 Chrome，有 Claude，还有一个终端。它看起来很像远程桌面，其实就在眼前这台电脑里。</p>
-<p>这张桌面由 <a href="https://github.com/jidouqie/goldcage">GoldCage（金丝笼）</a> 提供。它用 <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker</a> 在本机运行两个容器。打开项目里的 <code>compose.yaml</code>，你会看到两个名字。</p>
+<p>这两个问题可以分别研究。即使眼下无法注册，你也可以用手头的助手读配置、查资料，完成文末的开放题。</p>
+<h2 id="environment">环境 · 桌面在哪里，网络请求从哪里发出？</h2>
+<blockquote>
+<p><a href="https://github.com/jidouqie/goldcage"><strong>GoldCage（金丝笼）</strong></a> 的作者是 <a href="https://github.com/jidouqie"><strong>jidouqie</strong></a>，抖音昵称「<strong>吉豆茄</strong>」。感谢吉豆茄公开项目源码和部署文档。</p>
+</blockquote>
+<p>下面借 GoldCage 的双容器设计来讲解这套桌面，网络连接则以 VPS 和 SSH 隧道为例。</p>
+<p>打开电脑上的浏览器，进入 GoldCage 的桌面，再点开里面的 Chrome。现在，你眼前有了两个浏览器。</p>
+<p>有时，外面的浏览器能打开网页，里面的却不行。它们明明就在同一块屏幕上，怎么会一个有网，一个没网？</p>
+<p>回到<a href="/blog/modern-ai-systems-plugins/#execution">上一篇</a>的那个问题。<strong>工具究竟在哪台电脑上执行？</strong></p>
+<p>以 Windows 为例。外面的浏览器运行在 Windows 上。里面那张 Linux 桌面由 GoldCage 用 <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker</a> 运行在本机。打开项目里的 <code>compose.yaml</code>，可以找到两个各有分工的容器。</p>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>在哪里</th>
-<th>做什么</th>
+<th>组件</th>
+<th>在哪里运行</th>
+<th>负责什么</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>本机的 <code>desktop</code> 容器</td>
-<td>运行桌面、浏览器和 Claude 客户端</td>
+<td><code>desktop</code> 容器</td>
+<td>本机</td>
+<td>运行 Linux 桌面、Chrome 和 Claude 客户端</td>
 </tr>
 <tr class="even">
-<td>本机的 <code>net</code> 容器</td>
-<td>负责这张桌面的网络连接</td>
+<td><code>net</code> 容器</td>
+<td>本机</td>
+<td>把桌面的网络请求交给配置好的代理</td>
 </tr>
 <tr class="odd">
-<td>远端的 VPS（虚拟专用服务器）</td>
-<td>在我这套配置里，负责把请求转发到目的地</td>
+<td>VPS（虚拟专用服务器）</td>
+<td>远端</td>
+<td>在这个例子中，接收经 SSH 隧道转发的请求，连接目标网站</td>
 </tr>
 </tbody>
 </table>
-<p>我在 Windows 上用 OpenSSH 连到运行 Ubuntu 的 VPS。这里用到了 <a href="https://man.openbsd.org/ssh.1#D">SSH 的 <code>-D</code> 选项</a>，它会在本机开一个 SOCKS 代理端口。GoldCage 通过这个端口把请求送进加密隧道，再由 VPS 连接目标网站。</p>
-<p>所以，桌面占的是本机内存，VPS 负责转发请求，模型推理由 Claude 的云端服务完成。</p>
-<p>这也解释了一个看起来有些奇怪的现象。SSH 隧道一断，你可能还能在那张桌面上打开记事本、打字、保存文件，却连一个新网页都打不开。</p>
-<blockquote>
-<p><strong>写于 2026 年 12 月 20 日。</strong> Anthropic 要求免费版和 Pro 用户本人身处<a href="https://support.claude.com/zh-CN/articles/8461763">支持地区</a>，目前名单中没有中国大陆。VPS 改变的是请求从哪里发出，使用资格仍取决于<a href="https://support.claude.com/zh-CN/articles/8325609">官方要求</a>。即使暂时无法注册，也可以用 DSH 完成下面的读配置和查证练习。</p>
-</blockquote>
+<p>这里选用 OpenSSH 的<a href="https://man.openbsd.org/ssh.1#D">动态端口转发</a>。Windows 上的 SSH 客户端连接 VPS，在本机提供一个 SOCKS 代理端口。GoldCage 里的浏览器通过这条隧道访问网站，外面的浏览器仍可以沿用原来的网络设置。</p>
+<p>于是，SSH 隧道一断，外面的浏览器还能上网，里面那张桌面也还能打字、保存文件，唯独里面的浏览器打不开新网页了。</p>
+<p>回想班级群里的两位同学。<strong>请求的出口、使用者的所在地、手机号码的归属地，是三个可以各自变化的条件。</strong> 租用 VPS 能改变请求的出口，另外两项仍要分别核对。</p>
 <h3 id="setup">把搭环境这件事交给已有的助手</h3>
 <p>先请助手读一遍安装说明。从 <a href="https://github.com/jidouqie/goldcage">GoldCage 仓库</a> 下载源码，解压到单独的文件夹，用 <a href="/blog/modern-ai-systems-dsh/">DSH</a> 或 <a href="/blog/modern-ai-systems-codex/">Codex</a> 打开它。</p>
 <blockquote>
 <p>我用 Windows，想弄清 GoldCage 怎样启动。请先读 README、<code>compose.yaml</code> 和 Windows 启动脚本，告诉我需要安装什么、哪些目录会和本机共享、浏览器最后打开的地址从哪里来。每项都指出依据。先别运行脚本，也别读取我的私钥或 <code>.env</code>。</p>
 </blockquote>
-<p>读完它找到的几段配置，再把自己手头的条件说清楚。以我这次为例，我已经有一台能用 SSH 登录的 VPS，想把 GoldCage 装在 Windows 上。接下来就可以这样问。</p>
+<p>读完它找到的配置，再说清楚手头的条件。假设你已经可以通过 SSH 登录一台 VPS，打算将 GoldCage 装在 Windows 上，就可以这样继续。</p>
 <blockquote>
 <p>请把搭建过程分成三步。先检查本机的 Docker，再确认 SSH 隧道能转发请求，最后启动 GoldCage。每一步请注明在哪台电脑上操作、怎样单独验证，出错时先停在哪一步。先给方案，密钥、密码和验证码由我自己处理。</p>
 </blockquote>
-<p>这里有个很容易踩的坑。Windows 和容器里的程序都可以用 <code>127.0.0.1</code> 表示“我自己”，但它们说的“我”不同。如果助手让你把同一个地址照抄两遍，可以请它对照 <a href="https://docs.docker.com/desktop/features/networking/networking-how-tos/">Docker 的网络说明</a>，解释项目配置中 <code>host.docker.internal</code> 指向谁。</p>
+<p>留意一个细节。Windows 和容器里的程序都可以用 <code>127.0.0.1</code> 表示“我自己”，但它们说的“我”不同。如果助手让你把同一个地址照抄两遍，可以请它对照 <a href="https://docs.docker.com/desktop/features/networking/networking-how-tos/">Docker 的网络说明</a>，解释项目配置中 <code>host.docker.internal</code> 指向谁。</p>
 <p>如果你已经启动了 GoldCage，可以在项目目录打开 PowerShell，运行下面这条<a href="https://docs.docker.com/reference/cli/docker/compose/ps/">查看容器状态的命令</a>。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>docker compose <span class="fu">ps</span> <span class="op">-</span>a</span></code></pre></div>
-<p>在 <code>SERVICE</code> 一栏找到 <code>desktop</code> 和 <code>net</code>，看看它们各自的 <code>STATUS</code>。再用<a href="https://github.com/jidouqie/goldcage#readme">项目说明</a>里的入口打开桌面，试着在里面的浏览器访问一个公开网页。</p>
+<p>在 <code>SERVICE</code> 一栏找到 <code>desktop</code> 和 <code>net</code>，看看它们各自的 <code>STATUS</code>。再用<a href="https://github.com/jidouqie/goldcage#readme">项目说明</a>里的入口打开桌面，试着用里面的浏览器访问一个公开网页。</p>
 <p>这几步能帮你把一句含糊的“Claude 打不开”说清楚。比如，<strong>两个容器都在运行，桌面也能打开，但桌面里的浏览器连 Docker 的文档都打不开。</strong> 这时就有理由先查网络连接和 SSH 隧道，账号可以暂时放到一边。</p>
 <h2 id="account">账号 · 第一条短信和下一条短信</h2>
-<p>我用自己的 Outlook 邮箱注册 Claude，再回到收件箱，打开 Claude 发来的登录链接。</p>
-<p>接下来，页面要我填手机号。</p>
-<p>我没有能长期持有的美国手机号。这一次，我通过接码平台临时使用了一个号码，收到了注册验证码，完成了验证。到这里，我已经可以在 GoldCage 里和 Claude 免费版对话了。</p>
-<p>同一个问题，换个时间问，答案就变了。</p>
+<p>再看飞到东京的那位同学。假设他手里有一个长期使用的 Outlook 邮箱。输入邮箱，打开 Claude 发来的登录链接，系统接着要求他填写手机号。</p>
+<p>邮件已经收到了，怎么还要再收一条短信？</p>
+<p>打开邮件里的链接，可以证明他能使用这个邮箱。输入短信验证码，才证明他在那一刻能使用这个号码。换个邮箱，仍然得回答第二个问题。</p>
+<p>注意“在那一刻”这几个字。假如保留自己的 Outlook 邮箱，只在接码平台临时租用一个号码，能把账号一直用下去吗？</p>
+<p>不妨把时间往后推半年。</p>
 <ul>
-<li>今天，Claude 给这个号码发一条短信，我能收到吗？这次收到了。</li>
-<li>半年以后，如果还要往这个号码发一条短信呢？我没有把握。</li>
+<li><strong>注册当天</strong>，假设平台提供的号码被接受，你顺利拿到验证码。这能证明你当时收得到短信。</li>
+<li><strong>半年以后</strong>，号码可能已经退租，甚至分配给了别人。如果账号再次需要原号码验证，届时谁能拿到验证码？</li>
 </ul>
-<p>临时号码可能被收回、重新分配。即使 Outlook 邮箱一直在我手里，如果将来需要用原号码验证，我也可能拿不到那条短信。</p>
-<p><strong>尤其值得在付费前知道的是，Claude 目前不支持更换已经验证的手机号。</strong> <a href="https://support.claude.com/zh-CN/articles/8287232">官方的手机号说明</a>建议使用自己能长期访问的号码。号码须来自支持地区，并不限于美国。VoIP、Google Voice 等号码不在接受范围内。</p>
-<p>假如明天换一台电脑，我还能请助手照着配置重建环境。可要是明天换一个手机号，我却没法把旧账号的绑定也换过去。</p>
+<p><strong>Claude 目前不支持更换已经验证的手机号。</strong> <a href="https://support.claude.com/zh-CN/articles/8287232">官方说明</a>建议用自己能长期访问的号码，并明确排除了 VoIP、Google Voice 等类型。</p>
+<p>如果你手里没有能稳定使用的美国手机号，先别急着租一个美国号码。美国只是支持地区之一。开头那位同学若在日本长期生活，就可以优先考虑自己能一直使用的合格日本手机号。</p>
+<p>换一台电脑，可以请助手照着配置重新搭建环境。换一个手机号，目前却没法把旧账号的绑定也换过去。这个区别值得在第一次付费以前想清楚。</p>
 <h3 id="first-chat">给刚认识的 Claude 出一道题</h3>
-<p>还记得<a href="/blog/modern-ai-systems-plugins/#换一个条件它会跟着变吗">第四篇</a>的会议纪要吗？我们只换了一个词，就让“周五上线”从提议变成了决定。</p>
-<p>在免费版里新开一段对话，试着把下面这道题发给 Claude。手头只有 DSH，也可以照做。</p>
+<p>还记得<a href="/blog/modern-ai-systems-plugins/#换一个条件它会跟着变吗">第四篇</a>的会议纪要吗？把“提议”换成“决定”，“周五上线”就要换一栏。这次，我们也只改一个条件。</p>
+<p>在 Claude 免费版里新开一段对话，或者直接请 DSH 来做。</p>
 <blockquote>
-<p>我已经用 Apple 账户余额订阅过 ChatGPT。我打算用同样的办法订阅 Claude Pro。请把这两句话整理成一份极短的纪要，分成“已经做成的事”和“准备做的事”。</p>
+<p>一位学生在日本读书，使用自己的 Outlook 邮箱和能长期保留的日本手机号注册了 Claude 免费版。他准备订阅 Pro。请按优先级列出付款前最值得确认的三个问题，每个问题附一个验证办法。</p>
 </blockquote>
-<p>确认它把两件事分开了，再补一句。</p>
+<p>等它答完，再发第二句。</p>
 <blockquote>
-<p>补充一条。我注册 Claude 用的手机号只收过一次短信，我无法保证以后还能收到。现在请把纪要改成一份付款前的调查提纲。标出哪一项需要这条新信息才能判断，并说明原因。</p>
+<p>现在只改一个条件。注册时用的号码来自接码平台，租期已经结束。请保留仍然适用的判断，指出哪一项需要提前处理，并给出依据。</p>
 </blockquote>
-<p>把两次回答放在一起看看。你只多给了一条事实，接下来要调查的事就可能从“怎样付钱”扩展到“付完钱后，我能把这个账号用多久”。</p>
+<p>看看它有没有查到手机号能否更换。再检查它是否把“以后可能收不到验证码”写成了“下一次登录一定失败”。前一句说的是风险，后一句还需要证据。</p>
 <h2 id="pro">Final Boss · 如何升级到 Claude Pro？</h2>
-<p>我在 GoldCage 里的实际体验写到免费版为止。Pro 我还没有订阅。</p>
+<p>假设你已经能在免费版里和 Claude 对话了。把<a href="/blog/modern-ai-systems-chatgpt/">第二篇</a>里的 ChatGPT 都换成 Claude，那篇教程还成立吗？</p>
 <p>第一阶段的最后一道题就留在这里。<strong>请你来写第二篇的 Claude 版本。</strong></p>
-<p>假设桌上放着那台 iPad，Apple 账户余额刚好为零。你准备充值了。动手之前，试着给未来的自己写一页说明。</p>
+<p>桌上放着第二篇里的那台 iPad，Apple 账户余额刚好为零。你准备充值了。动手之前，试着给未来的自己写一页说明。</p>
 <ol type="1">
 <li><strong>我有资格订阅吗？</strong> 把自己的实际所在地、手机号和账号情况与<a href="https://support.claude.com/zh-CN/articles/8325609">订阅条件</a>逐项核对。哪一项会让你在买卡之前停下来？</li>
 <li><strong>钱会付给谁？</strong> 对照网页端和 <a href="https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios">iOS 内购</a>。第二篇里有哪些经验可以沿用？哪一步还需要在自己的设备上核实？</li>
@@ -168,9 +186,12 @@
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>n</mi></msub><mo>∪</mo><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 A_{n+1}=A_n\cup\Delta A_n.
 </annotation></semantics></math></p>
-<p>这个式子里，我最喜欢的地方没有写出来。<strong>帮你学会 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta A_n</annotation></semantics></math> 的，恰好可以是昨天刚刚放进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>n</mi></msub><annotation encoding="application/x-tex">A_n</annotation></semantics></math> 的那个助手。</strong></p>
+<p>这个式子里还藏着一件有趣的事。<strong>帮你学会 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta A_n</annotation></semantics></math> 的，恰好可以是昨天刚刚放进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>n</mi></msub><annotation encoding="application/x-tex">A_n</annotation></semantics></math> 的那个助手。</strong></p>
 <p><a href="/blog/modern-ai-systems-dsh/">第一篇</a>，我们请 DSH 画图。到了这一篇，你已经可以请它读安装说明，帮你把另一个助手装进电脑里。</p>
-<p>至于怎样订阅 Claude Pro，最后这一页我还没写完。</p>
+<p>这时，班级群里又跳出一条消息。</p>
+<blockquote>
+<p>“那怎样订阅 Claude Pro 呢？”</p>
+</blockquote>
 <p><strong>你现在可以把这道题发给 Claude 了。</strong></p>
 
     </div>
