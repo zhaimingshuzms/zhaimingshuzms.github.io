@@ -13,8 +13,8 @@
     <script src="/assets/profile-language.js"></script>
     <link rel="stylesheet" href="/assets/site.css?v=celestial">
     <link rel="stylesheet" href="/assets/profile.css?v=vision">
-    <link rel="stylesheet" href="/assets/vision.css?v=cinema1">
-    <script defer src="/assets/vision.js?v=cinema1"></script>
+    <link rel="stylesheet" href="/assets/vision.css?v=finale1">
+    <script defer src="/assets/vision.js?v=finale1"></script>
 </head>
 <body class="vision-page" id="top">
     <div class="night" aria-hidden="true">
@@ -99,16 +99,25 @@
         </section>
 
         <section class="coda" id="coda">
-            <p>May love be what connects all minds.</p>
-            <a class="begin" href="#film">Ending theme<span aria-hidden="true"></span></a>
+            <div id="film">
+                <p>May love be what connects all minds.</p>
+                <button type="button" class="play-ending" aria-controls="screening" aria-haspopup="dialog">
+                    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="15" stroke="currentColor" fill="none"/>
+                        <path fill="currentColor" d="M13 10.5v11l9-5.5z"/>
+                    </svg>
+                    Play ending theme
+                </button>
+                <noscript><a href="https://www.youtube.com/watch?v=jALi8gYi7Gw">Watch on YouTube</a></noscript>
+            </div>
             <a class="back-to-cover" href="#top" title="Back to the beginning" aria-label="Back to the beginning">↑</a>
         </section>
-
-        <footer class="film" id="film" aria-label="No Game No Life Zero · Closing video">
-            <div class="screen">
-                <a href="https://www.youtube.com/watch?v=jALi8gYi7Gw" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
-            </div>
-        </footer>
     </main>
+
+    <div id="screening" role="dialog" aria-modal="true" aria-label="No Game No Life Zero · Closing video" tabindex="-1" hidden>
+        <div class="screen"></div>
+        <a class="film-link" href="https://www.youtube.com/watch?v=jALi8gYi7Gw" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube ↗</a>
+        <button type="button" class="return-vision"><span aria-hidden="true">←</span> Return to Vision</button>
+    </div>
 </body>
 </html>

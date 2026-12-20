@@ -206,9 +206,6 @@
     .chapter > div, .cover { opacity: 1 !important; }
 }
 
-/* Let the stars fade to black before the video takes the viewport. */
-.coda { min-height: 100dvh; }
-.coda .begin { bottom: max(1.35rem, env(safe-area-inset-bottom)); color: var(--gold); }
 .back-to-cover {
     position: absolute;
     right: var(--page-pad);
@@ -221,39 +218,111 @@
     color: #c9d9f3;
 }
 .back-to-cover:is(:hover, :focus-visible) { color: var(--gold); }
-@media (max-height: 435px) {
-    .coda .begin { bottom: .5rem; gap: .25rem; }
-    .coda .begin span { height: 1rem; }
-}
-.film {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 200px;
-}
-.screen, .screen iframe {
-    width: 100%;
-    height: 100%;
+
+/* The last line is a resting place. Nothing plays on scroll. */
+.coda { min-height: 100dvh; }
+.coda button, .return-vision {
+    font: inherit;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
     border: none;
 }
-.screen { display: grid; place-items: center; }
-.screen iframe { display: block; background: #000; }
-.screen[aria-busy="true"]:empty::before {
+.play-ending {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    margin-top: clamp(1.3rem, 4.4svh, 3rem);
+    padding: .65rem .45rem;
+    min-height: 48px;
+    text-shadow: 0 1px 6px #000;
+}
+.coda .play-ending { font-size: .95rem; letter-spacing: .06em; }
+.play-ending:lang(zh) { letter-spacing: .16em; }
+.play-ending::before, .play-ending::after {
     content: "";
-    width: .35rem;
-    height: .35rem;
+    height: 1px;
+    width: clamp(1.25rem, 5vw, 4rem);
+    background: linear-gradient(to right, transparent, #ffdda282);
+}
+.play-ending::after { transform: rotate(180deg); }
+.play-ending svg { transition: filter .3s; }
+.play-ending:is(:hover,:focus-visible) { color: #fff3d6; }
+.play-ending:is(:hover,:focus-visible) svg { filter: drop-shadow(0 0 .5rem #ffcb78ab); }
+.coda noscript a { display: inline-block; margin-top: 2rem; color: var(--gold); }
+@media (scripting: none) { .play-ending { display: none; } }
+@media (max-width: 460px) {
+    .coda .play-ending { font-size: .875rem; gap: .6rem; }
+    .play-ending::before, .play-ending::after { width: 1.1rem; }
+}
+@media (max-width: 370px) {
+    .play-ending::before, .play-ending::after { display: none; }
+}
+@media (max-height: 460px) {
+    .coda { padding-block: 3rem; }
+    .back-to-cover { bottom: .4rem; }
+}
+
+/* Fade only our page. The player replaces the star, with nothing over it. */
+.vision-story, .vision-page .site-header, .night { transition: opacity .55s ease; }
+.vision.watching { overflow: hidden; }
+.watching :is(.vision-story, .site-header) { opacity: 0; transition-duration: .36s; }
+.watching .night { opacity: 0; transition: opacity .84s .09s ease-in-out; }
+#screening:not([hidden]) {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    outline: none;
+    color: #d4e0f2;
+}
+#screening.entering::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .3rem;
+    height: .3rem;
+    margin: -.15rem;
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 .9rem var(--gold);
-    animation: appear .65s 1s backwards;
+    background: #edfbff;
+    box-shadow: 0 0 .45rem .16rem #d7ebff, 0 0 1.7rem .4rem #7eafff, 0 0 6rem 2rem #354aa382;
+    animation: last-light 1.05s both;
 }
-.screen a {
-    color: var(--gold);
-    padding: 1rem;
-    text-decoration: none;
-    text-underline-offset: .35em;
+@keyframes last-light {
+    0%, 32% { opacity: 0; transform: scale(.45); }
+    69% { opacity: .96; transform: scale(1); }
+    100% { opacity: 0; transform: scale(.3); }
 }
-.screen a:hover { text-decoration: underline; }
+#screening:not(.entering) { background: #000; }
+.screen { min-height: 0; }
+.screen iframe { display: block; width: 100%; height: 100%; border: none; background: #000; }
+.film-link { align-self: center; justify-self: center; color: var(--gold); text-underline-offset: .3em; }
+#screening.failed .screen, #screening.entering .return-vision { display: none; }
+.return-vision {
+    min-height: 44px;
+    font-size: .9rem;
+    padding: .7rem 1rem max(.7rem, env(safe-area-inset-bottom));
+    justify-self: center;
+}
+.return-vision span { margin-right: .5rem; }
+#screening :focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+@media (pointer: fine) {
+    /* Esc exits desktop fullscreen. Keep the return button reachable by Tab. */
+    .vision:fullscreen #screening:not(.failed) .return-vision:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        min-height: 0;
+        padding: 0;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
-    .coda p { opacity: 1 !important; }
-    .screen[aria-busy="true"]:empty::before { animation: none; }
+    .vision :is(.night, .site-header, .vision-story) { transition: none; }
+    #screening.entering::before { display: none; }
 }

@@ -13,8 +13,8 @@
     <script src="/assets/profile-language.js"></script>
     <link rel="stylesheet" href="/assets/site.css?v=celestial">
     <link rel="stylesheet" href="/assets/profile.css?v=vision">
-    <link rel="stylesheet" href="/assets/vision.css?v=cinema1">
-    <script defer src="/assets/vision.js?v=cinema1"></script>
+    <link rel="stylesheet" href="/assets/vision.css?v=finale1">
+    <script defer src="/assets/vision.js?v=finale1"></script>
 </head>
 <body class="vision-page" id="top">
     <div class="night" aria-hidden="true">
@@ -99,16 +99,25 @@
         </section>
 
         <section class="coda" id="coda">
-            <p>愿一切智慧，因爱相连。</p>
-            <a class="begin" href="#film">片尾曲<span aria-hidden="true"></span></a>
+            <div id="film">
+                <p>愿一切智慧，因爱相连。</p>
+                <button type="button" class="play-ending" aria-controls="screening" aria-haspopup="dialog">
+                    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="15" stroke="currentColor" fill="none"/>
+                        <path fill="currentColor" d="M13 10.5v11l9-5.5z"/>
+                    </svg>
+                    播放片尾曲
+                </button>
+                <noscript><a href="https://www.youtube.com/watch?v=jALi8gYi7Gw">在 YouTube 观看</a></noscript>
+            </div>
             <a class="back-to-cover" href="#top" title="回到开头" aria-label="回到开头">↑</a>
         </section>
-
-        <footer class="film" id="film" aria-label="《游戏人生 零》片尾视频">
-            <div class="screen">
-                <a href="https://www.youtube.com/watch?v=jALi8gYi7Gw" target="_blank" rel="noopener noreferrer">在 YouTube 观看 <span aria-hidden="true">↗</span></a>
-            </div>
-        </footer>
     </main>
+
+    <div id="screening" role="dialog" aria-modal="true" aria-label="《游戏人生 零》片尾视频" tabindex="-1" hidden>
+        <div class="screen"></div>
+        <a class="film-link" href="https://www.youtube.com/watch?v=jALi8gYi7Gw" target="_blank" rel="noopener noreferrer" hidden>在 YouTube 观看 ↗</a>
+        <button type="button" class="return-vision"><span aria-hidden="true">←</span> 返回愿景</button>
+    </div>
 </body>
 </html>

@@ -1,118 +1,121 @@
-// Prepare the API during the last passage. Only create the player at the end
-// of the fade, so the YouTube preview never slides up beneath the closing line.
 (() => {
-    const film = document.getElementById("film");
-    const screen = film.querySelector(".screen");
-    const fallback = screen.querySelector("a");
-    const id = new URL(fallback.href).searchParams.get("v");
+    const root = document.documentElement;
+    const play = document.querySelector(".play-ending");
+    const viewer = document.getElementById("screening");
+    const screen = viewer.querySelector(".screen");
+    const fallback = viewer.querySelector(".film-link");
+    const back = viewer.querySelector(".return-vision");
+    const page = document.querySelectorAll(".site-header, .vision-story");
+    const videoId = new URL(fallback.href).searchParams.get("v");
     const host = "https://www.youtube-nocookie.com";
-    let requested = false, failed = false, player, ready = false, timeout;
-    let resume = true, active = false, mutedRetry = false;
+    let session, api;
 
-    function inView() {
-        const rect = film.getBoundingClientRect();
-        // Account for fractional pixels at the document's scroll limit.
-        return !document.hidden && rect.top >= -2 && rect.bottom <= innerHeight + 2;
-    }
-
-    function unavailable() {
-        failed = true;
-        clearTimeout(timeout);
-        player?.destroy();
-        screen.replaceChildren(fallback);
-        screen.removeAttribute("aria-busy");
-    }
-
+    // The iframe can play independently if the optional player API is blocked.
     function prepare() {
-        requested = true;
-        if (window.YT?.Player) return;
-        window.onYouTubeIframeAPIReady = sync;
-        const connect = document.createElement("link");
-        connect.rel = "preconnect";
-        connect.href = host;
-        const script = document.createElement("script");
-        script.src = "https://www.youtube.com/iframe_api";
-        script.onerror = unavailable;
-        document.head.append(connect, script);
+        if (api) return;
+        api = new Promise(resolve => {
+            if (window.YT?.Player) return resolve(window.YT);
+            window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+            const link = document.createElement("link");
+            link.rel = "preconnect";
+            link.href = host;
+            const script = document.createElement("script");
+            script.src = "https://www.youtube.com/iframe_api";
+            script.onerror = () => resolve(null);
+            document.head.append(link, script);
+        });
     }
 
-    function mount() {
+    function close() {
+        if (!session) return;
+        const old = session;
+        session = null;
+        clearTimeout(old.fade);
+        clearTimeout(old.timeout);
+        old.player?.destroy();
+        screen.replaceChildren();
+        viewer.hidden = true;
+        viewer.classList.remove("entering", "failed");
+        fallback.hidden = true;
+        root.classList.remove("watching");
+        page.forEach(el => el.inert = false);
+        if (old.fullscreen && document.fullscreenElement === root) {
+            document.exitFullscreen().catch(() => {});
+        }
+        play.focus({preventScroll: true});
+    }
+
+    function showLink(current) {
+        if (session !== current) return;
+        clearTimeout(current.timeout);
+        current.player?.destroy();
+        current.player = null;
+        screen.replaceChildren();
+        viewer.classList.add("failed");
+        fallback.hidden = false;
+        fallback.focus({preventScroll: true});
+    }
+
+    function start(current) {
+        if (session !== current) return;
+        viewer.classList.remove("entering");
         const frame = document.createElement("iframe");
-        const url = new URL("/embed/" + id, host);
+        const url = new URL("/embed/" + videoId, host);
         url.search = new URLSearchParams({
-            enablejsapi: "1", origin: location.origin, playsinline: "1", rel: "0"
+            autoplay: "1", enablejsapi: "1", playsinline: "1", rel: "0", origin: location.origin
         });
-        frame.title = film.getAttribute("aria-label");
+        frame.title = viewer.getAttribute("aria-label");
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen; web-share";
         frame.allowFullscreen = true;
         frame.src = url.href;
+        current.timeout = setTimeout(() => showLink(current), 18000);
+        frame.addEventListener("load", () => clearTimeout(current.timeout), {once:true});
         screen.replaceChildren(frame);
-        player = new YT.Player(frame, {events: {
-            onReady() {
-                clearTimeout(timeout);
-                screen.removeAttribute("aria-busy");
-                ready = true;
-                sync();
-            },
-            onStateChange({data}) {
-                if (data === YT.PlayerState.PLAYING || data === YT.PlayerState.BUFFERING) {
-                    active = true;
-                    resume = false;
-                    sync();
-                } else if (data === YT.PlayerState.PAUSED || data === YT.PlayerState.ENDED) {
-                    active = false;
+        api.then(yt => {
+            if (!yt || session !== current || !frame.isConnected) return;
+            current.player = new yt.Player(frame, {events: {
+                onError: () => showLink(current),
+                onStateChange({data}) {
+                    if (session === current && data === yt.PlayerState.ENDED) close();
                 }
-            },
-            onAutoplayBlocked() {
-                active = false;
-                if (mutedRetry || !inView()) return;
-                mutedRetry = true;
-                active = true;
-                player.mute();
-                player.playVideo();
-            },
-            onError: unavailable
-        }});
+            }});
+        });
     }
 
-    function sync() {
-        if (failed) return;
-        const top = film.getBoundingClientRect().top;
-        if (!requested && !document.hidden && top <= innerHeight * 2) prepare();
-        if (!inView()) {
-            // Ignore small changes from mobile browser chrome. Resume only
-            // when this page paused the player, never after a manual pause.
-            if (ready && active && (document.hidden || top > innerHeight * .15)) {
-                active = false;
-                resume = true;
-                player.pauseVideo();
-            }
-            return;
+    function open() {
+        if (session) return;
+        const current = session = {};
+        // Fullscreen requires the original click, before the fade or any await.
+        if (document.fullscreenEnabled && !document.fullscreenElement) {
+            root.requestFullscreen().catch(() => { /* Use the viewport instead. */ });
         }
-        if (!player) {
-            if (!timeout) {
-                screen.setAttribute("aria-busy", "true");
-                timeout = setTimeout(unavailable, 18000);
-            }
-            if (window.YT?.Player) mount();
-        } else if (ready && resume) {
-            resume = false;
-            active = true;
-            player.playVideo();
-        }
+        prepare();
+        viewer.hidden = false;
+        viewer.classList.add("entering");
+        root.classList.add("watching");
+        viewer.focus({preventScroll: true});
+        page.forEach(el => el.inert = true);
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        current.fade = setTimeout(() => start(current), reduced ? 0 : 1050);
     }
 
-    screen.replaceChildren();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    document.addEventListener("visibilitychange", sync);
-    new ResizeObserver(sync).observe(film);
-    sync();
+    play.addEventListener("pointerenter", prepare, {once:true});
+    play.addEventListener("focus", prepare, {once:true});
+    play.addEventListener("click", open);
+    back.addEventListener("click", close);
+    document.addEventListener("fullscreenchange", () => {
+        if (!session) return;
+        if (document.fullscreenElement === root) session.fullscreen = true;
+        else if (session.fullscreen && !document.fullscreenElement) close();
+    });
+    document.addEventListener("keydown", event => {
+        if (session && event.key === "Escape") close();
+    });
+    window.addEventListener("pagehide", close);
 })();
 
 (() => {
-    const night = document.querySelector(".night");
     const field = document.getElementById("starfield");
     const sky = document.getElementById("constellations");
     const base = field.getContext("2d");
@@ -122,9 +125,7 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const rail = document.querySelector(".chapter-nav");
     const links = [...rail.querySelectorAll("a")];
-    const scenes = [...document.querySelectorAll(".overture, .chapter, .coda, .film")];
-    const film = document.getElementById("film");
-    const coda = document.getElementById("coda");
+    const scenes = [...document.querySelectorAll(".overture, .chapter, .coda")];
     const tau = Math.PI * 2;
     const mix = (a, b, t) => a + (b - a) * t;
     function ease(x) {
@@ -342,7 +343,6 @@
         ctx.save();
         ctx.globalCompositeOperation = "destination-out";
         for (const el of scenes) {
-            if (el === film) continue;
             const r = el.firstElementChild.getBoundingClientRect();
             if (r.bottom < -50 || r.top > h+50) continue;
             const fade = ctx.createLinearGradient(0, r.top-45, 0, r.bottom+45);
@@ -368,8 +368,6 @@
         const stage = index<0 ? centers.length-1 : index===0 ? 0 :
             index - 1 + (center-centers[index-1])/(centers[index]-centers[index-1]);
         const active = Math.round(stage)-1;
-        const fade = ease((h - film.getBoundingClientRect().top) / h);
-        night.style.opacity = 1 - fade;
         rail.hidden = active<0 || active>=links.length;
         links.forEach((link,i) => {
             if (i===active) link.setAttribute("aria-current","location");
@@ -379,8 +377,7 @@
         if (reduced.matches) return;
         scenes.slice(0,-1).forEach((el,i) => {
             const distance = Math.abs(center-centers[i]) - el.offsetHeight/2;
-            const opacity = 1-ease((distance/h+.18)/.42);
-            el.firstElementChild.style.opacity = el === coda ? opacity * (1 - ease(fade * 2.5)) : opacity;
+            el.firstElementChild.style.opacity = 1-ease((distance/h+.18)/.42);
         });
     }
     function queue() {
