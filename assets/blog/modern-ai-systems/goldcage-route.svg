@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="730" viewBox="0 0 920 730" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
 <title id="title">GoldCage 的桌面操作和网络请求路径</title>
-<desc id="desc">本机浏览器用于操作本机 Docker 里的 GoldCage 桌面。Claude 客户端或 Chrome 发起请求，经过 net 容器内的 sing-box 网关、Windows 上的 OpenSSH SOCKS5 端口和 SSH 隧道，由海外 VPS 转发至 Claude 服务。实线表示请求方向，虚线表示本机桌面交互。</desc>
+<desc id="desc">本机浏览器用于操作本机 Docker 里的 GoldCage 桌面。Claude 客户端或 Chrome 发起请求，经过 net 容器内的 sing-box 网关、本机的 OpenSSH SOCKS5 代理端口和 SSH 隧道，由海外 VPS 转发至 Claude 服务。实线表示请求方向，虚线表示本机桌面交互。</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6 0 12 2 6Z" fill="#62e4d1"/></marker>
   <marker id="ui" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6 0 12 2 6Z" fill="#a8c8ed"/></marker>
@@ -20,7 +20,7 @@
 <g class="icon" color="#a1cafd" transform="translate(45 41)">
   <rect x="0" y="0" width="37" height="25" rx="4"/><path d="M18.5 26v6m-10 0h20"/>
 </g>
-<text x="99" y="66" class="group" style="fill:#bdd7f9">本机 · Windows</text>
+<text x="99" y="66" class="group" style="fill:#bdd7f9">你的电脑（宿主机）</text>
 <rect x="491" y="29" width="397" height="452" rx="19" fill="#0e2d38" stroke="#2c6a72" stroke-width="2"/>
 <text x="690" y="68" class="group" text-anchor="middle" style="fill:#8ce6da">GoldCage · Docker</text>
 
