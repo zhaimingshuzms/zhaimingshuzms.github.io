@@ -7,7 +7,7 @@
     {
       "title": "05 · Final Boss：Claude",
       "anchor": "",
-      "text": "最后一页，留给你来写。\n\n这次，我们来用 Claude。\n\n先搭好运行环境，再注册账号。已经能和 Claude 聊天了？可以直接从试用免费版、移动端订阅或查看用量读起。"
+      "text": "最后一页，留给你来写。\n\n这次，我们来用 Claude。\n\n先搭好运行环境，再注册账号。已经能和 Claude 聊天了？可直接看试用免费版、付款方式、移动端订阅或查看用量。"
     },
     {
       "title": "环境 · 顺着一条消息看懂 GoldCage",
@@ -55,19 +55,24 @@
       "text": "刚注册好免费账号，先别急着绑卡付费。参考《Claude 开通手册》的做法，先用免费版 2～3 天。\n\n1. 登录网页版。 在 GoldCage 桌面里打开 Chrome，登录刚注册的 Claude 账号。这几天先在这里用，暂时不用接入 Claude Code。\n2. 设置记忆。 打开 设置 → 你的 Claude（Your Claude），旧版界面在 设置 → 记忆（Memory）。确认记忆功能已开启，告诉她几条你希望她记住的日常偏好。\n3. 每天聊几句。 连续两三天，有空就和她聊聊近况，聊完退出即可。\n\n这期间，页面可能会弹出升级邀请。等你确实需要更多额度时，建议先按月订阅 Pro，用一段时间再决定要不要升到 Max 或 Ultra。\n\n官方订阅流程没有规定等待期，看到升级邀请也不代表之后可以免去身份验证（KYC）。"
     },
     {
+      "title": "升级 Pro · 选 App Store 还是 Google Play？",
+      "anchor": "payment",
+      "text": "iPhone 或 iPad 用户可以通过 Apple App Store 订阅。 可以像第二篇那样，用支付宝购买 Apple 礼品卡，在 App Store 兑换成账户余额，再回到 Claude 确认订阅。余额足够时，可以跳过购卡和兑换。\n\n安卓用户可以通过 Google Play 订阅。 先在 Google Play 里添加一张已开通国际支付业务的 Mastercard 或 Visa 卡，再回到 Claude 选择 Pro，在付款框里选这张卡。能否使用取决于商店地区和发卡行。\n\n购买前，建议先搜一搜同一渠道的近期成功案例。\n\nClaude 的用户协议较严格，订阅规则也可能变化。先对照案例的开通日期、商店地区和付款方式。除了“绑卡成功”或“兑换成功”，还要看对方的 Claude 账号最后是否显示 Pro。"
+    },
+    {
       "title": "移动端订阅 · 在手机或平板上开通 Pro",
       "anchor": "mobile-pro",
-      "text": "第二篇里，我们分清了两个账号。这次也一样。Apple 账户或 Google 账号负责付款，当前登录的 Claude 账号获得 Pro。\n\n先在电脑上记下 Claude 账号的邮箱，再在手机或平板上沿用原来的登录方式。打开侧栏，点底部的齿轮或头像，核对邮箱。如果你订过 Claude，先在网页账单或当初付款的商店确认旧订阅是否还有效。"
+      "text": "先在电脑上记下 Claude 登录邮箱，再在手机上用相同方式登录，点头像核对邮箱。Apple 账户或 Google 账号负责付款，当前登录的 Claude 账号获得 Pro。 以前订过的，先到网页账单或原商店确认旧订阅是否还有效。"
     },
     {
-      "title": "iPhone 或 iPad · App Store",
+      "title": "iPhone 或 iPad · 通过 App Store 订阅",
       "anchor": "ios-pro",
-      "text": "1. 打开 Claude 官方应用，在设置里的 Get more Claude 卡片上点 Upgrade → Get Pro plan。入口可对照 iOS 订阅说明。\n2. 先停在 Apple 的确认框，核对套餐、实付金额、续订周期和付款方式。打算用礼品卡时，先查余额适用范围。有些订阅仍要求登记其他付款方式。需要兑换时，再回看第二篇的兑换步骤。\n3. 确认购买后，在系统的 设置 → 你的姓名 → 订阅 里找到 Claude，记下续订日期。"
+      "text": "1. 先看订单。 打开 Claude 官方应用，在设置里找到 Get more Claude，点 Upgrade → Get Pro plan。在 Apple 订阅框核对币种、实付金额和续订周期。若跳到了网页结账页，就用不了 Apple 账户余额。查看 iOS 订阅步骤。\n2. 按需购卡。 打开 App Store，点头像查看余额。要买卡时，可参考第二篇的支付宝购卡方法。礼品卡要与商店地区匹配。美区账户选美区 Apple Gift Card。部分订阅即使用余额支付，也可能要求登记银行卡。\n3. 兑换并订阅。 在 App Store 头像页点兑换充值卡或代码，到账后回 Claude 确认购买。Apple 会优先尝试用余额全额扣款。到 设置 → 你的姓名 → 订阅 → Claude 查看续订日期。"
     },
     {
-      "title": "Android · Google Play",
+      "title": "Android · 通过 Google Play 订阅",
       "anchor": "android-pro",
-      "text": "1. 打开 Google Play 上的 Claude。在设置里点 Upgrade → Pro，选择月付或年付，再点 Get Pro plan。如果直接看到 Claude Pro 卡片，从卡片进入即可，详见 Android 订阅说明。\n2. 在 Google Play 付款框核对扣款账号、付款方式、金额和续订周期。确认购买后，到 Google Play → 头像 → 付款和订阅 → 订阅 查看 Claude 的续订日期。"
+      "text": "1. 添加银行卡。 打开 Google Play → 头像 → 付款和订阅 → 付款方式，查看可用选项。选择信用卡或借记卡，按提示添加银行卡并完成验证。\n2. 选择套餐。 打开 Claude 官方应用，在设置里点 Upgrade → Pro，选月付或年付，再点 Get Pro plan。如果看到 Claude Pro 卡片，也可以从卡片进入。查看 Android 订阅步骤。\n3. 确认付款。 在付款框核对 Google 账号、卡号尾号和金额。若想用 Google Play 礼品卡，先看这笔订阅能否用 Play 余额支付，再决定是否购卡。购买后，到 付款和订阅 → 订阅 里查看续订日期。"
     },
     {
       "title": "日常使用 · 风控与 70% 经验法则",
