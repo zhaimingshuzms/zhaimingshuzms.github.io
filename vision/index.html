@@ -13,8 +13,8 @@
     <script src="/assets/profile-language.js"></script>
     <link rel="stylesheet" href="/assets/site.css?v=celestial">
     <link rel="stylesheet" href="/assets/profile.css?v=vision">
-    <link rel="stylesheet" href="/assets/vision.css?v=music1">
-    <script defer src="/assets/vision.js?v=music1"></script>
+    <link rel="stylesheet" href="/assets/vision.css?v=audio1">
+    <script defer src="/assets/vision.js?v=audio1"></script>
 </head>
 <body class="vision-page" id="top">
     <div class="night" aria-hidden="true">
@@ -48,25 +48,14 @@
                 <p class="subtitle">When I Say 'We'</p>
             </div>
             <a class="begin" href="#origin">Begin reading<span aria-hidden="true"></span></a>
-            <button type="button" class="soundtrack" aria-label="Play There Is a Reason by Konomi Suzuki on this page" aria-controls="music-player" aria-expanded="false" hidden>
-                <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <button type="button" class="soundtrack" aria-label="Play There Is a Reason" aria-controls="soundtrack" title="Play via Spotify. A preview may be available instead of the full song." hidden>
+                <svg class="wave" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                     <path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/>
                 </svg>
-                <span><strong lang="en">There Is a Reason</strong>Konomi Suzuki</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg>
+                <span class="credits"><strong lang="en">There Is a Reason</strong><span class="artist" role="status">Konomi Suzuki</span></span>
+                <svg class="play-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg>
+                <svg class="pause-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
             </button>
-            <aside id="music-player" class="music-player" aria-label="Music player" hidden>
-                <div class="music-bar">
-                    <span lang="en">There Is a Reason</span>
-                    <select aria-label="Choose a recording" title="Choose a recording">
-                        <option value="0n025cvqalc">Soundtrack</option>
-                        <option value="1re05dQMhzw">Best album</option>
-                        <option value="cREAHvB02RQ">Preview</option>
-                    </select>
-                    <button type="button" aria-label="Stop and close player" title="Stop and close player">×</button>
-                </div>
-                <div class="music-frame"></div>
-            </aside>
         </header>
 
         <nav class="chapter-nav" aria-label="Chapters">
@@ -118,7 +107,16 @@
         </section>
 
         <footer class="coda" id="coda">
-            <p>May love be what connects all minds.</p>
+            <div>
+                <p>May love be what connects all minds.</p>
+                <div class="music-credit" id="soundtrack" hidden>
+                    <div class="track"></div>
+                    <details>
+                        <summary>Playback &amp; privacy</summary>
+                        When you press play, Spotify and its partners may use cookies to collect browsing data. Manage cookies in your browser settings. <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+                    </details>
+                </div>
+            </div>
             <a href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
         </footer>
     </main>

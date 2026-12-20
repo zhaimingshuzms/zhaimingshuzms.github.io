@@ -1,55 +1,114 @@
-// Music is opt-in. Keep one visible player mounted while the reader scrolls.
+// The inline music credit at the end and the reading button share one player.
+// Don't contact Spotify until the reader asks to listen.
 (() => {
-    const trigger = document.querySelector(".soundtrack");
-    const panel = document.getElementById("music-player");
-    const version = panel.querySelector("select");
-    const close = panel.querySelector("button");
-    const slot = panel.querySelector(".music-frame");
+    const button = document.querySelector(".soundtrack");
+    const note = button.querySelector(".artist");
+    const artist = note.textContent;
+    const credit = document.getElementById("soundtrack");
+    const mount = credit.querySelector(".track");
+    const zh = document.documentElement.lang === "zh-CN";
+    const playLabel = button.getAttribute("aria-label");
+    const playTitle = button.title;
+    const pauseLabel = zh ? "暂停《There Is a Reason》" : "Pause There Is a Reason";
+    let api, player, timer, pending = false, playing = false;
 
-    function play() {
-        const frame = document.createElement("iframe");
-        const url = new URL("https://www.youtube.com/embed/" + version.value);
-        url.search = new URLSearchParams({
-            autoplay: "1", playsinline: "1", controls: "1", rel: "0",
-            origin: location.origin
+    function show(active, message = artist) {
+        playing = active;
+        button.classList.toggle("playing", active);
+        button.title = active ? pauseLabel : playTitle;
+        button.setAttribute("aria-label", active ? pauseLabel : playLabel);
+        if (note.textContent !== message) note.textContent = message;
+    }
+
+    function loadApi() {
+        if (api) return api;
+        api = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://open.spotify.com/embed/iframe-api/v1";
+            window.onSpotifyIframeApiReady = resolve;
+            script.onerror = () => {
+                script.remove();
+                api = null;
+                reject();
+            };
+            document.head.append(script);
         });
-        frame.title = "There Is a Reason · " + version.selectedOptions[0].textContent;
-        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.src = url.href;
-        slot.replaceChildren(frame);
+        return api;
     }
 
-    function setOpen(open) {
-        // Preserve the current paragraph when undocking the player on a phone.
-        const anchor = [...document.querySelectorAll(".chapter p, .coda p")]
-            .find(p => p.getBoundingClientRect().bottom > 0);
-        const top = anchor?.getBoundingClientRect().top;
-        const reading = anchor && top < document.getElementById("starfield").clientHeight;
-        panel.hidden = !open;
-        trigger.hidden = open;
-        trigger.setAttribute("aria-expanded", String(open));
-        document.documentElement.classList.toggle("listening", open);
-        document.dispatchEvent(new Event("vision:player"));
-        if (reading) {
-            window.scrollBy({top: anchor.getBoundingClientRect().top - top, behavior: "instant"});
-        }
-        if (open) {
-            play();
-            close.focus({preventScroll:true});
-        } else {
-            slot.replaceChildren();
-            if (scrollY < trigger.offsetTop) trigger.focus({preventScroll:true});
+    function failed() {
+        clearTimeout(timer);
+        pending = false;
+        const old = player;
+        player = null;
+        old?.destroy();
+        mount.replaceChildren();
+        credit.hidden = true;
+        show(false, zh ? "加载失败，点击重试" : "Couldn't load. Tap to retry.");
+    }
+
+    function requestPlay(initial = false) {
+        clearTimeout(timer);
+        // A browser may require another gesture after the asynchronous load.
+        timer = setTimeout(() => {
+            show(false, zh ? "再点一次播放" : "Tap again to play");
+        }, 5000);
+        if (initial) player.play();
+        else player.togglePlay();
+    }
+
+    async function start() {
+        pending = true;
+        show(false, zh ? "正在加载…" : "Loading…");
+        timer = setTimeout(failed, 15000);
+        try {
+            const sdk = await loadApi();
+            if (!pending || player) return;
+            const holder = document.createElement("div");
+            const slot = document.createElement("div");
+            holder.append(slot);
+            mount.replaceChildren(holder);
+            credit.hidden = false;
+            sdk.createController(slot, {
+                uri: "spotify:track:7dxZe6weXZEaCjh5DIFnye",
+                width: "100%", height: 80
+            }, controller => {
+                if (!holder.isConnected) return;
+                player = controller;
+                controller.addListener("playback_started", () => {
+                    if (player !== controller) return;
+                    clearTimeout(timer);
+                    show(true);
+                });
+                controller.addListener("ready", () => {
+                    if (player !== controller || !pending) return;
+                    pending = false;
+                    requestPlay(true);
+                });
+                controller.addListener("playback_update", ({ data }) => {
+                    if (player !== controller || data.isBuffering) return;
+                    if (data.isPaused && !playing) return;
+                    clearTimeout(timer);
+                    show(!data.isPaused);
+                });
+            });
+            const frame = holder.querySelector("iframe");
+            if (frame) {
+                frame.title = "There Is a Reason · Konomi Suzuki · Spotify";
+                frame.loading = "eager";
+            }
+        } catch {
+            failed();
         }
     }
 
-    trigger.addEventListener("click", () => setOpen(true));
-    version.addEventListener("change", play);
-    close.addEventListener("click", () => setOpen(false));
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !panel.hidden && event.target !== version) setOpen(false);
+    button.addEventListener("click", () => {
+        if (pending) return;
+        if (!player) start();
+        else if (playing) player.pause();
+        else requestPlay();
     });
-    trigger.hidden = false;
+    button.hidden = false;
 })();
 
 (() => {
@@ -305,6 +364,7 @@
         const stage = index<0 ? centers.length-1 : index===0 ? 0 :
             index - 1 + (center-centers[index-1])/(centers[index]-centers[index-1]);
         const active = Math.round(stage)-1;
+        document.body.classList.toggle("reading", stage > .22);
         rail.hidden = active<0 || active>=links.length;
         links.forEach((link,i) => {
             if (i===active) link.setAttribute("aria-current","location");
@@ -340,7 +400,6 @@
     }
     window.addEventListener("scroll", queue, {passive:true});
     window.addEventListener("resize", resize);
-    document.addEventListener("vision:player", resize);
     reduced.addEventListener("change", queue);
     resize();
 })();
