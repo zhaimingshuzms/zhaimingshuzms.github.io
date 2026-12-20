@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="我在 GoldCage 里用上了 Claude 免费版。桌面在本机，VPS 做什么？我能收到第一条短信，下一条呢？最后留一道开放题，试着请 Claude 帮你研究怎样订阅它自己。">
+    <title>05 · Final Boss：Claude · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=epigraph">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/vision/">Vision</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/modern-ai-systems/">← 现代 AI 系统的可达性与构建（适用于中国大陆）</a>
+<article>
+    <header class="post-heading">
+        <h1>05 · Final Boss：Claude</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-20">2026-12-20</time>
+<span>Claude · GoldCage · Docker · VPS · SSH · Claude Pro</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <aside class="post-epigraph" aria-label="题记">
+<p>最后一页，留给你来写。</p>
+</aside>
+<details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#environment" id="toc-environment">环境 · 我租了一台服务器，桌面却在自己电脑上</a></li>
+<li><a href="#account" id="toc-account">账号 · 第一条短信和下一条短信</a></li>
+<li><a href="#pro" id="toc-pro">Final Boss · 如何升级到 Claude Pro？</a></li>
+<li><a href="#page-seven" id="toc-page-seven">第七页之后</a></li>
+</ul>
+</nav>
+</details>
+<p>在 GoldCage 里，Claude 终于回了我第一句话。</p>
+<p>照<a href="/blog/modern-ai-systems-chatgpt/">第二篇</a>的进度，接下来该拿出 iPad，打开支付宝，买一张 Apple 礼品卡了。</p>
+<p>先等等。</p>
+<p><strong>如果把第二篇里所有的 ChatGPT 都替换成 Claude，那篇教程还成立吗？</strong></p>
+<p>我已经用 Apple 账户余额订阅过 ChatGPT，也已经用上了 Claude 免费版。可这两件事加起来，离“我能给这个账号订阅 Claude Pro”还有多远？</p>
+<p>回头看，从准备到收到第一条回复，有两个问题绕不开。</p>
+<ul>
+<li>谈<strong>环境</strong>时，我们说的究竟是哪台电脑？</li>
+<li>有了<strong>账号</strong>，今天能登录，往后还能不能一直用？</li>
+</ul>
+<h2 id="environment">环境 · 我租了一台服务器，桌面却在自己电脑上</h2>
+<p>我的服务器只有 1 个 CPU 核心、2 GB 内存。要在上面跑一整套桌面，再开浏览器和 Claude，够用吗？</p>
+<p><a href="/blog/modern-ai-systems-plugins/#execution">上一篇</a>我们学会了先问一句，<strong>工具究竟在哪台电脑上执行？</strong></p>
+<p>在我的方案里，打开 Windows 上的浏览器，就能看到另一张桌面。桌面上有 Chrome，有 Claude，还有一个终端。它看起来很像远程桌面，其实就在眼前这台电脑里。</p>
+<p>这张桌面由 <a href="https://github.com/jidouqie/goldcage">GoldCage（金丝笼）</a> 提供。它用 <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker</a> 在本机运行两个容器。打开项目里的 <code>compose.yaml</code>，你会看到两个名字。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>在哪里</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本机的 <code>desktop</code> 容器</td>
+<td>运行桌面、浏览器和 Claude 客户端</td>
+</tr>
+<tr class="even">
+<td>本机的 <code>net</code> 容器</td>
+<td>负责这张桌面的网络连接</td>
+</tr>
+<tr class="odd">
+<td>远端的 VPS（虚拟专用服务器）</td>
+<td>在我这套配置里，负责把请求转发到目的地</td>
+</tr>
+</tbody>
+</table>
+<p>我在 Windows 上用 OpenSSH 连到运行 Ubuntu 的 VPS。这里用到了 <a href="https://man.openbsd.org/ssh.1#D">SSH 的 <code>-D</code> 选项</a>，它会在本机开一个 SOCKS 代理端口。GoldCage 通过这个端口把请求送进加密隧道，再由 VPS 连接目标网站。</p>
+<p>所以，桌面占的是本机内存，VPS 负责转发请求，模型推理由 Claude 的云端服务完成。</p>
+<p>这也解释了一个看起来有些奇怪的现象。SSH 隧道一断，你可能还能在那张桌面上打开记事本、打字、保存文件，却连一个新网页都打不开。</p>
+<blockquote>
+<p><strong>写于 2026 年 12 月 20 日。</strong> Anthropic 要求免费版和 Pro 用户本人身处<a href="https://support.claude.com/zh-CN/articles/8461763">支持地区</a>，目前名单中没有中国大陆。VPS 改变的是请求从哪里发出，使用资格仍取决于<a href="https://support.claude.com/zh-CN/articles/8325609">官方要求</a>。即使暂时无法注册，也可以用 DSH 完成下面的读配置和查证练习。</p>
+</blockquote>
+<h3 id="setup">把搭环境这件事交给已有的助手</h3>
+<p>先请助手读一遍安装说明。从 <a href="https://github.com/jidouqie/goldcage">GoldCage 仓库</a> 下载源码，解压到单独的文件夹，用 <a href="/blog/modern-ai-systems-dsh/">DSH</a> 或 <a href="/blog/modern-ai-systems-codex/">Codex</a> 打开它。</p>
+<blockquote>
+<p>我用 Windows，想弄清 GoldCage 怎样启动。请先读 README、<code>compose.yaml</code> 和 Windows 启动脚本，告诉我需要安装什么、哪些目录会和本机共享、浏览器最后打开的地址从哪里来。每项都指出依据。先别运行脚本，也别读取我的私钥或 <code>.env</code>。</p>
+</blockquote>
+<p>读完它找到的几段配置，再把自己手头的条件说清楚。以我这次为例，我已经有一台能用 SSH 登录的 VPS，想把 GoldCage 装在 Windows 上。接下来就可以这样问。</p>
+<blockquote>
+<p>请把搭建过程分成三步。先检查本机的 Docker，再确认 SSH 隧道能转发请求，最后启动 GoldCage。每一步请注明在哪台电脑上操作、怎样单独验证，出错时先停在哪一步。先给方案，密钥、密码和验证码由我自己处理。</p>
+</blockquote>
+<p>这里有个很容易踩的坑。Windows 和容器里的程序都可以用 <code>127.0.0.1</code> 表示“我自己”，但它们说的“我”不同。如果助手让你把同一个地址照抄两遍，可以请它对照 <a href="https://docs.docker.com/desktop/features/networking/networking-how-tos/">Docker 的网络说明</a>，解释项目配置中 <code>host.docker.internal</code> 指向谁。</p>
+<p>如果你已经启动了 GoldCage，可以在项目目录打开 PowerShell，运行下面这条<a href="https://docs.docker.com/reference/cli/docker/compose/ps/">查看容器状态的命令</a>。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>docker compose <span class="fu">ps</span> <span class="op">-</span>a</span></code></pre></div>
+<p>在 <code>SERVICE</code> 一栏找到 <code>desktop</code> 和 <code>net</code>，看看它们各自的 <code>STATUS</code>。再用<a href="https://github.com/jidouqie/goldcage#readme">项目说明</a>里的入口打开桌面，试着在里面的浏览器访问一个公开网页。</p>
+<p>这几步能帮你把一句含糊的“Claude 打不开”说清楚。比如，<strong>两个容器都在运行，桌面也能打开，但桌面里的浏览器连 Docker 的文档都打不开。</strong> 这时就有理由先查网络连接和 SSH 隧道，账号可以暂时放到一边。</p>
+<h2 id="account">账号 · 第一条短信和下一条短信</h2>
+<p>我用自己的 Outlook 邮箱注册 Claude，再回到收件箱，打开 Claude 发来的登录链接。</p>
+<p>接下来，页面要我填手机号。</p>
+<p>我没有能长期持有的美国手机号。这一次，我通过接码平台临时使用了一个号码，收到了注册验证码，完成了验证。到这里，我已经可以在 GoldCage 里和 Claude 免费版对话了。</p>
+<p>同一个问题，换个时间问，答案就变了。</p>
+<ul>
+<li>今天，Claude 给这个号码发一条短信，我能收到吗？这次收到了。</li>
+<li>半年以后，如果还要往这个号码发一条短信呢？我没有把握。</li>
+</ul>
+<p>临时号码可能被收回、重新分配。即使 Outlook 邮箱一直在我手里，如果将来需要用原号码验证，我也可能拿不到那条短信。</p>
+<p><strong>尤其值得在付费前知道的是，Claude 目前不支持更换已经验证的手机号。</strong> <a href="https://support.claude.com/zh-CN/articles/8287232">官方的手机号说明</a>建议使用自己能长期访问的号码。号码须来自支持地区，并不限于美国。VoIP、Google Voice 等号码不在接受范围内。</p>
+<p>假如明天换一台电脑，我还能请助手照着配置重建环境。可要是明天换一个手机号，我却没法把旧账号的绑定也换过去。</p>
+<h3 id="first-chat">给刚认识的 Claude 出一道题</h3>
+<p>还记得<a href="/blog/modern-ai-systems-plugins/#换一个条件它会跟着变吗">第四篇</a>的会议纪要吗？我们只换了一个词，就让“周五上线”从提议变成了决定。</p>
+<p>在免费版里新开一段对话，试着把下面这道题发给 Claude。手头只有 DSH，也可以照做。</p>
+<blockquote>
+<p>我已经用 Apple 账户余额订阅过 ChatGPT。我打算用同样的办法订阅 Claude Pro。请把这两句话整理成一份极短的纪要，分成“已经做成的事”和“准备做的事”。</p>
+</blockquote>
+<p>确认它把两件事分开了，再补一句。</p>
+<blockquote>
+<p>补充一条。我注册 Claude 用的手机号只收过一次短信，我无法保证以后还能收到。现在请把纪要改成一份付款前的调查提纲。标出哪一项需要这条新信息才能判断，并说明原因。</p>
+</blockquote>
+<p>把两次回答放在一起看看。你只多给了一条事实，接下来要调查的事就可能从“怎样付钱”扩展到“付完钱后，我能把这个账号用多久”。</p>
+<h2 id="pro">Final Boss · 如何升级到 Claude Pro？</h2>
+<p>我在 GoldCage 里的实际体验写到免费版为止。Pro 我还没有订阅。</p>
+<p>第一阶段的最后一道题就留在这里。<strong>请你来写第二篇的 Claude 版本。</strong></p>
+<p>假设桌上放着那台 iPad，Apple 账户余额刚好为零。你准备充值了。动手之前，试着给未来的自己写一页说明。</p>
+<ol type="1">
+<li><strong>我有资格订阅吗？</strong> 把自己的实际所在地、手机号和账号情况与<a href="https://support.claude.com/zh-CN/articles/8325609">订阅条件</a>逐项核对。哪一项会让你在买卡之前停下来？</li>
+<li><strong>钱会付给谁？</strong> 对照网页端和 <a href="https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios">iOS 内购</a>。第二篇里有哪些经验可以沿用？哪一步还需要在自己的设备上核实？</li>
+<li><strong>怎样知道钱花对了？</strong> 如果收到扣款通知，GoldCage 里的 Claude 却仍然显示 Free，你会先核对哪两个账号？去哪里找<a href="https://support.claude.com/zh-CN/articles/8325618">收据、续费和取消订阅的入口</a>？</li>
+</ol>
+<p>还有一道加分题。如果你真正想用的是 <a href="https://support.claude.com/zh-CN/articles/11145838">Claude Code</a>，怎样确认终端里的一次请求用的是订阅额度，还是另行计费的 API？</p>
+<p>你可以请 AI 查资料、读说明，也可以让两个助手互相检查。写完后，在每个关键结论旁标出依据。哪些是官方写明的，哪些是你在设备上亲眼看到的，哪些还只是猜测？</p>
+<p>不用真的花钱。哪怕你的结论是“先不充”，只要能说清楚<strong>哪一条新证据会让你改变决定</strong>，也可以交卷。</p>
+<h2 id="page-seven">第七页之后</h2>
+<p><a href="/blog/modern-ai-systems-outline/">前言</a>里，我们用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 表示完成一件事所需的能力，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 表示手头已有的能力。最麻烦的地方在于，一开始，没人把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 给你。</p>
+<p>那天晚上，你只想给第七页补一张图。程序报错以后，才想起还得有人去文件夹里看一眼。</p>
+<p>今天，你只想给一个账号充点钱。收到第一条短信以后，才想起要问一句，下一条呢？</p>
+<p>把第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 次尝试中新学会的本领记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta A_n</annotation></semantics></math>，下一次出发时，你手里就多了一样东西。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>n</mi></msub><mo>∪</mo><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_{n+1}=A_n\cup\Delta A_n.
+</annotation></semantics></math></p>
+<p>这个式子里，我最喜欢的地方没有写出来。<strong>帮你学会 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta A_n</annotation></semantics></math> 的，恰好可以是昨天刚刚放进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>n</mi></msub><annotation encoding="application/x-tex">A_n</annotation></semantics></math> 的那个助手。</strong></p>
+<p><a href="/blog/modern-ai-systems-dsh/">第一篇</a>，我们请 DSH 画图。到了这一篇，你已经可以请它读安装说明，帮你把另一个助手装进电脑里。</p>
+<p>至于怎样订阅 Claude Pro，最后这一页我还没写完。</p>
+<p><strong>你现在可以把这道题发给 Claude 了。</strong></p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "modern-ai-systems-claude", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/modern-ai-systems/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>
