@@ -78,9 +78,17 @@ summary: "请 AI 帮忙搭好 GoldCage，用自己的邮箱注册 Claude。再�
 
 **最大的风险在下一条短信。** 临时号码到期后可能被重新分配。如果以后需要用原号验证，即使 Outlook 邮箱还在手里，也可能收不到验证码。[Claude 目前不支持更换已验证的手机号](https://support.claude.com/zh-CN/articles/8287232)。因此，优先选择自己能长期保留的合格手机号。
 
-## 养号 · 先和她聊聊日常 {#warmup}
+## 养号 · 先用免费版两三天 {#warmup}
 
-刚注册的头两三天，不妨先用免费版，想起来就和她聊几句日常。用着顺手、觉得额度不够了，再考虑订阅 Pro。
+刚注册好免费账号，**先别急着绑卡付费**。参考《Claude 开通手册》的做法，先用免费版 **2～3 天**。
+
+1. **登录网页版。** 在 GoldCage 桌面里打开 Chrome，登录刚注册的 Claude 账号。这几天先在这里用，暂时不用接入 Claude Code。
+2. **设置记忆。** 打开 **设置 → 你的 Claude（Your Claude）**，旧版界面在 **设置 → 记忆（Memory）**。确认[记忆功能](https://support.claude.com/zh-CN/articles/11817273)已开启，告诉她几条你希望她记住的日常偏好。
+3. **每天聊几句。** 连续两三天，有空就和她聊聊近况，聊完退出即可。
+
+这期间，页面可能会弹出升级邀请。等你确实需要更多额度时，建议**先按月订阅 Pro**，用一段时间再决定要不要升到 Max 或 Ultra。
+
+[官方订阅流程](https://support.claude.com/zh-CN/articles/8325609)没有规定等待期，看到升级邀请也不代表之后可以免去[身份验证（KYC）](https://support.claude.com/zh-CN/articles/14328960)。
 
 ## 移动端订阅 · 在手机或平板上开通 Pro {#mobile-pro}
 
@@ -99,11 +107,18 @@ summary: "请 AI 帮忙搭好 GoldCage，用自己的邮箱注册 Claude。再�
 1. 打开 [Google Play 上的 Claude](https://play.google.com/store/apps/details?id=com.anthropic.claude)。在设置里点 **Upgrade → Pro**，选择月付或年付，再点 **Get Pro plan**。如果直接看到 **Claude Pro** 卡片，从卡片进入即可，详见 [Android 订阅说明](https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android)。
 2. 在 Google Play 付款框核对扣款账号、付款方式、金额和续订周期。确认购买后，到 **Google Play → 头像 → 付款和订阅 → 订阅** [查看 Claude 的续订日期](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans)。
 
-## 日常使用 · 用量限制与风控 {#usage}
+## 日常使用 · 风控与 70% 经验法则 {#usage}
 
-用 Pro 时，打开网页版的 [设置 → 使用情况（Usage）](https://claude.ai/settings/usage)，就能看到[五小时会话额度和每周额度](https://support.claude.com/zh-CN/articles/11647753)，以及各自的重置时间。网页版和 Claude Code 共用这份额度。
+**除了网络出口，还要留意短时间内的用量。** 如果新账号一上来就开通高档套餐、接入 Claude Code，几小时内把额度用满，之后又频繁触发限流，就可能被误判为批量调用。这是《Claude 开通手册》对风控风险的经验判断。
 
-**碰到限额，先保存进度，等额度重置再继续。** 用脚本高频重试或试图[绕过用量限制](https://www.anthropic.com/legal/consumer-terms)，可能触发 Claude 的[风控措施](https://support.claude.com/zh-CN/articles/8241253)。
+打开网页版的 [设置 → 使用情况（Usage）](https://claude.ai/settings/usage)。以 Pro 为例，网页版和 Claude Code 共用额度，重点看[两项用量](https://support.claude.com/zh-CN/articles/11647753)。
+
+- **当前会话（5 小时）**　从本轮第一条消息开始计时，五小时后重置。
+- **每周用量（7 天）**　每周在账号指定的时间重置。会话额度恢复后，周用量仍会累计。
+
+手册给了一条简单的经验法则。**任意一项用到 70% 左右，就先保存进度，休息一下或换别的工具。** 跑耗时的 Claude Code 任务前，尤其值得先看一眼这两行。70% 是给后续工作留余量的建议，官方没有把它列为风控阈值。
+
+遇到限流（Rate Limit），按[页面提示](https://support.claude.com/zh-CN/articles/12466728)等额度重置，别让脚本反复重试。[服务条款](https://www.anthropic.com/legal/consumer-terms)明确禁止绕过限制，违规可能导致[账号停用](https://support.claude.com/zh-CN/articles/8241253)。
 
 如果只想付月费，记得检查 [Usage credits](https://support.claude.com/zh-CN/articles/12429409) 是否关闭。开启后，超出套餐的用量会另行计费。
 
