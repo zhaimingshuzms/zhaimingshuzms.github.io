@@ -5,14 +5,14 @@ slug: modern-ai-systems-claude
 project: modern-ai-systems
 epigraph: "最后一页，留给你来写。"
 tags: [Claude, GoldCage, Docker, VPS, SSH, Outlook]
-summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好 GoldCage，再用自己的邮箱注册 Claude。"
+summary: "请 AI 帮忙搭好 GoldCage，用自己的邮箱注册 Claude。再试试聊天记忆，看看如何在手机上订阅 Pro，以及怎样给重要任务留出额度。"
 ---
 
 # 05 · Final Boss：Claude
 
 [这次，我们来用 Claude。]{#access}
 
-先搭好[运行环境](#environment)，再[注册账号](#account)，用免费版聊上几句。
+先搭好[运行环境](#environment)，再[注册账号](#account)。已经能和 Claude 聊天了？可以直接从[试用免费版](#warmup)、[移动端订阅](#mobile-pro)或[查看用量](#usage)读起。
 
 ## 环境 · 顺着一条消息看懂 GoldCage {#environment}
 
@@ -65,7 +65,7 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 如果在 GoldCage 里的 Chrome 发起登录，却在手机上点了邮件里的链接，[页面可能会显示一串验证码](https://support.claude.com/zh-CN/articles/13189465)。把它填回最初发起登录的窗口，也就是 GoldCage 里的 Chrome。
 
-新账号还要完成[手机验证](https://support.claude.com/zh-CN/articles/8287232)。准备一个支持地区的合格手机号，按页面提示填入号码和短信验证码。号码不限于美国。还没决定用哪个号码的话，先读下一节。
+新账号还要完成[手机验证](https://support.claude.com/zh-CN/articles/8287232)。准备一个支持地区的合格手机号，按页面提示填入号码和短信验证码。还没决定用哪个号码的话，先读下一节。
 
 ### 接码平台怎么选？ {#phone}
 
@@ -80,6 +80,75 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 **最大的风险在下一条短信。** 临时号码到期后可能被重新分配。如果以后需要用原号验证，即使 Outlook 邮箱还在手里，也可能收不到验证码。[Claude 目前不支持更换已验证的手机号](https://support.claude.com/zh-CN/articles/8287232)。因此，优先选择自己能长期保留的合格手机号。
 
+## 养号 · 先用免费版试两三天 {#warmup}
+
+刚发完第一条消息，侧栏里就有个「升级」按钮。现在点，还是过两天再点？
+
+有人把新账号先用两三天的做法叫作“养号”。[Claude 的订阅说明](https://support.claude.com/zh-CN/articles/8325609)里没有规定要等几天。看到升级邀请，也不能据此判断账号是否通过了某种审核。
+
+这两三天，我倒想试一件事。**下次打开 Claude 时，有哪句话不用再说一遍？**
+
+还记得[上一篇](/blog/modern-ai-systems-plugins/#skills)的会议纪要吗？在网页版打开 **设置 → 你的 Claude（Your Claude）**，旧版界面在 **设置 → 记忆（Memory）**。如果愿意让它记住偏好，确认[聊天记忆](https://support.claude.com/zh-CN/articles/11817273)已开启，再告诉它一句。
+
+> 请记住，我的会议纪要分两栏。已经决定的事写在「拍板了」，还在讨论的提议写在「下回再议」。
+
+第二天，新开一段对话，别再提格式。
+
+> 帮我整理这段会议记录。小林提议周五上线。大家决定周四再评估一次。
+
+这次，大家只敲定了周四再评估。看看“周五上线”有没有被写进「下回再议」。**把两件事分对，说明它读懂了记录。连你起的栏目名都用上了，才更像是记住了你的习惯。** 还可以打开记忆设置，核对它实际保存了什么。
+
+接下来，照常拿它做自己的事。免费版够用，就先用着。如果总在工作做到一半时碰到用量限制，可以先试一个月 Pro，再决定是否需要更高档的套餐。
+
+## 移动端订阅 · 在手机或平板上开通 Pro {#mobile-pro}
+
+[第二篇](/blog/modern-ai-systems-chatgpt/)里，我们分清了两个账号。这次也一样。**Apple 账户或 Google 账号负责付款，当前登录的 Claude 账号获得 Pro。**
+
+先在电脑上记下 Claude 账号的邮箱，再在手机或平板上沿用[原来的登录方式](https://support.claude.com/zh-CN/articles/13189465)。打开侧栏，点底部的齿轮或头像，核对邮箱。如果你订过 Claude，先在[网页账单](https://claude.ai/settings/billing)或当初付款的商店确认旧订阅是否还有效。
+
+### iPhone 或 iPad · App Store {#ios-pro}
+
+1. 打开 [Claude 官方应用](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)，在设置里的 **Get more Claude** 卡片上点 **Upgrade → Get Pro plan**。入口可对照 [iOS 订阅说明](https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios)。
+2. 先停在 Apple 的确认框，核对套餐、实付金额、续订周期和付款方式。打算用礼品卡时，先查[余额适用范围](https://support.apple.com/zh-cn/118245)。有些订阅仍要求登记其他付款方式。需要兑换时，再回看[第二篇的兑换步骤](/blog/modern-ai-systems-chatgpt/#一张礼品卡怎样变成一个月的-plus)。
+3. 确认购买后，在系统的 **设置 → 你的姓名 → 订阅** 里找到 Claude，记下续订日期。
+
+### Android · Google Play {#android-pro}
+
+1. 打开 [Google Play 上的 Claude](https://play.google.com/store/apps/details?id=com.anthropic.claude)。在设置里点 **Upgrade → Pro**，选择月付或年付，再点 **Get Pro plan**。如果直接看到 **Claude Pro** 卡片，从卡片进入即可，详见 [Android 订阅说明](https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android)。
+2. 在 Google Play 付款框核对扣款账号、付款方式、金额和续订周期。确认购买后，到 **Google Play → 头像 → 付款和订阅 → 订阅** [查看 Claude 的续订日期](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans)。
+
+### 手机扣了钱，电脑上还是 Free {#paid-but-free}
+
+**先别再买一次。** 在手机和电脑上分别打开 Claude 设置，逐字核对邮箱。确认是同一个账号后，刷新网页，再看套餐。
+
+[移动端内购收据](https://support.claude.com/zh-CN/articles/8325618)由应用商店提供。苹果设备查 [Apple 订阅记录](https://support.apple.com/zh-cn/118428)和收据邮件，安卓设备查 [Google Play 订单记录](https://support.google.com/googleplay/answer/2850369?hl=zh-Hans)。如果商店显示订阅有效，Claude 仍未开通，带上购买日期和订单号联系 [Claude 支持](https://support.claude.com/zh-CN/articles/9015913)。
+
+如果要[申请退款](https://support.claude.com/zh-CN/articles/12386328)，先看收据是谁开的。
+
+- **App Store**　用付款的 Apple 账户登录 [reportaproblem.apple.com](https://reportaproblem.apple.com/)，选择“申请退款”。若不打算续费，还要另外取消订阅。
+- **Google Play**　准备好收据上以 `GPA.` 开头的订单号，联系 Claude 支持核查退款资格。
+
+## 日常使用红线 · 用到 70% 就要停吗？ {#usage}
+
+又是周四晚上。明早组会，第七页的图已经画好了，还差最后一遍校对。假设你打开网页版的 [设置 → 使用情况（Usage）](https://claude.ai/settings/usage)，看见两行数字。
+
+| 用量示例 | 已用 | 下次重置 |
+| --- | --- | --- |
+| 当前会话 | 72% | 今晚 11 点 |
+| 本周用量 | 38% | 周六上午 |
+
+以 Pro 为例，[五小时的会话额度和每周额度](https://support.claude.com/zh-CN/articles/11647753)各有一个重置时间。前者从这个时段的第一条消息算起，后者每七天在账号指定的时间重置。假如你现在合上电脑，期间也没有别的任务在跑，**今晚 11 点，第一行归零，第二行仍是 38%。**
+
+把两个百分比换个位置呢？如果本周已经用了 72%，今晚再等几个小时，也等不回用掉的周额度。用同一份订阅登录 Claude Code，照样和网页版共用额度。
+
+我会把 **70% 当作留出余量的提醒**。任一项接近七成，就先保存进度，留出最后校对和返工的份额。如果只是想换一组数据重新画图，直接跑[绘图练习包](/assets/blog/modern-ai-systems/page7-lab.zip)里的小程序就好。官方的[用量说明](https://support.claude.com/zh-CN/articles/12466728)没有把 70% 列为封号线。
+
+日常使用时，还有三件事值得留意。
+
+- **碰到限额，先看重置时间。** 把已经完成的事、改过的文件和下一步记下来，等额度恢复后再继续。别让脚本反复重试。
+- **只想付月费，就别开启额外用量。** 启用 [Usage credits](https://support.claude.com/zh-CN/articles/12429409) 后，超出套餐的部分会按量计费。如果确实需要，先设置支出上限，再检查自动充值开关。
+- **账号自己用。** 不共享登录凭据，不用脚本绕过限制。要批量处理任务，先查 [Anthropic 的使用条款](https://www.anthropic.com/legal/consumer-terms)，选择官方允许的接口。
+
 ## 第七页之后 {#page-seven}
 
 还记得[前言](/blog/modern-ai-systems-outline/)里那张空着的第七页吗？正中间写着四个字。
@@ -88,6 +157,6 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 [第一篇](/blog/modern-ai-systems-dsh/)，你请 DSH 帮你补上了那张图。今天，你请它读一份安装说明，帮你用上了另一个 AI。
 
-眼前又是一片空白。Claude 的输入框里，光标一闪一闪。
+在 Claude 里新开一段对话。眼前又是一片空白，输入框里的光标一闪一闪。
 
 **这一次，连题目也留给你。**
