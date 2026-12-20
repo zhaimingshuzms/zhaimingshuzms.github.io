@@ -80,7 +80,9 @@ Codex 是 OpenAI 的编程智能体，能读文件、写代码、运行程序，
 - **macOS**　在 **系统设置 → 隐私与安全性** 里按需授权。屏幕录制让助手看见窗口，辅助功能让它操作。DSH 的自动电脑操作要求 macOS 14 或更高版本。
 - **Linux**　[ChatGPT 桌面预览版](https://learn.chatgpt.com/docs/linux/linux-app)支持本地项目和 Codex。写作时两款助手均未在 Linux 上提供桌面操作，可直接做[代码练习](#把重复的那一段留下)。
 
-在 Mac 版 ChatGPT 中，[Skydive](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-your-mac) 可以实时圈出该点的位置，授权后也能代为操作。写作时，个人用户需使用 macOS 26 或更高版本，并持有符合条件的 Pro 账号。
+[**Skydive**]{#skydive} 于 [2026 年 12 月 18 日登陆 Windows](https://openai.com/index/meet-skydive/)，正分批向符合条件的账号开放。按[官方系统要求](https://learn.chatgpt.com/docs/features/skydive)，Windows 11 和 Windows 10 版本 2004（内部版本 19041）及以上版本均可使用。Mac 需要 macOS 26 或更高版本。
+
+在 ChatGPT 桌面应用的侧边栏底部，点击头像旁的 [Skydive](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows)。你可以先让它指出“另存为”在哪里，授权后再请它打开对话框。
 
 ## 先操作一步，再核对结果 {#把同一件事交给它们两次}
 
