@@ -36,7 +36,9 @@ summary: "第一篇，我们请 AI 画一张图。这一次，请它帮忙搭好
 
 图里的 VPS 只负责转发连接。桌面占用本机内存，模型推理由云端完成。已有兼容的代理，就可以跳过租用 VPS 这一步。
 
-租用前先核对[支持地区名单](https://support.claude.com/zh-CN/articles/8461763)。截至 2026 年 12 月 20 日，中国大陆尚未列入其中。VPS 能改变请求的出口，Claude 的[使用条件](https://support.claude.com/zh-CN/articles/8325609)仍取决于你本人所在的地区。
+租用前，先查 [Claude 支持地区名单](https://support.claude.com/zh-CN/articles/8461763)。[注册 Claude](https://support.claude.com/zh-CN/articles/8287232) 时，你本人要在支持地区，验证用的手机号也要来自支持地区。截至 2026 年 12 月 20 日，中国大陆尚未列入名单。VPS 只能改变网络出口。
+
+> **再核对三处地区。** 如果你长期住在 Claude 支持的地区，建议让 **VPS 出口 IP 所在地**、**Outlook 所用 Microsoft 账户的[“国家或地区”](https://support.microsoft.com/zh-cn/accounts-billing/change-your-country-or-region-in-microsoft-store)** 和 **注册 Claude 的手机号归属地** 尽量与你的实际居住地一致。Claude 的公开注册说明没有要求这三项必须相同。
 
 1. **选购前**，核对服务条款是否允许预期用途，再看网络延迟、流量限制、续费价格和取消方式。
 2. **开通后**，在本机[生成 SSH 密钥对](https://man.openbsd.org/ssh-keygen.1)，只把公钥交给服务器。首次连接时，通过服务商控制台核对主机指纹。另开一个终端，确认普通用户可以用密钥登录。
