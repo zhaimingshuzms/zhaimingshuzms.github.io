@@ -61,8 +61,9 @@
         viewer.classList.remove("entering");
         const frame = document.createElement("iframe");
         const url = new URL("/embed/" + videoId, host);
+        const scripted = !!window.YT?.Player;
         url.search = new URLSearchParams({
-            autoplay: "1", enablejsapi: "1", playsinline: "1", rel: "0", origin: location.origin
+            autoplay: scripted ? "0" : "1", enablejsapi: "1", playsinline: "1", rel: "0", origin: location.origin
         });
         frame.title = viewer.getAttribute("aria-label");
         frame.referrerPolicy = "strict-origin-when-cross-origin";
@@ -70,11 +71,27 @@
         frame.allowFullscreen = true;
         frame.src = url.href;
         current.timeout = setTimeout(() => showLink(current), 18000);
-        frame.addEventListener("load", () => clearTimeout(current.timeout), {once:true});
+        if (!scripted) frame.addEventListener("load", () => clearTimeout(current.timeout), {once:true});
         screen.replaceChildren(frame);
         api.then(yt => {
             if (!yt || session !== current || !frame.isConnected) return;
             current.player = new yt.Player(frame, {events: {
+                onReady({target}) {
+                    if (session !== current) return;
+                    clearTimeout(current.timeout);
+                    // Start after the fade. The browser may have consumed the
+                    // original click when switching into fullscreen.
+                    const state = target.getPlayerState();
+                    if (state === yt.PlayerState.UNSTARTED || state === yt.PlayerState.CUED) {
+                        target.playVideo();
+                    }
+                },
+                onAutoplayBlocked({target}) {
+                    if (session !== current || current.retried) return;
+                    current.retried = true;
+                    target.mute();
+                    target.playVideo();
+                },
                 onError: () => showLink(current),
                 onStateChange({data}) {
                     if (session === current && data === yt.PlayerState.ENDED) close();
@@ -88,7 +105,9 @@
         const current = session = {};
         // Fullscreen requires the original click, before the fade or any await.
         if (document.fullscreenEnabled && !document.fullscreenElement) {
-            root.requestFullscreen().catch(() => { /* Use the viewport instead. */ });
+            root.requestFullscreen().catch(error => {
+                console.info("Using the browser viewport for the ending video.", error.message);
+            });
         }
         prepare();
         viewer.hidden = false;
