@@ -69,7 +69,6 @@
 <blockquote>
 <p><a href="https://github.com/jidouqie/goldcage"><strong>GoldCage（金丝笼）</strong></a> 的作者是 <a href="https://github.com/jidouqie"><strong>jidouqie</strong></a>，抖音和 B 站昵称「<strong>吉豆茄</strong>」。感谢作者公开源码和部署文档。<a href="https://www.bilibili.com/video/BV1cwmQzSEJ8/">在 B 站观看吉豆茄的演示（12 分 46 秒）</a>。</p>
 </blockquote>
-<p>在本机浏览器里打开 GoldCage 桌面，再点开桌面里的 Chrome。现在，屏幕上有了两个浏览器。</p>
 <p>还记得<a href="/blog/modern-ai-systems-plugins/#execution">上一篇</a>的那个问题吗？<strong>工具究竟在哪台电脑上执行？</strong></p>
 <h3 id="route">先分清两条线</h3>
 <p>这张<a href="/assets/blog/modern-ai-systems/goldcage-route.svg?v=2">系统链路图</a>采用 GoldCage 的<a href="https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md">双容器设计</a>。为了看清一条请求怎样离开本机，这里选用 SSH 隧道连接一台海外 VPS（虚拟专用服务器）。</p>
@@ -77,7 +76,7 @@
 <img src="/assets/blog/modern-ai-systems/goldcage-route.svg?v=2" loading="lazy" decoding="async" alt="虚线是本机的桌面交互。沿实线从右上角出发，跟着一条消息走到 Claude 服务。图中省略了返回路径。" />
 <figcaption aria-hidden="true">虚线是本机的桌面交互。沿实线从右上角出发，跟着一条消息走到 Claude 服务。图中省略了返回路径。</figcaption>
 </figure>
-<p><strong>看虚线。</strong> 你在外面的浏览器里敲字，按键传给本机的 <code>desktop</code> 容器，桌面画面再传回来。看起来像在远程操作一台电脑，其实这张桌面就运行在本机的 <a href="https://docs.docker.com/get-docker/">Docker</a> 里。</p>
+<p><strong>看虚线。</strong> 你在本机浏览器里敲字，按键传给本机的 <code>desktop</code> 容器，桌面画面再传回来。看起来像在远程操作一台电脑，其实这张桌面就运行在本机的 <a href="https://docs.docker.com/get-docker/">Docker</a> 里。</p>
 <p><strong>看实线。</strong> 点下发送，桌面里的 Claude 客户端或 Chrome 发出请求。<code>net</code> 容器里的 sing-box 网关把连接交给本机的 SOCKS5 代理端口，再由 OpenSSH 经加密隧道转到 VPS。VPS 将 HTTPS 流量转发给 Claude 服务。</p>
 <p>这也解释了为什么 SSH 隧道断开后，你还能在桌面上打字，却发不出消息。</p>
 <h3 id="vps">海外 VPS 需要准备什么？</h3>
@@ -86,40 +85,11 @@
 <ol type="1">
 <li><strong>选购前</strong>，核对服务条款是否允许预期用途，再看网络延迟、流量限制、续费价格和取消方式。</li>
 <li><strong>开通后</strong>，在本机<a href="https://man.openbsd.org/ssh-keygen.1">生成 SSH 密钥对</a>，只把公钥交给服务器。首次连接时，通过服务商控制台核对主机指纹。另开一个终端，确认普通用户可以用密钥登录。</li>
-<li><strong>建立连接时</strong>，可以用 OpenSSH 的 <a href="https://man.openbsd.org/ssh.1#D"><code>-D</code> 选项</a>在本机提供 SOCKS 代理。确认 GoldCage 的网关能访问这个端口。桌面入口和代理端口都无需向公网开放。</li>
 </ol>
-<h3 id="setup">把搭环境这件事交给已有的助手</h3>
-<p>从 <a href="https://github.com/jidouqie/goldcage">GoldCage 仓库</a> 下载源码，解压后用 <a href="/blog/modern-ai-systems-dsh/">DSH</a> 或 <a href="/blog/modern-ai-systems-codex/">Codex</a> 打开项目。请它先读 README 和启动脚本，结合你的电脑说明需要安装什么、哪些目录会共享，再帮你完成配置。密码和私钥留在自己手里。</p>
-<p>有个细节值得提前知道。上图画的是<strong>启动后的请求</strong>。第一次安装时还要构建镜像，这两步用的<a href="https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md">代理协议</a>不同。</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>什么时候</th>
-<th>要检查的配置</th>
-<th>使用的协议</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>构建镜像，下载软件</td>
-<td><code>.env</code> 里的 <code>PROXY_URL</code></td>
-<td>HTTP 代理</td>
-</tr>
-<tr class="even">
-<td>桌面已启动，应用要联网</td>
-<td><code>proxy/sing-box.json</code> 里的上游地址和端口</td>
-<td>SOCKS5 代理</td>
-</tr>
-</tbody>
-</table>
-<p><code>ssh -D</code> 提供的是 SOCKS 代理。只有代理软件同时支持 HTTP 和 SOCKS5 时，这两处才能共用一个端口。</p>
-<p>按<a href="https://github.com/jidouqie/goldcage#readme">项目说明</a>选择对应系统的启动脚本。macOS 用 <code>mac/start.command</code>，Windows 用 <code>windows\start.bat</code>。</p>
+<h3 id="setup">让 Agent 帮你搭好环境</h3>
+<p>把 <a href="https://github.com/jidouqie/goldcage">GoldCage 仓库链接</a>发给 <a href="/blog/modern-ai-systems-dsh/">DSH</a> 或 <a href="/blog/modern-ai-systems-codex/">Codex</a>，告诉它你用的操作系统和已有的网络条件。请它读项目说明，帮你完成安装和配置，再确认桌面能打开、里面的浏览器能上网。密码和私钥留在自己手里。</p>
 <h2 id="account">账号 · 从一封邮件到一条短信</h2>
+<p>注册时看不懂页面提示，可以隐去个人信息，把提示发给刚才帮你搭环境的 Agent，问问它这一步在验证什么、接下来该在哪个窗口操作。登录链接和验证码留给自己。</p>
 <p>如果已经有能长期使用的邮箱，可以直接跳到<a href="#email-login">用邮箱注册 Claude</a>。想为 Claude 单独开一个邮箱，可以用 Outlook。</p>
 <h3 id="outlook">注册一个 Outlook 邮箱</h3>
 <ol type="1">
