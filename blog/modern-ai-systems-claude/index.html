@@ -59,9 +59,9 @@
 <ul>
 <li><a href="#environment" id="toc-environment">环境 · 顺着一条消息看懂 GoldCage</a></li>
 <li><a href="#account" id="toc-account">账号 · 从一封邮件到一条短信</a></li>
-<li><a href="#warmup" id="toc-warmup">养号 · 先和她聊聊日常</a></li>
+<li><a href="#warmup" id="toc-warmup">养号 · 先用免费版两三天</a></li>
 <li><a href="#mobile-pro" id="toc-mobile-pro">移动端订阅 · 在手机或平板上开通 Pro</a></li>
-<li><a href="#usage" id="toc-usage">日常使用 · 用量限制与风控</a></li>
+<li><a href="#usage" id="toc-usage">日常使用 · 风控与 70% 经验法则</a></li>
 <li><a href="#page-seven" id="toc-page-seven">第七页之后</a></li>
 </ul>
 </nav>
@@ -139,8 +139,15 @@
 </tbody>
 </table>
 <p><strong>最大的风险在下一条短信。</strong> 临时号码到期后可能被重新分配。如果以后需要用原号验证，即使 Outlook 邮箱还在手里，也可能收不到验证码。<a href="https://support.claude.com/zh-CN/articles/8287232">Claude 目前不支持更换已验证的手机号</a>。因此，优先选择自己能长期保留的合格手机号。</p>
-<h2 id="warmup">养号 · 先和她聊聊日常</h2>
-<p>刚注册的头两三天，不妨先用免费版，想起来就和她聊几句日常。用着顺手、觉得额度不够了，再考虑订阅 Pro。</p>
+<h2 id="warmup">养号 · 先用免费版两三天</h2>
+<p>刚注册好免费账号，<strong>先别急着绑卡付费</strong>。参考《Claude 开通手册》的做法，先用免费版 <strong>2～3 天</strong>。</p>
+<ol type="1">
+<li><strong>登录网页版。</strong> 在 GoldCage 桌面里打开 Chrome，登录刚注册的 Claude 账号。这几天先在这里用，暂时不用接入 Claude Code。</li>
+<li><strong>设置记忆。</strong> 打开 <strong>设置 → 你的 Claude（Your Claude）</strong>，旧版界面在 <strong>设置 → 记忆（Memory）</strong>。确认<a href="https://support.claude.com/zh-CN/articles/11817273">记忆功能</a>已开启，告诉她几条你希望她记住的日常偏好。</li>
+<li><strong>每天聊几句。</strong> 连续两三天，有空就和她聊聊近况，聊完退出即可。</li>
+</ol>
+<p>这期间，页面可能会弹出升级邀请。等你确实需要更多额度时，建议<strong>先按月订阅 Pro</strong>，用一段时间再决定要不要升到 Max 或 Ultra。</p>
+<p><a href="https://support.claude.com/zh-CN/articles/8325609">官方订阅流程</a>没有规定等待期，看到升级邀请也不代表之后可以免去<a href="https://support.claude.com/zh-CN/articles/14328960">身份验证（KYC）</a>。</p>
 <h2 id="mobile-pro">移动端订阅 · 在手机或平板上开通 Pro</h2>
 <p><a href="/blog/modern-ai-systems-chatgpt/">第二篇</a>里，我们分清了两个账号。这次也一样。<strong>Apple 账户或 Google 账号负责付款，当前登录的 Claude 账号获得 Pro。</strong></p>
 <p>先在电脑上记下 Claude 账号的邮箱，再在手机或平板上沿用<a href="https://support.claude.com/zh-CN/articles/13189465">原来的登录方式</a>。打开侧栏，点底部的齿轮或头像，核对邮箱。如果你订过 Claude，先在<a href="https://claude.ai/settings/billing">网页账单</a>或当初付款的商店确认旧订阅是否还有效。</p>
@@ -155,9 +162,15 @@
 <li>打开 <a href="https://play.google.com/store/apps/details?id=com.anthropic.claude">Google Play 上的 Claude</a>。在设置里点 <strong>Upgrade → Pro</strong>，选择月付或年付，再点 <strong>Get Pro plan</strong>。如果直接看到 <strong>Claude Pro</strong> 卡片，从卡片进入即可，详见 <a href="https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android">Android 订阅说明</a>。</li>
 <li>在 Google Play 付款框核对扣款账号、付款方式、金额和续订周期。确认购买后，到 <strong>Google Play → 头像 → 付款和订阅 → 订阅</strong> <a href="https://support.google.com/googleplay/answer/7018481?hl=zh-Hans">查看 Claude 的续订日期</a>。</li>
 </ol>
-<h2 id="usage">日常使用 · 用量限制与风控</h2>
-<p>用 Pro 时，打开网页版的 <a href="https://claude.ai/settings/usage">设置 → 使用情况（Usage）</a>，就能看到<a href="https://support.claude.com/zh-CN/articles/11647753">五小时会话额度和每周额度</a>，以及各自的重置时间。网页版和 Claude Code 共用这份额度。</p>
-<p><strong>碰到限额，先保存进度，等额度重置再继续。</strong> 用脚本高频重试或试图<a href="https://www.anthropic.com/legal/consumer-terms">绕过用量限制</a>，可能触发 Claude 的<a href="https://support.claude.com/zh-CN/articles/8241253">风控措施</a>。</p>
+<h2 id="usage">日常使用 · 风控与 70% 经验法则</h2>
+<p><strong>除了网络出口，还要留意短时间内的用量。</strong> 如果新账号一上来就开通高档套餐、接入 Claude Code，几小时内把额度用满，之后又频繁触发限流，就可能被误判为批量调用。这是《Claude 开通手册》对风控风险的经验判断。</p>
+<p>打开网页版的 <a href="https://claude.ai/settings/usage">设置 → 使用情况（Usage）</a>。以 Pro 为例，网页版和 Claude Code 共用额度，重点看<a href="https://support.claude.com/zh-CN/articles/11647753">两项用量</a>。</p>
+<ul>
+<li><strong>当前会话（5 小时）</strong>　从本轮第一条消息开始计时，五小时后重置。</li>
+<li><strong>每周用量（7 天）</strong>　每周在账号指定的时间重置。会话额度恢复后，周用量仍会累计。</li>
+</ul>
+<p>手册给了一条简单的经验法则。<strong>任意一项用到 70% 左右，就先保存进度，休息一下或换别的工具。</strong> 跑耗时的 Claude Code 任务前，尤其值得先看一眼这两行。70% 是给后续工作留余量的建议，官方没有把它列为风控阈值。</p>
+<p>遇到限流（Rate Limit），按<a href="https://support.claude.com/zh-CN/articles/12466728">页面提示</a>等额度重置，别让脚本反复重试。<a href="https://www.anthropic.com/legal/consumer-terms">服务条款</a>明确禁止绕过限制，违规可能导致<a href="https://support.claude.com/zh-CN/articles/8241253">账号停用</a>。</p>
 <p>如果只想付月费，记得检查 <a href="https://support.claude.com/zh-CN/articles/12429409">Usage credits</a> 是否关闭。开启后，超出套餐的用量会另行计费。</p>
 <h2 id="page-seven">第七页之后</h2>
 <p>还记得<a href="/blog/modern-ai-systems-outline/">前言</a>里那张空着的第七页吗？正中间写着四个字。</p>
