@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="730" viewBox="0 0 920 730" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">GoldCage 的桌面操作和网络请求路径</title>
+<desc id="desc">本机浏览器用于操作本机 Docker 里的 GoldCage 桌面。Claude 客户端或 Chrome 发起请求，经过 net 容器内的 sing-box 网关、Windows 上的 OpenSSH SOCKS5 端口和 SSH 隧道，由海外 VPS 转发至 Claude 服务。实线表示请求方向，虚线表示本机桌面交互。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6 0 12 2 6Z" fill="#62e4d1"/></marker>
+  <marker id="ui" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6 0 12 2 6Z" fill="#a8c8ed"/></marker>
+  <style>
+    text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#eef5ff;font-weight:400}
+    .group{font-size:27px;font-weight:700;letter-spacing:.3px}
+    .title{font-size:30px;font-weight:700}
+    .sub{font-size:24px;fill:#bed0e7}
+    .link{font-size:24px;fill:#80e7d8;font-weight:600}
+    .control{fill:#b6cfea;font-size:23px}
+    .flow{stroke:#62e4d1;stroke-width:3.5;stroke-linecap:round;fill:none;marker-end:url(#arrow)}
+    .icon{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+<rect width="920" height="730" rx="18" fill="#0d1628"/>
+<rect x="12" y="12" width="896" height="490" rx="24" fill="#101f36" stroke="#385575" stroke-width="2"/>
+<g class="icon" color="#a1cafd" transform="translate(45 41)">
+  <rect x="0" y="0" width="37" height="25" rx="4"/><path d="M18.5 26v6m-10 0h20"/>
+</g>
+<text x="99" y="66" class="group" style="fill:#bdd7f9">本机 · Windows</text>
+<rect x="491" y="29" width="397" height="452" rx="19" fill="#0e2d38" stroke="#2c6a72" stroke-width="2"/>
+<text x="690" y="68" class="group" text-anchor="middle" style="fill:#8ce6da">GoldCage · Docker</text>
+
+<rect x="40" y="102" width="290" height="126" rx="15" fill="#192f4d" stroke="#41638b" stroke-width="2"/>
+<rect x="520" y="102" width="340" height="126" rx="15" fill="#144049" stroke="#419288" stroke-width="2"/>
+<rect x="520" y="328" width="340" height="126" rx="15" fill="#144049" stroke="#419288" stroke-width="2"/>
+<rect x="40" y="328" width="290" height="126" rx="15" fill="#192f4d" stroke="#41638b" stroke-width="2"/>
+<g text-anchor="middle">
+  <text x="185" y="156" class="title">本机浏览器</text>
+  <text x="185" y="197" class="sub">显示并操作桌面</text>
+  <text x="690" y="156" class="title">desktop 容器</text>
+  <text x="690" y="197" class="sub">Claude 客户端 / Chrome</text>
+  <text x="690" y="382" class="title">net 容器</text>
+  <text x="690" y="423" class="sub">sing-box 网络网关</text>
+  <text x="185" y="382" class="title">OpenSSH</text>
+  <text x="185" y="423" class="sub">本机代理端口</text>
+  <path d="M344 171H506" stroke="#a8c8ed" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round" fill="none" marker-start="url(#ui)" marker-end="url(#ui)"/>
+  <text x="425" y="148" class="control">桌面交互</text>
+  <path class="flow" d="M690 232V319"/>
+  <text x="712" y="285" class="link" text-anchor="start">发出请求</text>
+  <path class="flow" d="M514 398H340"/>
+  <text x="425" y="379" class="link">SOCKS5</text>
+</g>
+
+<path class="flow" d="M185 458V581"/>
+<rect x="214" y="512" width="126" height="44" rx="8" fill="#0d1628"/>
+<text x="209" y="545" class="link">SSH 隧道</text>
+<rect x="40" y="590" width="320" height="124" rx="16" fill="#1c2b41" stroke="#6485b1" stroke-width="2"/>
+<g class="icon" color="#b1ccf3" transform="translate(68 628)">
+  <rect x="0" y="0" width="47" height="20" rx="4"/><rect x="0" y="27" width="47" height="20" rx="4"/>
+  <path d="M10 10h2m-2 27h2M25 10h12M25 37h12"/>
+</g>
+<text x="143" y="642" class="title">海外 VPS</text>
+<text x="143" y="682" class="sub">转发连接</text>
+<path class="flow" d="M365 661H550"/>
+<text x="459" y="640" class="link" text-anchor="middle">HTTPS</text>
+<rect x="560" y="590" width="320" height="124" rx="16" fill="#302940" stroke="#977daa" stroke-width="2"/>
+<g class="icon" color="#d6bded" transform="translate(583 628)">
+  <path d="M16 43a13 13 0 0 1-3-26 17 17 0 0 1 33-2 14 14 0 0 1-1 28Z"/><path d="M29 34V18m-7 7 7-7 7 7"/>
+</g>
+<text x="667" y="642" class="title">Claude 服务</text>
+<text x="667" y="682" class="sub">处理模型请求</text>
+</svg>

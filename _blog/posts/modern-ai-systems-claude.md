@@ -5,93 +5,108 @@ slug: modern-ai-systems-claude
 project: modern-ai-systems
 epigraph: "最后一页，留给你来写。"
 tags: [Claude, GoldCage, Docker, VPS, SSH, Claude Pro]
-summary: "人到了支持地区，手机里还是那张 +86 的卡，能注册 Claude 吗？从中国大陆用户遇到的两道门槛出发，借吉豆茄的 GoldCage 理解运行环境，再看账号能否长期使用。"
+summary: "为什么连 Claude 免费版也有两道门槛？跟着系统链路图看懂吉豆茄的 GoldCage、本机与海外 VPS 各自做什么，再判断这个账号值不值得升级。"
 ---
 
 # 05 · Final Boss：Claude
 
-设想同一天，班级群里出现了两条消息。
+把这篇教程的目标从“订阅 Claude Pro”改成“用免费版问一句话”，能省掉哪些麻烦？
 
-> “刚到东京，已经连上机场 Wi-Fi 了。手机里只有一张国内的 +86 卡，能注册 Claude 吗？”
+[第二篇](/blog/modern-ai-systems-chatgpt/)里折腾过的礼品卡、账户余额和扣款，可以统统划掉。
 
-> “巧了，我刚落地上海。日本的手机号还在，刚才还收到了短信。我能注册吗？”
-
-**这两位同学，谁离用上 Claude 更近一步？**
-
-巧得很，两个人各自卡在了对方已经过了的那一关。
+可对身处中国大陆、手里只有 +86 手机号的读者来说，最先遇到的两道门槛，一道也没少。
 
 ## 中国大陆用户面对的两道门槛 {#access}
 
-在[第二篇](/blog/modern-ai-systems-chatgpt/)里，我们花了不少篇幅研究怎样把钱付出去。可对身处中国大陆、手里只有 +86 手机号的用户来说，Claude 的这层“围堵”在付款前就开始了。哪怕只想试试免费版，也会同时碰上两道门槛。
+要看清 Claude 的这层“围堵”，可以先翻开 Anthropic 的[支持地区名单](https://support.claude.com/zh-CN/articles/8461763)。截至 2026 年 12 月 20 日，中国大陆还没有列入其中。**这份名单要用两次。**
 
-截至 2026 年 12 月 20 日，Anthropic 的[支持地区名单](https://support.claude.com/zh-CN/articles/8461763)里有日本，没有中国大陆。翻开[注册验证说明](https://support.claude.com/zh-CN/articles/8287232)，你会发现，这份名单要用两次。
+第一次，看**人在哪里**。Anthropic 要求使用者本人身处支持地区，[免费版和 Pro 都有这一要求](https://support.claude.com/zh-CN/articles/8325609)。浏览器能打开网站，只能说明网络连得上。
 
-第一次，看**人在哪里**。Claude 要求用户本人身处支持地区。[免费版和 Pro 都有这一要求](https://support.claude.com/zh-CN/articles/8325609)。飞回上海的同学仍能收到日本号码的短信，变的是他的所在地。
+第二次，看**号码来自哪里**。创建账号还要用支持地区的合格手机号[接收短信验证码](https://support.claude.com/zh-CN/articles/8287232)。换个网络，手机号码的归属地也不会跟着变。
 
-第二次，看**号码来自哪里**。新账号需要用支持地区的合格手机号接收验证码。飞到东京的同学换了网络，手机卡的归属地却没有跟着飞机一起移动。
+于是，“怎样用上 Claude”就拆成了两个可以分别研究的问题。
 
-把两条消息拼在一起，就能看出为什么“换个网络”和“找个号码”都只说了一半。要把 Claude 用起来、再用下去，可以把需求拆成两项。
+- **弄清运行环境。** 客户端在哪台电脑上运行？请求从哪里发出？一旦连不上，怎样找出是哪一段出了问题？
+- **长期使用同一个账号。** 邮箱和手机号分别用来做什么？如果半年后还需要原来的号码，谁能收到下一条短信？
 
-- **搭一套便于排查问题的运行环境。** 先确认所在地是否受支持，再弄清客户端在哪里运行、请求从哪里发出。连接失败时，怎样找到出错的那一步？
-- **注册一个自己能长期使用的账号。** 怎样完成邮箱登录与手机验证？几个月后，如果再需要这个号码，谁能收到短信？
+即使眼下无法注册，也可以用手头的 AI 读懂下面的配置，完成文末的开放题。
 
-这两个问题可以分别研究。即使眼下无法注册，你也可以用手头的助手读配置、查资料，完成文末的开放题。
+## 环境 · 顺着一条消息看懂 GoldCage {#environment}
 
-## 环境 · 桌面在哪里，网络请求从哪里发出？ {#environment}
+> [**GoldCage（金丝笼）**](https://github.com/jidouqie/goldcage) 的作者是 [**jidouqie**](https://github.com/jidouqie)，抖音和 B 站昵称「**吉豆茄**」。感谢作者公开源码和部署文档。[在 B 站观看吉豆茄的演示（12 分 46 秒）](https://www.bilibili.com/video/BV1cwmQzSEJ8/)。
 
-> [**GoldCage（金丝笼）**](https://github.com/jidouqie/goldcage) 的作者是 [**jidouqie**](https://github.com/jidouqie)，抖音昵称「**吉豆茄**」。感谢吉豆茄公开项目源码和部署文档。
+在 Windows 的浏览器里打开 GoldCage 桌面，再点开桌面里的 Chrome。现在，屏幕上有了两个浏览器。
 
-下面借 GoldCage 的双容器设计来讲解这套桌面，网络连接则以 VPS 和 SSH 隧道为例。
-
-打开电脑上的浏览器，进入 GoldCage 的桌面，再点开里面的 Chrome。现在，你眼前有了两个浏览器。
-
-有时，外面的浏览器能打开网页，里面的却不行。它们明明就在同一块屏幕上，怎么会一个有网，一个没网？
+假如外面的浏览器能上网，里面的却打不开网页，你会先查哪一个？
 
 回到[上一篇](/blog/modern-ai-systems-plugins/#execution)的那个问题。**工具究竟在哪台电脑上执行？**
 
-以 Windows 为例。外面的浏览器运行在 Windows 上。里面那张 Linux 桌面由 GoldCage 用 [Docker](https://docs.docker.com/desktop/setup/install/windows-install/) 运行在本机。打开项目里的 `compose.yaml`，可以找到两个各有分工的容器。
+### 先分清两条线 {#route}
 
-| 组件 | 在哪里运行 | 负责什么 |
-| --- | --- | --- |
-| `desktop` 容器 | 本机 | 运行 Linux 桌面、Chrome 和 Claude 客户端 |
-| `net` 容器 | 本机 | 把桌面的网络请求交给配置好的代理 |
-| VPS（虚拟专用服务器） | 远端 | 在这个例子中，接收经 SSH 隧道转发的请求，连接目标网站 |
+这张[系统链路图](/assets/blog/modern-ai-systems/goldcage-route.svg)采用 GoldCage 的[双容器设计](https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md)。为了看清一条请求怎样离开本机，这里选用 SSH 隧道连接一台海外 VPS（虚拟专用服务器）。
 
-这里选用 OpenSSH 的[动态端口转发](https://man.openbsd.org/ssh.1#D)。Windows 上的 SSH 客户端连接 VPS，在本机提供一个 SOCKS 代理端口。GoldCage 里的浏览器通过这条隧道访问网站，外面的浏览器仍可以沿用原来的网络设置。
+![虚线是本机的桌面交互。沿实线从右上角出发，跟着一条消息走到 Claude 服务。图中省略了返回路径。](/assets/blog/modern-ai-systems/goldcage-route.svg){loading=lazy decoding=async}
 
-于是，SSH 隧道一断，外面的浏览器还能上网，里面那张桌面也还能打字、保存文件，唯独里面的浏览器打不开新网页了。
+**看虚线。** 你在外面的浏览器里敲字，按键传给本机的 `desktop` 容器，桌面画面再传回来。看起来像在远程操作一台电脑，其实这张桌面就运行在本机的 [Docker](https://docs.docker.com/desktop/setup/install/windows-install/) 里。
 
-回想班级群里的两位同学。**请求的出口、使用者的所在地、手机号码的归属地，是三个可以各自变化的条件。** 租用 VPS 能改变请求的出口，另外两项仍要分别核对。
+**看实线。** 点下发送，桌面里的 Claude 客户端或 Chrome 发出请求。`net` 容器里的 sing-box 网关把连接交给本机的 SOCKS5 代理端口，再由 OpenSSH 经加密隧道转到 VPS。VPS 将 HTTPS 流量转发给 Claude 服务。
+
+如果隧道断了，你可能仍能在那张桌面上打字、保存文件，却发不出消息。**虚线还通着，实线中断了。** 外面的浏览器仍走原来的网络，所以能照常打开网页。
+
+### 海外 VPS 怎么选，拿到手先做什么？ {#vps}
+
+沿图往回看，这台 VPS 只负责转发连接。桌面占用本机的内存，模型推理由云端完成。如果已有兼容的代理，可以跳过租用 VPS 这一步。
+
+1. **选购。** 可以从 [TmhHost](https://www.tmhhost.com/) 等服务商的海外 VPS 列表看起。先核对服务条款是否允许预期用途，再看机房到本地的延迟、月流量、超额费用和续费价。初次试用可选按月计费的 Linux 实例，确认有 SSH 登录方式和网页控制台。
+2. **登录。** 以 Ubuntu 为例。在 Windows 上[生成 SSH 密钥对](https://learn.microsoft.com/zh-cn/windows-server/administration/openssh/openssh_keymanagement)，只把公钥交给服务器。首次连接时通过服务商控制台核对主机指纹，按 [Ubuntu 的 OpenSSH 文档](https://ubuntu.com/server/docs/how-to/security/openssh-server/)配置普通用户的公钥登录。另开一个终端验证登录。
+3. **连接。** OpenSSH 的 [`-D` 选项](https://man.openbsd.org/ssh.1#D)能在本机提供 SOCKS 代理。确认 GoldCage 的网关能访问这个端口。图里的桌面入口和代理端口都留在本机，无需对公网开放。
+
+VPS 能改变请求的出口，不能改变使用者的实际所在地。至于配置是否成功，登录 VPS、构建镜像、在桌面里打开网页，这三步要分开验证。
 
 ### 把搭环境这件事交给已有的助手 {#setup}
 
-先请助手读一遍安装说明。从 [GoldCage 仓库](https://github.com/jidouqie/goldcage) 下载源码，解压到单独的文件夹，用 [DSH](/blog/modern-ai-systems-dsh/) 或 [Codex](/blog/modern-ai-systems-codex/) 打开它。
+从 [GoldCage 仓库](https://github.com/jidouqie/goldcage) 下载源码，解压到单独的文件夹，用 [DSH](/blog/modern-ai-systems-dsh/) 或 [Codex](/blog/modern-ai-systems-codex/) 打开它。先请助手读项目。
 
-> 我用 Windows，想弄清 GoldCage 怎样启动。请先读 README、`compose.yaml` 和 Windows 启动脚本，告诉我需要安装什么、哪些目录会和本机共享、浏览器最后打开的地址从哪里来。每项都指出依据。先别运行脚本，也别读取我的私钥或 `.env`。
+> 请读 README、`compose.yaml` 和 Windows 启动脚本。找出 desktop、net 和本机代理分别在哪里配置。哪些目录会与本机共享？第一次安装需要下载哪些东西？标出依据，先别运行脚本，也不要读取私钥或 `.env`。
 
-读完它找到的配置，再说清楚手头的条件。假设你已经可以通过 SSH 登录一台 VPS，打算将 GoldCage 装在 Windows 上，就可以这样继续。
+读到[作者写的代理协议说明](https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md)时停一下。上图画的是**启动后的请求**。第一次安装时还要构建镜像，两者用的代理协议不同。
 
-> 请把搭建过程分成三步。先检查本机的 Docker，再确认 SSH 隧道能转发请求，最后启动 GoldCage。每一步请注明在哪台电脑上操作、怎样单独验证，出错时先停在哪一步。先给方案，密钥、密码和验证码由我自己处理。
+| 什么时候 | 要检查的配置 | 使用的协议 |
+| --- | --- | --- |
+| 构建镜像，下载软件 | `.env` 里的 `PROXY_URL` | HTTP 代理 |
+| 桌面已启动，应用要联网 | `proxy/sing-box.json` 里的上游地址和端口 | SOCKS5 代理 |
 
-留意一个细节。Windows 和容器里的程序都可以用 `127.0.0.1` 表示“我自己”，但它们说的“我”不同。如果助手让你把同一个地址照抄两遍，可以请它对照 [Docker 的网络说明](https://docs.docker.com/desktop/features/networking/networking-how-tos/)，解释项目配置中 `host.docker.internal` 指向谁。
+单独用 `ssh -D` 开出的端口提供 SOCKS 服务。把这个端口再填进 HTTP 代理栏，下载就可能失败。若使用同一个端口，先确认代理软件明确支持这两种协议。
 
-如果你已经启动了 GoldCage，可以在项目目录打开 PowerShell，运行下面这条[查看容器状态的命令](https://docs.docker.com/reference/cli/docker/compose/ps/)。
+真正动手前，先让助手列出每一步操作在哪台机器上执行、成功后能看到什么。地址填到一半拿不准，可以接着问。
+
+> Windows 和容器里的程序都用 `127.0.0.1` 表示“我自己”。它们说的“我”是同一个吗？请对照 [Docker 的网络说明](https://docs.docker.com/desktop/features/networking/networking-how-tos/) 解释 `host.docker.internal` 指向谁，再给出分步检查方法。只用公开网页测试，不要把端口暴露到公网。
+
+按照项目的 [Windows 启动说明](https://github.com/jidouqie/goldcage#readme)完成配置并启动桌面。需要排查时，先别急着重装。
+
+### 打不开时，先查哪一段？ {#diagnosis}
+
+在项目目录打开 PowerShell，用下面这条[命令](https://docs.docker.com/reference/cli/docker/compose/ps/)查看两个容器的状态。
 
 ```powershell
 docker compose ps -a
 ```
 
-在 `SERVICE` 一栏找到 `desktop` 和 `net`，看看它们各自的 `STATUS`。再用[项目说明](https://github.com/jidouqie/goldcage#readme)里的入口打开桌面，试着用里面的浏览器访问一个公开网页。
+先在 `SERVICE` 栏找到 `desktop` 和 `net`，再看各自的 `STATUS`。两个容器都在运行，才继续沿图检查。
 
-这几步能帮你把一句含糊的“Claude 打不开”说清楚。比如，**两个容器都在运行，桌面也能打开，但桌面里的浏览器连 Docker 的文档都打不开。** 这时就有理由先查网络连接和 SSH 隧道，账号可以暂时放到一边。
+- **桌面能打开，里面的网页却都打不开。** 先查本机代理和 SSH 隧道。恢复后，可以分别在内外两个浏览器打开 [Net.Coffee](https://ip.net.coffee/claude/)，对照出口 IP、网络归属和 DNS 检测结果，看看是否符合图里的预期。
+- **想知道网页能读到哪些环境信息。** 用 [Claude Check](https://claudecheck.top/) 对照两个浏览器显示的时区、语言和字体。试着判断，哪些信息跟着浏览器变，哪些跟着网络出口变。
+- **其他网页正常，只有 Claude 不响应。** 先看 [Claude 官方服务状态](https://status.claude.com/)，再根据页面提示检查账号和服务资格。
+
+前两个网站是第三方检测工具。测试时，网页可以读取部分网络和浏览器信息。无需提供账号、验证码或密钥。分数是网站自己的估算，无法替 Anthropic 判断一个账号能否长期使用。
 
 ## 账号 · 第一条短信和下一条短信 {#account}
 
-再看飞到东京的那位同学。假设他手里有一个长期使用的 Outlook 邮箱。输入邮箱，打开 Claude 发来的登录链接，系统接着要求他填写手机号。
+回到注册页面。以 Outlook 为例，输入邮箱，打开 Claude 发来的登录链接，随后还要填写手机号。
 
 邮件已经收到了，怎么还要再收一条短信？
 
-打开邮件里的链接，可以证明他能使用这个邮箱。输入短信验证码，才证明他在那一刻能使用这个号码。换个邮箱，仍然得回答第二个问题。
+邮件里的链接用来确认你能访问这个邮箱。短信验证码则确认你在那一刻能使用这个手机号。
 
 注意“在那一刻”这几个字。假如保留自己的 Outlook 邮箱，只在接码平台临时租用一个号码，能把账号一直用下去吗？
 
@@ -102,7 +117,7 @@ docker compose ps -a
 
 **Claude 目前不支持更换已经验证的手机号。** [官方说明](https://support.claude.com/zh-CN/articles/8287232)建议用自己能长期访问的号码，并明确排除了 VoIP、Google Voice 等类型。
 
-如果你手里没有能稳定使用的美国手机号，先别急着租一个美国号码。美国只是支持地区之一。开头那位同学若在日本长期生活，就可以优先考虑自己能一直使用的合格日本手机号。
+没有稳定的美国手机号，是否只能临时租一个？先看清官方条件。美国只是支持地区之一。真正值得在意的是，这个号码是否符合要求，以及你能把它留在自己手里多久。
 
 换一台电脑，可以请助手照着配置重新搭建环境。换一个手机号，目前却没法把旧账号的绑定也换过去。这个区别值得在第一次付费以前想清楚。
 
@@ -112,7 +127,7 @@ docker compose ps -a
 
 在 Claude 免费版里新开一段对话，或者直接请 DSH 来做。
 
-> 一位学生在日本读书，使用自己的 Outlook 邮箱和能长期保留的日本手机号注册了 Claude 免费版。他准备订阅 Pro。请按优先级列出付款前最值得确认的三个问题，每个问题附一个验证办法。
+> 假设一个 Claude 免费账号符合所在地要求，登录邮箱由本人管理，验证手机号也能长期保留。现在准备订阅 Pro。请按优先级列出付款前最值得确认的三个问题，每个问题附一个验证办法。
 
 等它答完，再发第二句。
 
@@ -129,8 +144,8 @@ docker compose ps -a
 桌上放着第二篇里的那台 iPad，Apple 账户余额刚好为零。你准备充值了。动手之前，试着给未来的自己写一页说明。
 
 1. **我有资格订阅吗？** 把自己的实际所在地、手机号和账号情况与[订阅条件](https://support.claude.com/zh-CN/articles/8325609)逐项核对。哪一项会让你在买卡之前停下来？
-2. **钱会付给谁？** 对照网页端和 [iOS 内购](https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios)。第二篇里有哪些经验可以沿用？哪一步还需要在自己的设备上核实？
-3. **怎样知道钱花对了？** 如果收到扣款通知，GoldCage 里的 Claude 却仍然显示 Free，你会先核对哪两个账号？去哪里找[收据、续费和取消订阅的入口](https://support.claude.com/zh-CN/articles/8325618)？
+2. **钱会付给谁？** 对照网页端、[App Store](https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios) 和 [Google Play](https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android) 三种订阅渠道。第二篇里有哪些经验可以沿用？哪一步还需要在自己的设备上核实？
+3. **怎样知道钱花对了？** 收到了扣款通知，GoldCage 里的 Claude 却仍然显示 Free。先别重复购买。该如何核对商店订单和 Claude 的登录邮箱？去哪里找[收据、续费和取消订阅的入口](https://support.claude.com/zh-CN/articles/8325618)？
 
 还有一道加分题。如果你真正想用的是 [Claude Code](https://support.claude.com/zh-CN/articles/11145838)，怎样确认终端里的一次请求用的是订阅额度，还是另行计费的 API？
 
@@ -156,8 +171,6 @@ $$
 
 [第一篇](/blog/modern-ai-systems-dsh/)，我们请 DSH 画图。到了这一篇，你已经可以请它读安装说明，帮你把另一个助手装进电脑里。
 
-这时，班级群里又跳出一条消息。
-
-> “那怎样订阅 Claude Pro 呢？”
+至于最后一题，怎样订阅 Claude Pro？
 
 **你现在可以把这道题发给 Claude 了。**
