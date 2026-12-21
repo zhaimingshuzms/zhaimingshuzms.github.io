@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-multiplication",
+          "title": "序数乘法的递归定义与良序乘积",
+          "url": "/blog/ordinal-multiplication/",
+          "date": "2026-12-21"
+        },
+        {
           "slug": "ordinal-addition-congruence",
           "title": "Side Quest 03：序数加法的同余关系——从有限尾项到商结构",
           "url": "/blog/ordinal-addition-congruence/",

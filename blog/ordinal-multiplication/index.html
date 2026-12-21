@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="从 Side Quest 03 中给各段编号的映射 D 出发，用超限递归定义序数乘法，证明它描述了良序的逐块排列。比较 2·ω 与 ω·2，再将有限尾项分解写成 γ = ω·ξ + n。">
+    <title>序数乘法的递归定义与良序乘积 · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body>
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="回到首页">
+            <span class="brand-mark">MZ</span>
+            <span class="brand-name">Mingshu Zhai</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">Home</a>
+            <a href="/about/">About Me</a>
+            <a class="active" href="/blog/" aria-current="location">Blog</a>
+            <a href="/vision/">Vision</a>
+            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+        </nav>
+    </header>
+    <main class="blog-main">
+<a class="back-link" href="/blog/projects/cardinal-arithmetic/">← 基数算术的抽象代数结构与公理化研究</a>
+<article>
+    <header class="post-heading">
+        <h1>序数乘法的递归定义与良序乘积</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-21">2026-12-21</time>
+<span>集合论 · 序数乘法 · 良序乘积 · 超限递归 · 有限尾项 · 基数算术</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <details class="post-toc">
+<summary>文章目录</summary>
+<nav aria-label="文章目录">
+<ul>
+<li><a href="#前置结论" id="toc-前置结论">0. 前置结论</a></li>
+<li><a href="#从一个尚未命名的运算出发" id="toc-从一个尚未命名的运算出发">1. 从一个尚未命名的运算出发</a></li>
+<li><a href="#序数乘法的递归定义" id="toc-序数乘法的递归定义">2. 序数乘法的递归定义</a></li>
+<li><a href="#序数乘法与良序乘积" id="toc-序数乘法与良序乘积">3. 序数乘法与良序乘积</a></li>
+<li><a href="#为什么两种构造完全等价" id="toc-为什么两种构造完全等价">4. 为什么两种构造完全等价？</a></li>
+<li><a href="#第一次超限乘法计算" id="toc-第一次超限乘法计算">5. 第一次超限乘法计算</a></li>
+<li><a href="#回到-side-quest-03-的有限尾项分解" id="toc-回到-side-quest-03-的有限尾项分解">6. 回到 Side Quest 03 的有限尾项分解</a></li>
+<li><a href="#总结与后续问题" id="toc-总结与后续问题">7. 总结与后续问题</a></li>
+</ul>
+</nav>
+</details>
+<p><em>基数算术的抽象代数结构与公理化研究 · 基础笔记 06</em></p>
+<h2 id="前置结论">0. 前置结论</h2>
+<ul>
+<li><a href="/blog/ordinal-numbers-foundations/#从任意良序集合回归标准序数">基础笔记 01</a>建立了序数的集合论定义与良序表示定理。</li>
+<li><a href="/blog/ordinal-limit-structure/#序数上确界与集合并集">基础笔记 02</a>建立了序数的极限结构与上确界公式。</li>
+<li><a href="/blog/ordinal-transfinite-recursion/#超限递归定理及证明">基础笔记 03</a>证明了超限归纳原理与超限递归定理。</li>
+<li><a href="/blog/ordinal-addition/">基础笔记 04</a> 和<a href="/blog/ordinal-addition-laws/">基础笔记 05</a>定义了序数加法，证明了结合律，并给出了交换律与右消去律的反例。</li>
+<li><a href="/blog/ordinal-order-sum/">Side Quest 02</a> 证明了序数加法具有良序拼接的解释。</li>
+<li><a href="/blog/ordinal-addition-congruence/">Side Quest 03</a> 研究了序数的有限尾项分解与加法同余关系。</li>
+</ul>
+<p>沿用前文的记号，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math> 表示自然数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mi>n</mi><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline m,\underline n</annotation></semantics></math> 表示对应的有限序数。本文将序数加法 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>+</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">+_{\mathrm{ord}}</annotation></semantics></math> 简写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>+</mo><annotation encoding="application/x-tex">+</annotation></semantics></math>，序数之间的比较关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>&lt;</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">&lt;_{\mathrm{ord}}</annotation></semantics></math> 简写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>&lt;</mo><annotation encoding="application/x-tex">&lt;</annotation></semantics></math>。即将定义的序数乘法记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>⋅</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\cdot_{\mathrm{ord}}</annotation></semantics></math>，在不会产生歧义时简写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⋅</mo><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>。</p>
+<h2 id="从一个尚未命名的运算出发">1. 从一个尚未命名的运算出发</h2>
+<h3 id="回顾商结构中的编号">1.1 回顾商结构中的编号</h3>
+<p>在 <a href="/blog/ordinal-addition-congruence/#压缩一次以后还有多少个位置">Side Quest 03 第六节</a>中，我们给每一段编了一个号。先回忆一下，那里的一段究竟包含哪些点？</p>
+<p>我们当时研究了如下等价关系。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∼</mo><mi>β</mi><mo>⇔</mo><mi>α</mi><mo>+</mo><mi>ω</mi><mo>=</mo><mi>β</mi><mo>+</mo><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha\sim\beta
+\iff
+\alpha+\omega=\beta+\omega.
+</annotation></semantics></math></p>
+<p>由有限尾项分解定理，任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 均可以唯一地表示为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>λ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\alpha=\lambda+\underline n,
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 是零序数或非零极限序数。上述等价关系恰好忽略了序数的有限尾项。例如，最开始的几个等价类分别是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">[</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">[</mo><mi>ω</mi><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo>,</mo><mi>ω</mi><mo>+</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>ω</mi><mo>+</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">[</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>,</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>+</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+[\underline0]
+&amp;=\{\underline0,\underline1,\underline2,\ldots\},\\
+[\omega]
+&amp;=\{\omega,\omega+\underline1,\omega+\underline2,\ldots\},\\
+[\omega+\omega]
+&amp;=\{\omega+\omega,\omega+\omega+\underline1,\ldots\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>每个等价类自身都具有相同的序型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。如果将每个等价类压缩成一个点，就可以对这些点重新编号。反过来，如果将重新编号后的每个点展开为一整份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，就可以恢复原来的良序结构。</p>
+<p>为此，我们定义了映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>。对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>，按照 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 的顺序依次排列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，记所得良序的序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\xi)</annotation></semantics></math>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>段的编号 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></th>
+<th>段的起点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\xi)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>1</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega+\omega</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega+\omega+\omega</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋮</mi><annotation encoding="application/x-tex">\vdots</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋮</mi><annotation encoding="application/x-tex">\vdots</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+<td>可数无穷份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 依次拼接所得的序型</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(\omega)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">D(\omega)+\omega</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>编号从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math> 开始。比如，编号为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math> 的那一段前面已经排好了两份完整的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，所以它的起点是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega+\omega</annotation></semantics></math>。</p>
+<p>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\underline1)</annotation></semantics></math> 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\underline2)</annotation></semantics></math>，我们增加了一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\underline2)</annotation></semantics></math> 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\underline3)</annotation></semantics></math>，我们又增加了一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。更一般地，对任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>，都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(S(\xi))=D(\xi)+\omega.
+</annotation></semantics></math></p>
+<p>这与我们在自然数中理解乘法的方式非常相似。</p>
+<h3 id="如果每一段的长度可以任意指定呢">1.2 如果每一段的长度可以任意指定呢？</h3>
+<p>考虑自然数乘法</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+3\times4=3+3+3+3.
+</annotation></semantics></math></p>
+<p>这里有两个不同的参数。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> 决定了每一份中包含多少个元素，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> 决定了这样的份数。</p>
+<p>对于之前的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\xi)</annotation></semantics></math>，我们同样可以辨认出这两个参数。</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 决定了每一段的序型。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 决定了这些段的排列方式。</li>
+</ul>
+<p>那么，是否有必要要求每一段的序型都是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 呢？如果将它替换为任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，我们就希望得到一个新的二元运算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\cdot\beta</annotation></semantics></math>，使其具有如下含义。</p>
+<blockquote>
+<p>按照序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 的顺序，依次排列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 份序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的良序，取所得良序的标准序型。</p>
+</blockquote>
+<p>原来的映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 就应当满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\xi)=\omega\cdot\xi.}
+</annotation></semantics></math></p>
+<p>接下来的任务是严格定义这一运算，并证明它确实具有上述含义。</p>
+<h2 id="序数乘法的递归定义">2. 序数乘法的递归定义</h2>
+<h3 id="从后继运算到加法再到乘法">2.1 从后继运算到加法，再到乘法</h3>
+<p>回顾序数加法的递归定义。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>+</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>+</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>+</mo><mi>λ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>sup</mo><mrow><mi>γ</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>+</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\alpha+\underline0&amp;=\alpha,\\
+\alpha+S(\beta)&amp;=S(\alpha+\beta),\\
+\alpha+\lambda&amp;=\sup_{\gamma&lt;\lambda}(\alpha+\gamma).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 为非零极限序数。固定左参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 后，序数加法可以理解为从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 出发，反复施加后继运算，并在极限阶段取上确界。</p>
+<p>现在，我们已经拥有了加法这一新的运算。于是可以考虑将每一步所执行的后继运算，替换成加上一个固定的序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>递归阶段</th>
+<th>加法</th>
+<th>乘法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>初始值</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>后继阶段</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto S(x)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x\mapsto x+\alpha</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>极限阶段</td>
+<td>取此前所有值的上确界</td>
+<td>取此前所有值的上确界</td>
+</tr>
+</tbody>
+</table>
+<p>为什么乘法从零出发？右参数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math> 时，我们一份也没有排。记排好 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 份之后的结果为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_\alpha(\beta)</annotation></semantics></math>，那么前几个阶段的结果依次为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>+</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>+</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+M_\alpha(\underline0)&amp;=\underline0,\\
+M_\alpha(\underline1)&amp;=\alpha,\\
+M_\alpha(\underline2)&amp;=\alpha+\alpha,\\
+M_\alpha(\underline3)&amp;=(\alpha+\alpha)+\alpha.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>到了第一个非零极限阶段 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，我们规定</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>sup</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_\alpha(\omega)
+=\sup_{n\in\mathbb N}M_\alpha(\underline n).
+</annotation></semantics></math></p>
+<h3 id="利用超限递归定理进行定义">2.2 利用超限递归定理进行定义</h3>
+<p><strong>定义 19（序数乘法）。</strong> 固定任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>。对于任意序数值历史函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>，记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta=\operatorname{dom}(g)</annotation></semantics></math>，定义递归规则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ψ</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>θ</mi><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>θ</mi><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>θ</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 为非零极限序数</mtext></mrow><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+\Psi_\alpha(g)=
+\begin{cases}
+\underline0, &amp;\theta=\underline0,\\[2mm]
+g(\gamma)+\alpha, &amp;\theta=S(\gamma),\\[2mm]
+\displaystyle\bigcup\operatorname{ran}(g),
+&amp;\theta\text{ 为非零极限序数}.
+\end{cases}
+</annotation></semantics></math></p>
+<p>下面验证该规则满足超限递归定理的要求。</p>
+<p><strong>第一，规则具有确定性。</strong> 根据序数三分类定理，定义域 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 恰好属于零序数、后继序数与非零极限序数三种情况之一。</p>
+<p><strong>第二，规则在每种情况下都有定义。</strong> 当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta=S(\gamma)</annotation></semantics></math> 时，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>dom</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\gamma\in S(\gamma)=\operatorname{dom}(g),
+</annotation></semantics></math></p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\gamma)</annotation></semantics></math> 有定义。由于序数加法已经建立，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">g(\gamma)+\alpha</annotation></semantics></math> 同样有定义。</p>
+<p><strong>第三，规则的结果仍然是序数。</strong> 前两种情况分别得到零序数与两个序数之和。在极限情况下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 为序数值集合函数，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{ran}(g)</annotation></semantics></math> 是由序数组成的集合。根据序数并集定理，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⋃</mo><mo>ran</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\bigcup\operatorname{ran}(g)</annotation></semantics></math> 仍为序数。</p>
+<p>因此，由<a href="/blog/ordinal-transfinite-recursion/#超限递归定理及证明">基础笔记 03 的定理 16</a>，存在唯一的序数值类函数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mo>:</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M_\alpha:\mathrm{Ord}\longrightarrow\mathrm{Ord},
+</annotation></semantics></math></p>
+<p>使得对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>，都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Ψ</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>α</mi></msub><mo>↾</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_\alpha(\beta)=\Psi_\alpha(M_\alpha\restriction\beta).
+</annotation></semantics></math></p>
+<p>这里传入的历史函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mo>↾</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">M_\alpha\restriction\beta</annotation></semantics></math> 记录了所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\gamma&lt;\beta</annotation></semantics></math> 处的值，还不包含正要求出的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_\alpha(\beta)</annotation></semantics></math>。正式定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>α</mi><msub><mo>⋅</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>β</mi><mo>:=</mo><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\alpha\cdot_{\mathrm{ord}}\beta:=M_\alpha(\beta).}
+</annotation></semantics></math></p>
+<p>将其展开，得到序数乘法的三条递归规则。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>+</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><mi>λ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>sup</mo><mrow><mi>γ</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>⋅</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable></menclose><annotation encoding="application/x-tex">
+\boxed{
+\begin{aligned}
+\alpha\cdot\underline0&amp;=\underline0,\\[2mm]
+\alpha\cdot S(\beta)&amp;=\alpha\cdot\beta+\alpha,\\[2mm]
+\alpha\cdot\lambda&amp;=\sup_{\gamma&lt;\lambda}(\alpha\cdot\gamma).
+\end{aligned}
+}
+</annotation></semantics></math></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 为任意非零极限序数。注意，和序数加法一样，我们仍然对<strong>右参数进行递归</strong>。第 5 节将看到交换两个参数会产生什么影响。</p>
+<h3 id="与自然数乘法的相容性">2.3 与自然数乘法的相容性</h3>
+<p><strong>定理 18（有限乘法相容性）。</strong> 对于任意自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mi>m</mi><mo accent="true">_</mo></munder><msub><mo>⋅</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>=</mo><munder><mrow><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>n</mi></mrow><mo accent="true">_</mo></munder><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\underline m\cdot_{\mathrm{ord}}\underline n
+=\underline{m\times_{\mathrm{nat}}n}.}
+</annotation></semantics></math></p>
+<p><strong>证明。</strong> 固定自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 进行数学归纳。</p>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math> 时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>⋅</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>=</mo><munder><mrow><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mn>0</mn></mrow><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline m\cdot\underline0
+=\underline0
+=\underline{m\times_{\mathrm{nat}}0}.
+</annotation></semantics></math></p>
+<p>假设对于某个自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>⋅</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>=</mo><munder><mrow><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>n</mi></mrow><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline m\cdot\underline n=\underline{m\times_{\mathrm{nat}}n}</annotation></semantics></math>。那么由序数乘法的后继规则与<a href="/blog/ordinal-addition/#第一次计算以及支线留下的等式">有限序数加法的相容性</a>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>⋅</mo><munder><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>⋅</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>⋅</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>+</mo><munder><mi>m</mi><mo accent="true">_</mo></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mrow><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>n</mi></mrow><mo accent="true">_</mo></munder><mo>+</mo><munder><mi>m</mi><mo accent="true">_</mo></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>+</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>m</mi></mrow><mo accent="true">_</mo></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mrow><mi>m</mi><msub><mo>×</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">_</mo></munder><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\underline m\cdot\underline{n+1}
+&amp;=\underline m\cdot S(\underline n)\\
+&amp;=\underline m\cdot\underline n+\underline m\\
+&amp;=\underline{m\times_{\mathrm{nat}}n}+\underline m\\
+&amp;=\underline{(m\times_{\mathrm{nat}}n)+_{\mathrm{nat}}m}\\
+&amp;=\underline{m\times_{\mathrm{nat}}(n+1)}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>由数学归纳法，结论成立。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>因此，序数乘法确实给出了自然数乘法向超限范围的一种扩展。</p>
+<h2 id="序数乘法与良序乘积">3. 序数乘法与良序乘积</h2>
+<p>我们已经通过递归定义了序数乘法。还有一个问题尚未解决。</p>
+<p><strong>为什么上述递归规则恰好描述了重复排列若干份良序的过程？</strong></p>
+<p>为了回答这个问题，我们先独立地构造一个良序集合，然后计算它的序型。</p>
+<h3 id="如何表示多份相同的良序">3.1 如何表示多份相同的良序？</h3>
+<p>假设我们希望依次排列三份序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math> 的良序。如果直接取集合并集，那么</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>∪</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>∪</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline2\cup\underline2\cup\underline2=\underline2.
+</annotation></semantics></math></p>
+<p>取并集后，我们无法区分一个元素来自哪一份。这个问题在 <a href="/blog/ordinal-order-sum/#怎样把两个良序接在一起">Side Quest 02 构造良序拼接</a>时已经遇到过。同样地，我们可以为不同的副本赋予不同的标签。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>第一份</th>
+<th>第二份</th>
+<th>第三份</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline0,\underline0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline1,\underline0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline2,\underline0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline0,\underline1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline1,\underline1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\underline2,\underline1)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>每个有序对包含两部分信息。</p>
+<ul>
+<li>第一分量决定它属于哪一份良序。</li>
+<li>第二分量决定它在这一份良序中的位置。</li>
+</ul>
+<p>上述所有元素恰好组成笛卡尔积 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>×</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline3\times\underline2</annotation></semantics></math>。从左到右逐列读，每列从上往下读，就得到如下顺序。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+(\underline0,\underline0)
+&amp;\prec(\underline0,\underline1)\\
+&amp;\prec(\underline1,\underline0)\\
+&amp;\prec(\underline1,\underline1)\\
+&amp;\prec(\underline2,\underline0)\\
+&amp;\prec(\underline2,\underline1).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>所得良序的序型是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>6</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline6</annotation></semantics></math>。</p>
+<h3 id="良序乘积的严格定义">3.2 良序乘积的严格定义</h3>
+<p><strong>定义 20（良序乘积）。</strong> 对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，定义集合</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><mo>:=</mo><mi>β</mi><mo>×</mo><mi>α</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_{\alpha,\beta}:=\beta\times\alpha.
+</annotation></semantics></math></p>
+<p>对于任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo>,</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(\xi,\eta),(\xi&#39;,\eta&#39;)\in X_{\alpha,\beta}</annotation></semantics></math>，规定</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo>,</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mi>ξ</mi><mo>&lt;</mo><mi>ξ</mi><mi>′</mi><mspace width="0.222em"></mspace><mo>∨</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>=</mo><mi>ξ</mi><mi>′</mi><mo>∧</mo><mi>η</mi><mo>&lt;</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+(\xi,\eta)\prec(\xi&#39;,\eta&#39;)
+\iff
+\xi&lt;\xi&#39;\ \lor\ (\xi=\xi&#39;\land\eta&lt;\eta&#39;).
+}
+</annotation></semantics></math></p>
+<p>即优先比较第一分量，在第一分量相同时比较第二分量。这种顺序通常称为字典序（lexicographic order）。</p>
+<p>这里有一个容易产生疑惑的地方。为什么我们想要构造 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\cdot\beta</annotation></semantics></math>，却使用了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>×</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\beta\times\alpha</annotation></semantics></math>？</p>
+<p>在我们的约定中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 代表每一块的序型，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 代表所有块的排列序型。我们需要先确定一个点属于哪一块，再确定它在块内的位置。因此，块的编号被放在了优先比较的第一分量。</p>
+<h3 id="为什么这是一个良序">3.3 为什么这是一个良序？</h3>
+<p><strong>引理 6.1。</strong> 对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，上述关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><annotation encoding="application/x-tex">X_{\alpha,\beta}</annotation></semantics></math> 上的严格良序。</p>
+<p><strong>证明。</strong> 任何点都不会排在自身之前。对于两个不同的点，若第一分量不同，就由第一分量决定先后。若第一分量相同，则第二分量必不相同，由第二分量决定先后。</p>
+<p>再看传递性。设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>η</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>η</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\xi_0,\eta_0)\prec(\xi_1,\eta_1)\prec(\xi_2,\eta_2)</annotation></semantics></math>。由定义，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>≤</mo><msub><mi>ξ</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>ξ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\xi_0\leq\xi_1\leq\xi_2</annotation></semantics></math>。若其中至少一处为严格不等式，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>&lt;</mo><msub><mi>ξ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\xi_0&lt;\xi_2</annotation></semantics></math>。若三者相等，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>&lt;</mo><msub><mi>η</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>η</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\eta_0&lt;\eta_1&lt;\eta_2</annotation></semantics></math>。两种情形都有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>η</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\xi_0,\eta_0)\prec(\xi_2,\eta_2)</annotation></semantics></math>。</p>
+<p>下面证明每个非空子集都具有最小元。任取非空子集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A\subseteq X_{\alpha,\beta}</annotation></semantics></math>，考虑其中所有点的第一分量组成的集合</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ξ</mi><mo>∈</mo><mi>β</mi><mo>:</mo><mo>∃</mo><mi>η</mi><mo>∈</mo><mi>α</mi><mo>,</mo><mspace width="0.278em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B=\{\xi\in\beta:\exists\eta\in\alpha,\;(\xi,\eta)\in A\}.
+</annotation></semantics></math></p>
+<p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">A\ne\varnothing</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">B\ne\varnothing</annotation></semantics></math>。又因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>⊆</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">B\subseteq\beta</annotation></semantics></math>，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> 是序数，其成员关系构成严格良序，因此存在</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>=</mo><mo>min</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\xi_0=\min B.
+</annotation></semantics></math></p>
+<p>固定第一分量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ξ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\xi_0</annotation></semantics></math>，再考虑</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>η</mi><mo>∈</mo><mi>α</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C=\{\eta\in\alpha:(\xi_0,\eta)\in A\}.
+</annotation></semantics></math></p>
+<p>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>∈</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\xi_0\in B</annotation></semantics></math> 可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">C\ne\varnothing</annotation></semantics></math>。同理，由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>⊆</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">C\subseteq\alpha</annotation></semantics></math>，存在</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>=</mo><mo>min</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_0=\min C.
+</annotation></semantics></math></p>
+<p>于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(\xi_0,\eta_0)\in A</annotation></semantics></math>。对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(\xi,\eta)\in A</annotation></semantics></math>，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ξ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\xi_0</annotation></semantics></math> 的最小性可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>≤</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\xi_0\leq\xi</annotation></semantics></math>。</p>
+<ul>
+<li>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>&lt;</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\xi_0&lt;\xi</annotation></semantics></math>，则根据字典序定义，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\xi_0,\eta_0)\prec(\xi,\eta)</annotation></semantics></math>。</li>
+<li>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mo>=</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\xi_0=\xi</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\eta\in C</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\eta_0</annotation></semantics></math> 的最小性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>≤</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta_0\leq\eta</annotation></semantics></math>。</li>
+</ul>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\xi_0,\eta_0)</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 的最小元。故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X_{\alpha,\beta},\prec)</annotation></semantics></math> 为良序集合。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h3 id="从良序集合回到标准序数">3.4 从良序集合回到标准序数</h3>
+<p>根据良序表示定理，存在唯一的序数与上述良序集合序同构。固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_\alpha(\beta):=\operatorname{otp}(X_{\alpha,\beta},\prec).
+</annotation></semantics></math></p>
+<p>目前我们拥有两种独立的构造。</p>
+<table>
+<thead>
+<tr class="header">
+<th>构造</th>
+<th>得到的序数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>超限递归</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_\alpha(\beta)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>笛卡尔积、字典序与良序表示</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_\alpha(\beta)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>接下来，我们希望证明</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>M</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{M_\alpha(\beta)=P_\alpha(\beta).}
+</annotation></semantics></math></p>
+<h2 id="为什么两种构造完全等价">4. 为什么两种构造完全等价？</h2>
+<p><strong>定理 19（序数乘法的良序乘积解释）。</strong> 对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>×</mo><mi>α</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\alpha\cdot\beta=\operatorname{otp}(\beta\times\alpha,\prec).}
+</annotation></semantics></math></p>
+<p><strong>证明思路。</strong> 超限递归定理已经保证了满足指定递归规则的类函数具有唯一性。因此，我们只需要证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>α</mi></msub><annotation encoding="application/x-tex">P_\alpha</annotation></semantics></math> 同样满足定义序数乘法的三条递归规则。</p>
+<p>下文固定序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，并简记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>β</mi></msub><mo>=</mo><mi>β</mi><mo>×</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">X_\beta=\beta\times\alpha</annotation></semantics></math>，各个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 都采用第 3.2 节定义的字典序。</p>
+<h3 id="初始阶段">4.1 初始阶段</h3>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\beta=\underline0</annotation></semantics></math> 时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><munder><mn>0</mn><mo accent="true">_</mo></munder></msub><mo>=</mo><mi>⌀</mi><mo>×</mo><mi>α</mi><mo>=</mo><mi>⌀</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_{\underline0}=\varnothing\times\alpha=\varnothing.
+</annotation></semantics></math></p>
+<p>空良序的序型为零序数，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{P_\alpha(\underline0)=\underline0.}
+</annotation></semantics></math></p>
+<h3 id="后继阶段">4.2 后继阶段</h3>
+<p>考虑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">X_{S(\beta)}=S(\beta)\times\alpha</annotation></semantics></math>。根据后继序数的定义，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>β</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S(\beta)=\beta\cup\{\beta\}</annotation></semantics></math>。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>X</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>α</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>×</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>X</mi><mi>β</mi></msub><mo>∪</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+X_{S(\beta)}
+&amp;=(\beta\cup\{\beta\})\times\alpha\\
+&amp;=(\beta\times\alpha)\cup(\{\beta\}\times\alpha)\\
+&amp;=X_\beta\cup(\{\beta\}\times\alpha).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>β</mi><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">Y=\{\beta\}\times\alpha</annotation></semantics></math>。这两个集合满足三个性质。</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>β</mi></msub><mo>∩</mo><mi>Y</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">X_\beta\cap Y=\varnothing</annotation></semantics></math>。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 中任意元素均排在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 中任意元素之前，因为前者的第一分量严格小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>，后者的第一分量恰好是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>。</li>
+<li>映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta\mapsto(\beta,\eta)</annotation></semantics></math> 给出了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 之间的序同构。</li>
+</ol>
+<p>因此，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">X_{S(\beta)}</annotation></semantics></math> 恰好是将一份序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的良序拼接在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 之后所得的良序。由 <a href="/blog/ordinal-order-sum/#从带标签的点回到标准序数">Side Quest 02 的良序拼接定理</a>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P_\alpha(S(\beta))
+&amp;=\operatorname{otp}(X_\beta)+\operatorname{otp}(Y)\\
+&amp;=P_\alpha(\beta)+\alpha.
+\end{aligned}
+</annotation></semantics></math></p>
+<h3 id="极限阶段">4.3 极限阶段</h3>
+<p>现在考虑任意非零极限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>。我们希望证明</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>sup</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_\alpha(\lambda)=\sup_{\beta&lt;\lambda}P_\alpha(\beta).
+</annotation></semantics></math></p>
+<p>先以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\lambda=\omega</annotation></semantics></math> 为例。编号为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>5</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline5</annotation></semantics></math> 的那一块，在排好前六块时已经完整出现了。任意给定一个有限的块号，都能找到一个包含这一块的有限阶段，尽管没有哪一个有限阶段包含所有的块。对于一般的极限序数，同样的理由仍然成立。</p>
+<p><strong>第一步，证明所有的点都已经出现。</strong></p>
+<p>我们先证明</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>X</mi><mi>λ</mi></msub><mo>=</mo><munder><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>X</mi><mi>β</mi></msub><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{X_\lambda=\bigcup_{\beta&lt;\lambda}X_\beta.}
+</annotation></semantics></math></p>
+<p>一方面，对于任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\beta&lt;\lambda</annotation></semantics></math>，由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>⊆</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\beta\subseteq\lambda</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>β</mi></msub><mo>=</mo><mi>β</mi><mo>×</mo><mi>α</mi><mo>⊆</mo><mi>λ</mi><mo>×</mo><mi>α</mi><mo>=</mo><msub><mi>X</mi><mi>λ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_\beta=\beta\times\alpha
+\subseteq\lambda\times\alpha=X_\lambda.
+</annotation></semantics></math></p>
+<p>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></msub><msub><mi>X</mi><mi>β</mi></msub><mo>⊆</mo><msub><mi>X</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">\bigcup_{\beta&lt;\lambda}X_\beta\subseteq X_\lambda</annotation></semantics></math>。</p>
+<p>另一方面，任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">(\xi,\eta)\in X_\lambda</annotation></semantics></math>，则有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>&lt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\xi&lt;\lambda</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&lt;</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\eta&lt;\alpha</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>&lt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\xi&lt;\lambda</annotation></semantics></math> 可知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">S(\xi)\leq\lambda</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 是非零极限序数，等号不成立，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(\xi)&lt;\lambda.
+</annotation></semantics></math></p>
+<p>又因为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\xi\in S(\xi)</annotation></semantics></math>，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>α</mi><mo>=</mo><msub><mi>X</mi><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\xi,\eta)\in S(\xi)\times\alpha=X_{S(\xi)}.
+</annotation></semantics></math></p>
+<p>这说明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">X_\lambda</annotation></semantics></math> 中的任意一个点，都已经在某个严格早于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 的阶段出现。故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>λ</mi></msub><mo>⊆</mo><munder><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>X</mi><mi>β</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_\lambda\subseteq\bigcup_{\beta&lt;\lambda}X_\beta.
+</annotation></semantics></math></p>
+<p>两边包含关系合并即得结论。</p>
+<p><strong>第二步，证明此前的每个阶段都是初段。</strong></p>
+<p>对于任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\beta&lt;\lambda</annotation></semantics></math>，我们证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">X_\lambda</annotation></semantics></math> 的初段。任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">(\xi,\eta)\in X_\beta</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo>,</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">(\xi&#39;,\eta&#39;)\in X_\lambda</annotation></semantics></math>，满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo>,</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≺</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\xi&#39;,\eta&#39;)\prec(\xi,\eta).
+</annotation></semantics></math></p>
+<p>由字典序的定义，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mi>′</mi><mo>≤</mo><mi>ξ</mi><mo>&lt;</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\xi&#39;\leq\xi&lt;\beta.
+</annotation></semantics></math></p>
+<p>于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo>,</mo><mi>η</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">(\xi&#39;,\eta&#39;)\in X_\beta</annotation></semantics></math>。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">X_\lambda</annotation></semantics></math> 的初段。这意味着每一个较早的阶段，都完整保留了最终良序中某个截断位置之前的所有元素。</p>
+<p><strong>第三步，将集合的并集转化为序型的上确界。</strong></p>
+<p>正如 <a href="/blog/ordinal-order-sum/#从初段的并集到序型的上确界">Side Quest 02 第六节</a>中所见，仅有集合的并集等式还不够。我们要用同一个序同构给各个初段编号。取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>λ</mi></msub><mo>:</mo><msub><mi>X</mi><mi>λ</mi></msub><mo>→</mo><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h_\lambda:X_\lambda\longrightarrow P_\alpha(\lambda).
+</annotation></semantics></math></p>
+<p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">X_\lambda</annotation></semantics></math> 的初段，它在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">h_\lambda</annotation></semantics></math> 下的像也是序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_\alpha(\lambda)</annotation></semantics></math> 的初段。为什么这个像自身仍是序数？若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\delta\in h_\lambda[X_\beta]</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∈</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\varepsilon\in\delta</annotation></semantics></math>，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> 排在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> 之前，由初段性质有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∈</mo><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon\in h_\lambda[X_\beta]</annotation></semantics></math>。因此该像是传递集合，并且继承了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_\alpha(\lambda)</annotation></semantics></math> 上由成员关系给出的严格良序。</p>
+<p>又因为限制映射</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>λ</mi></msub><mo>↾</mo><msub><mi>X</mi><mi>β</mi></msub><mo>:</mo><msub><mi>X</mi><mi>β</mi></msub><mo>→</mo><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+h_\lambda\restriction X_\beta:
+X_\beta\longrightarrow h_\lambda[X_\beta]
+</annotation></semantics></math></p>
+<p>是序同构，由标准序型的唯一性，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h_\lambda[X_\beta]=P_\alpha(\beta).
+</annotation></semantics></math></p>
+<p>因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>λ</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><munder><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>h</mi><mi>λ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>sup</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P_\alpha(\lambda)
+&amp;=h_\lambda[X_\lambda]\\
+&amp;=h_\lambda\left[\bigcup_{\beta&lt;\lambda}X_\beta\right]\\
+&amp;=\bigcup_{\beta&lt;\lambda}h_\lambda[X_\beta]\\
+&amp;=\bigcup_{\beta&lt;\lambda}P_\alpha(\beta)\\
+&amp;=\sup_{\beta&lt;\lambda}P_\alpha(\beta).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这就证明了极限阶段的递归规则。注意，当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\alpha=\underline0</annotation></semantics></math> 时，所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>β</mi></msub><annotation encoding="application/x-tex">X_\beta</annotation></semantics></math> 均为空集，以上结论依然成立。</p>
+<h3 id="利用唯一性完成证明">4.4 利用唯一性完成证明</h3>
+<p>综上所述，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>sup</mo><mrow><mi>β</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P_\alpha(\underline0)&amp;=\underline0,\\
+P_\alpha(S(\beta))&amp;=P_\alpha(\beta)+\alpha,\\
+P_\alpha(\lambda)&amp;=\sup_{\beta&lt;\lambda}P_\alpha(\beta).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>这恰好是定义 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>α</mi></msub><annotation encoding="application/x-tex">M_\alpha</annotation></semantics></math> 时使用的递归规则。根据超限递归定理的唯一性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mo>=</mo><msub><mi>M</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">P_\alpha=M_\alpha</annotation></semantics></math>。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>×</mo><mi>α</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\alpha\cdot\beta=\operatorname{otp}(\beta\times\alpha,\prec).}
+</annotation></semantics></math></p>
+<p>定理得证。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h2 id="第一次超限乘法计算">5. 第一次超限乘法计算</h2>
+<p>现在，我们终于可以计算两个最简单，同时也最有代表性的超限乘积。</p>
+<h3 id="无穷多份二元组">5.1 无穷多份二元组</h3>
+<p>考虑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\underline2\cdot\omega</annotation></semantics></math>。由于右参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 是非零极限序数，根据极限规则，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi><mo>=</mo><munder><mo>sup</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline2\cdot\omega
+=\sup_{n\in\mathbb N}(\underline2\cdot\underline n).
+</annotation></semantics></math></p>
+<p>由有限乘法相容性，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi><mo>=</mo><munder><mo>sup</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><munder><mrow><mn>2</mn><mi>n</mi></mrow><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline2\cdot\omega
+=\sup_{n\in\mathbb N}\underline{2n}.
+</annotation></semantics></math></p>
+<p>所有有限偶数序数均严格小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>sup</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><munder><mrow><mn>2</mn><mi>n</mi></mrow><mo accent="true">_</mo></munder><mo>≤</mo><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sup_{n\in\mathbb N}\underline{2n}\leq\omega.
+</annotation></semantics></math></p>
+<p>另一方面，对于任意自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，都有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>≤</mo><munder><mrow><mn>2</mn><mi>m</mi></mrow><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\underline m\leq\underline{2m}</annotation></semantics></math>。故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><munder><mo>sup</mo><mrow><mi>m</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><munder><mi>m</mi><mo accent="true">_</mo></munder><mo>≤</mo><munder><mo>sup</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></munder><munder><mrow><mn>2</mn><mi>n</mi></mrow><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega=\sup_{m\in\mathbb N}\underline m
+\leq\sup_{n\in\mathbb N}\underline{2n}.
+</annotation></semantics></math></p>
+<p>于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi><mo>=</mo><mi>ω</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\underline2\cdot\omega=\omega.}
+</annotation></semantics></math></p>
+<p>我们也可以直接从良序乘积的角度理解这一点。</p>
+<table>
+<thead>
+<tr class="header">
+<th>块的编号</th>
+<th>块内第一个点的标准序号</th>
+<th>块内第二个点的标准序号</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>0</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>1</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>1</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline3</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>4</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>5</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline5</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>6</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline6</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>7</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline7</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋮</mi><annotation encoding="application/x-tex">\vdots</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋮</mi><annotation encoding="application/x-tex">\vdots</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋮</mi><annotation encoding="application/x-tex">\vdots</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>映射</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mi>i</mi><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mi>i</mi></mrow><mo accent="true">_</mo></munder><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+f(\underline n,\underline i)=\underline{2n+i},
+\qquad i\in\{0,1\},
+</annotation></semantics></math></p>
+<p>给出了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>×</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\omega\times\underline2</annotation></semantics></math> 在上述字典序下与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 之间的序同构。每个自然数都恰好以偶数或奇数的形式出现一次。同一块中，偶数排在紧邻的奇数之前，而前一块的两个编号都小于后一块的两个编号。</p>
+<p>将每个自然数的位置展开为两个相邻的位置，整个良序仍然具有序型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>。</p>
+<h3 id="两份无穷序列">5.2 两份无穷序列</h3>
+<p>现在交换两个参数，考虑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\omega\cdot\underline2</annotation></semantics></math>。由后继规则，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>+</mo><mi>ω</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo>⋅</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>+</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ω</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>+</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ω</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\omega\cdot\underline2
+&amp;=\omega\cdot S(\underline1)\\
+&amp;=\omega\cdot\underline1+\omega\\
+&amp;=(\omega\cdot\underline0+\omega)+\omega\\
+&amp;=(\underline0+\omega)+\omega\\
+&amp;=\omega+\omega.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>根据<a href="/blog/ordinal-addition/#第一次计算以及支线留下的等式">基础笔记 04 的结论</a>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega+\omega=L(\omega)</annotation></semantics></math>，它是严格大于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 的最小极限序数。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>&gt;</mo><mi>ω</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\omega\cdot\underline2=\omega+\omega&gt;\omega.}
+</annotation></semantics></math></p>
+<p>两者合并得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi><mo>&lt;</mo><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\underline2\cdot\omega&lt;\omega\cdot\underline2.}
+</annotation></semantics></math></p>
+<p>序数乘法不满足交换律。</p>
+<h3 id="两种排列究竟差在哪里">5.3 两种排列究竟差在哪里？</h3>
+<p>我们甚至可以在完全相同的底层集合上观察这种差异。考虑集合</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>ω</mi><mo>×</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X=\omega\times\underline2.
+</annotation></semantics></math></p>
+<p>将其中的点分别记为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_n=(\underline n,\underline0),
+\qquad b_n=(\underline n,\underline1).
+</annotation></semantics></math></p>
+<p>我们可以给它施加两种不同的良序。</p>
+<p><strong>第一种排列，优先比较自然数下标。</strong> 下标相同时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math> 排在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>n</mi></msub><annotation encoding="application/x-tex">b_n</annotation></semantics></math> 之前。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>≺</mo><msub><mi>b</mi><mn>0</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>b</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>b</mi><mn>2</mn></msub><mo>≺</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">
+a_0\prec b_0\prec a_1\prec b_1
+\prec a_2\prec b_2\prec\cdots
+</annotation></semantics></math></p>
+<p>其序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>⋅</mo><mi>ω</mi><mo>=</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\underline2\cdot\omega=\omega</annotation></semantics></math>。</p>
+<p><strong>第二种排列，优先比较所属的序列。</strong> 所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math> 都排在所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>m</mi></msub><annotation encoding="application/x-tex">b_m</annotation></semantics></math> 之前，每一列内部仍按自然数下标排列。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>a</mi><mn>2</mn></msub><mo>≺</mo><mi>⋯</mi></mrow><mo accent="true">⏟</mo></munder><mi>ω</mi></munder><mspace width="1.0em"></mspace><mo>≺</mo><mspace width="1.0em"></mspace><munder><munder><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>≺</mo><msub><mi>b</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>b</mi><mn>2</mn></msub><mo>≺</mo><mi>⋯</mi></mrow><mo accent="true">⏟</mo></munder><mi>ω</mi></munder></mrow><annotation encoding="application/x-tex">
+\underbrace{a_0\prec a_1\prec a_2\prec\cdots}_{\omega}
+\quad\prec\quad
+\underbrace{b_0\prec b_1\prec b_2\prec\cdots}_{\omega}
+</annotation></semantics></math></p>
+<p>交换两个坐标的映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\xi,i)\mapsto(i,\xi)</annotation></semantics></math>，将第二种排列序同构地映到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>×</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\underline2\times\omega</annotation></semantics></math> 的字典序。因此它的序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega\cdot\underline2=\omega+\omega</annotation></semantics></math>。</p>
+<p>如何严格看出这两种良序不可能序同构？</p>
+<p>在第一种排列中，每个元素都只有有限多个前驱。在第二种排列中，单单是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>0</mn></msub><annotation encoding="application/x-tex">b_0</annotation></semantics></math> 就已经拥有无穷多个前驱，因为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mo>:</mo><mi>x</mi><mo>≺</mo><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>a</mi><mi>n</mi></msub><mo>:</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\{x\in X:x\prec b_0\}
+=\{a_n:n\in\mathbb N\}.
+</annotation></semantics></math></p>
+<p>序同构必然将一个点的前驱集合双射到其对应点的前驱集合，因此两种良序不可能序同构。</p>
+<p>然而，它们的底层集合完全相同。这也让我们提前看到了序数与基数之间的区别。</p>
+<p><strong>改变元素的排列方式，可以改变一个良序的序型，同时保持集合的大小不变。</strong></p>
+<h2 id="回到-side-quest-03-的有限尾项分解">6. 回到 Side Quest 03 的有限尾项分解</h2>
+<h3 id="重新认识映射-d">6.1 重新认识映射 D</h3>
+<p>现在回到本文最开始的问题。在 Side Quest 03 中，我们定义了</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>×</mo><mi>ω</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(\xi)=\operatorname{otp}(\xi\times\omega,\prec).
+</annotation></semantics></math></p>
+<p>根据刚刚证明的定理 19，立即得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D(\xi)=\omega\cdot\xi.}
+</annotation></semantics></math></p>
+<p>因此，之前构造出来的段首可以统一表示为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><munder><mn>1</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ω</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+D(\underline0)&amp;=\omega\cdot\underline0=\underline0,\\
+D(\underline1)&amp;=\omega\cdot\underline1=\omega,\\
+D(\underline2)&amp;=\omega\cdot\underline2=\omega+\omega,\\
+D(\underline3)&amp;=\omega\cdot\underline3=\omega+\omega+\omega,\\
+D(\omega)&amp;=\omega\cdot\omega.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>其中最后一个序数通常简写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ω</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\omega^2</annotation></semantics></math>。一般的序数指数运算将在后续文章中正式定义。</p>
+<h3 id="如何确定一个点在整个良序中的位置">6.2 如何确定一个点在整个良序中的位置？</h3>
+<p>考虑良序乘积 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><mo>=</mo><mi>β</mi><mo>×</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">X_{\alpha,\beta}=\beta\times\alpha</annotation></semantics></math>。任取其中一个点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>X</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(\xi,\eta)\in X_{\alpha,\beta}</annotation></semantics></math>。我们已经知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 对应其所在块的编号，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> 对应其在块内的位置。</p>
+<p>那么，这个点在整个良序中的标准序号是多少？</p>
+<p>根据字典序的定义，排在它之前的点恰好可以分成两部分。</p>
+<p><strong>第一部分是此前所有完整的块。</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>ξ</mi><mo>×</mo><mi>α</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>ξ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\xi\times\alpha,
+\qquad
+\operatorname{otp}(A)=\alpha\cdot\xi.
+</annotation></semantics></math></p>
+<p><strong>第二部分是当前块中排在它之前的点。</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ξ</mi><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mi>η</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>η</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B=\{\xi\}\times\eta,
+\qquad
+\operatorname{otp}(B)=\eta.
+</annotation></semantics></math></p>
+<p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 中所有点均排在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 中所有点之前，由良序拼接定理，整个前驱段的序型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\alpha\cdot\xi+\eta</annotation></semantics></math>。</p>
+<p>回忆<a href="/blog/ordinal-order-sum/#从带标签的点回到标准序数">一个点的标准序号就是它的前驱段的序型</a>。因此，如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 是该良序到其标准序型的序同构，就有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><mi>η</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{h(\xi,\eta)=\alpha\cdot\xi+\eta.}
+</annotation></semantics></math></p>
+<p>例如，在依次排列的三份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 中，第三份里的第四个点，其标准序号为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>+</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mo>=</mo><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>+</mo><munder><mn>3</mn><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega\cdot\underline2+\underline3
+=\omega+\omega+\underline3.
+</annotation></semantics></math></p>
+<p>从零开始编号时，有</p>
+<table>
+<thead>
+<tr class="header">
+<th>信息</th>
+<th>对应的序数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>每一段的序型</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>所在段的编号</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>2</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>所在段的起点</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\omega\cdot\underline2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>段内位置</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><mn>3</mn><mo accent="true">_</mo></munder><annotation encoding="application/x-tex">\underline3</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>整体序号</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>⋅</mo><munder><mn>2</mn><mo accent="true">_</mo></munder><mo>+</mo><munder><mn>3</mn><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\omega\cdot\underline2+\underline3</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<h3 id="一个特殊的带余除法定理">6.3 一个特殊的带余除法定理</h3>
+<p>我们现在可以将 Side Quest 03 中两个重要的结论合并起来。</p>
+<p><strong>定理 20（以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 为除数的唯一分解）。</strong> 对于任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>，存在唯一的序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math> 和自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，使得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>γ</mi><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><mspace width="2.0em"></mspace><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>&lt;</mo><mi>ω</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\gamma=\omega\cdot\xi+\underline n,\qquad\underline n&lt;\omega.}
+</annotation></semantics></math></p>
+<p><strong>证明。</strong> 根据 <a href="/blog/ordinal-addition-congruence/#从任意序数退回到这一段的起点">Side Quest 03 的有限尾项分解定理</a>，存在唯一的一对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\lambda,n</annotation></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 为零序数或非零极限序数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 为自然数，使得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>λ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gamma=\lambda+\underline n.
+</annotation></semantics></math></p>
+<p>又根据 <a href="/blog/ordinal-addition-congruence/#压缩一次以后还有多少个位置">Side Quest 03 第六节</a>的结论，每个这样的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 都拥有唯一的段编号 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>，满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda=D(\xi)</annotation></semantics></math>。而本文已经证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">D(\xi)=\omega\cdot\xi</annotation></semantics></math>。代入即得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gamma=\omega\cdot\xi+\underline n.
+</annotation></semantics></math></p>
+<p>若另有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mi>′</mi><mo>+</mo><munder><mrow><mi>n</mi><mi>′</mi></mrow><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\gamma=\omega\cdot\xi&#39;+\underline{n&#39;}</annotation></semantics></math>，由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\xi&#39;)</annotation></semantics></math> 也为零序数或非零极限序数，由有限尾项分解的唯一性得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>n</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">n=n&#39;</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(\xi)=D(\xi&#39;)</annotation></semantics></math>。再由段编号的唯一性得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mi>ξ</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">\xi=\xi&#39;</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>现在对比自然数中的带余除法。</p>
+<table>
+<thead>
+<tr class="header">
+<th>自然数带余除法</th>
+<th>序数的特殊带余除法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mi>q</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">a=bq+r</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder></mrow><annotation encoding="application/x-tex">\gamma=\omega\cdot\xi+\underline n</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>除数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math></td>
+<td>除数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>商 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></td>
+<td>商 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>余数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0\leq r&lt;b</annotation></semantics></math></td>
+<td>余数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>&lt;</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\underline n&lt;\omega</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>我们之前使用的极限部分映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>，现在也拥有了更加明确的代数意义。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\pi(\gamma)=\omega\cdot\xi.}
+</annotation></semantics></math></p>
+<p>于是，之前提出的等价关系 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∼</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\gamma\sim\delta</annotation></semantics></math> 也可以重新表述为<strong>两个序数除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math> 后具有相同的商</strong>。</p>
+<h2 id="总结与后续问题">7. 总结与后续问题</h2>
+<p>本文从 Side Quest 03 中已经构造出的映射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 出发，正式建立了序数乘法，并得到了三个核心结论。</p>
+<p><strong>第一，序数乘法可以通过超限递归定义。</strong> 对任意序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math> 以及任意非零极限序数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>，有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><munder><mn>0</mn><mo accent="true">_</mo></munder></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mn>0</mn><mo accent="true">_</mo></munder><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>+</mo><mi>α</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><mi>λ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>sup</mo><mrow><mi>γ</mi><mo>&lt;</mo><mi>λ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>⋅</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\alpha\cdot\underline0&amp;=\underline0,\\
+\alpha\cdot S(\beta)&amp;=\alpha\cdot\beta+\alpha,\\
+\alpha\cdot\lambda&amp;=\sup_{\gamma&lt;\lambda}(\alpha\cdot\gamma).
+\end{aligned}
+</annotation></semantics></math></p>
+<p><strong>第二，序数乘法具有良序乘积的解释。</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>=</mo><mo>otp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>×</mo><mi>α</mi><mo>,</mo><mo>≺</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha\cdot\beta=\operatorname{otp}(\beta\times\alpha,\prec).
+</annotation></semantics></math></p>
+<p><strong>第三，任意序数都具有唯一的分解。</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>ω</mi><mo>⋅</mo><mi>ξ</mi><mo>+</mo><munder><mi>n</mi><mo accent="true">_</mo></munder><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gamma=\omega\cdot\xi+\underline n,\qquad n\in\mathbb N.
+</annotation></semantics></math></p>
+<p>至此，我们已经在全体序数组成的真类上建立了两种二元运算。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo>,</mo><mo>+</mo><mo>,</mo><mo>⋅</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(\mathrm{Ord},+,\cdot)
+</annotation></semantics></math></p>
+<p>这使得我们可以开始系统地研究序数的代数结构。自然数中熟悉的乘法结合律是否仍然成立？</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>⋅</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>γ</mi><mover><mo>=</mo><mo accent="false">?</mo></mover><mi>α</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>⋅</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\alpha\cdot\beta)\cdot\gamma
+\overset{?}{=}
+\alpha\cdot(\beta\cdot\gamma).
+</annotation></semantics></math></p>
+<p>乘法对于加法的两条分配律是否仍然成立？</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>α</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>β</mi><mo>+</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mover><mo>=</mo><mo accent="false">?</mo></mover><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>+</mo><mi>α</mi><mo>⋅</mo><mi>γ</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>γ</mi></mtd><mtd columnalign="left" style="text-align: left"><mover><mo>=</mo><mo accent="false">?</mo></mover><mi>α</mi><mo>⋅</mo><mi>γ</mi><mo>+</mo><mi>β</mi><mo>⋅</mo><mi>γ</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\alpha\cdot(\beta+\gamma)
+&amp;\overset{?}{=}\alpha\cdot\beta+\alpha\cdot\gamma,\\
+(\alpha+\beta)\cdot\gamma
+&amp;\overset{?}{=}\alpha\cdot\gamma+\beta\cdot\gamma.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>还有一个从 Side Quest 03 延续下来的问题。我们在那里建立的加法同余关系，是否仍然与乘法相容？给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∼</mo><mi>α</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">\alpha\sim\alpha&#39;</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∼</mo><mi>β</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">\beta\sim\beta&#39;</annotation></semantics></math>，能否推出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>β</mi><mo>∼</mo><mi>α</mi><mi>′</mi><mo>⋅</mo><mi>β</mi><mi>′</mi><mspace width="0.167em"></mspace><mi>?</mi></mrow><annotation encoding="application/x-tex">
+\alpha\cdot\beta\sim\alpha&#39;\cdot\beta&#39;\,?
+</annotation></semantics></math></p>
+<p>下一篇将先研究序数乘法的结合律与两条分配律。加法同余与乘法的相容性留到后续的 Side Quest 中讨论。</p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "ordinal-multiplication", "version": 1}</script>
+<a class="back-link end-link" href="/blog/projects/cardinal-arithmetic/">← 返回项目文章列表</a>
+    </main>
+</body>
+</html>
