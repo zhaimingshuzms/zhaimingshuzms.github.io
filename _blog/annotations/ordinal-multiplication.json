@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "2ff6be79-6326-48b5-a83e-bd196a9fd2c2",
+      "anchor": {
+        "block": "b-a3e2db8f",
+        "kind": "text",
+        "quote": "改变元素的排列方式，可以改变一个良序的序型，同时保持集合的大小不变。",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "这个结论非常有趣，无限集合的特殊结论"
+    },
+    {
+      "id": "441b40b0-b09b-4ede-9f21-05d073d37ed7",
+      "anchor": {
+        "block": "b-d3914e6e",
+        "kind": "text",
+        "quote": "字典序（lexicographic order）",
+        "prefix": "优先比较第一分量，在第一分量相同时比较第二分量。这种顺序通常称为",
+        "suffix": "。",
+        "start": 33
+      },
+      "body": "老朋友了"
+    },
+    {
+      "id": "52f3e2ff-47ee-4f1a-a5d9-323455b3cd68",
+      "anchor": {
+        "block": "b-0f5eb339",
+        "kind": "text",
+        "quote": "$\\underline2\\cdot\\omega=\\omega$。",
+        "prefix": "其序型为 ",
+        "suffix": "",
+        "start": 5
+      },
+      "body": "优先比的东西放在乘法的后面"
+    },
+    {
+      "id": "86b54d31-0764-4a33-89a2-7d00caad8aba",
+      "anchor": {
+        "block": "b-ec861b60",
+        "kind": "text",
+        "quote": "无穷多份二元组",
+        "prefix": "5.1 ",
+        "suffix": "",
+        "start": 4
+      },
+      "body": "非常好的例子"
+    },
+    {
+      "id": "96d16208-93ab-4456-bdaa-846aa2c663e4",
+      "anchor": {
+        "block": "b-5dfc86ee",
+        "kind": "text",
+        "quote": "序同构必然将一个点的前驱集合双射到其对应点的前驱集合，因此两种良序不可能序同构。",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "妙啊"
+    },
+    {
+      "id": "af5c347b-f151-42e3-9561-bbfd891a24da",
+      "anchor": {
+        "block": "b-4ad2e8b1",
+        "kind": "text",
+        "quote": "与自然数乘法的相容性",
+        "prefix": "2.3 ",
+        "suffix": "",
+        "start": 4
+      },
+      "body": "非常自然的证明，除了起点就是有限递归和超限递归的关系"
+    },
+    {
+      "id": "e939b1e0-7d51-4f53-95da-ab61b15caa64",
+      "anchor": {
+        "block": "b-25b583da",
+        "kind": "text",
+        "quote": "（序数乘法的良序乘积解释）",
+        "prefix": "定理 19",
+        "suffix": "。 对于任意序数 $\\alpha,\\beta$，有",
+        "start": 5
+      },
+      "body": "这堆东西感觉是一堆符号work懒得看"
+    },
+    {
+      "id": "c9886fb5-a2a1-4fcf-b42b-780c4dc19d05",
+      "anchor": {
+        "block": "b-d426dadb",
+        "kind": "math",
+        "quote": "X_{\\alpha,\\beta}=\\beta\\times\\alpha",
+        "prefix": "考虑良序乘积 ",
+        "suffix": "。任取其中一个点 $(\\xi,\\eta)\\in X_{\\alph",
+        "start": 7
+      },
+      "body": "笛卡尔积"
+    },
+    {
+      "id": "4d0a3429-3531-4f6c-99d3-6f4066da7d20",
+      "anchor": {
+        "block": "b-bf5bb5cc",
+        "kind": "text",
+        "quote": "两个序数除以 $\\omega$ 后具有相同的商",
+        "prefix": "等价关系 $\\gamma\\sim\\delta$ 也可以重新表述为",
+        "suffix": "。",
+        "start": 40
+      },
+      "body": "很合理"
+    }
+  ]
+}
