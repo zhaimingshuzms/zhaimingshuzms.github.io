@@ -20,6 +20,7 @@
             <time datetime="{{ post.date.isoformat() }}">{{ post.date.isoformat() }}</time>
             {% if post.tags %}<span>{{ post.tags | join(' · ') }}</span>{% endif %}
         </p>
+        {% include "downloads/" ~ project.slug ~ ".html" ignore missing %}
     </header>
     <div id="annotation-author-tools" class="annotation-tools"></div>
     <div class="post-body">

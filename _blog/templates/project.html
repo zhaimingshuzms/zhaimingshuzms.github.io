@@ -10,6 +10,7 @@
     <p>{{ project.epigraph }}</p>
 </aside>
 {% endif %}
+{% include "downloads/" ~ project.slug ~ ".html" ignore missing %}
 <nav class="post-sort" aria-label="文章排序">
     <span>排序</span>
     {% for suffix, label, _ in orders %}

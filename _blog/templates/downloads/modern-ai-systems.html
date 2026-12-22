@@ -1,0 +1,25 @@
+{% set slug = post.slug if post is defined else '' %}
+{% set both = slug in ['', 'modern-ai-systems-outline'] %}
+{% set guide = {
+    'modern-ai-systems-chatgpt': '第 3–4 页',
+    'modern-ai-systems-codex': '第 5–8、12–13 页',
+    'modern-ai-systems-plugins': '第 9–11 页'
+} %}
+{% set handout = {
+    'modern-ai-systems-dsh': '第 6–8 页',
+    'modern-ai-systems-claude': '第 25–31 页'
+} %}
+{% if both or slug in guide or slug in handout %}
+<nav class="post-meta" id="downloads" aria-label="专题 PDF 下载">
+    <span>PDF 下载</span>
+    {% if both or slug in guide %}
+    <a class="back-link" href="/assets/blog/modern-ai-systems/chatgpt-codex-guide.pdf" download="现代AI系统的可达性与构建-ChatGPT与Codex实用指南.pdf">↓ ChatGPT 与 Codex 实用指南（13 页）</a>
+    {% endif %}
+    {% if both or slug in handout %}
+    <a class="back-link" href="/assets/blog/modern-ai-systems/multimedia-handout.pdf" download="现代AI系统的可达性与构建-多媒体讲义.pdf">↓ 专题多媒体讲义（32 页）</a>
+    {% endif %}
+    {% if not both %}
+    <span>本文相关内容见{{ guide.get(slug) or handout[slug] }}</span>
+    {% endif %}
+</nav>
+{% endif %}
