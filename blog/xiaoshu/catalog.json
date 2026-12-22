@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-recursion-histories",
+          "title": "Side Quest 04：超限递归定理的前提能否进一步弱化？",
+          "url": "/blog/ordinal-recursion-histories/",
+          "date": "2026-12-22"
+        },
+        {
           "slug": "ordinal-multiplication",
           "title": "序数乘法的递归定义与良序乘积",
           "url": "/blog/ordinal-multiplication/",
