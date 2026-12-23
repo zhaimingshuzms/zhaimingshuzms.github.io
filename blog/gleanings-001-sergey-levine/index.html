@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" class="night-blog">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1728">
+    <meta name="description" content="为动手而训练，才会涌出更深的感知">
+    <title>拾遗 001｜ Physical Intelligence Sergey Levine 访谈 · 翟明舒</title>
+    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
+    <link rel="stylesheet" href="/assets/blog.css?v=projects">
+    <link rel="stylesheet" href="/assets/blog/sky/navigation.css">
+    <script defer src="/assets/blog/sky/navigation.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="/assets/blog-math.js"></script>
+    <link rel="stylesheet" href="/assets/blog-annotations.css?v=4">
+    <script defer src="/assets/blog-annotations.js"></script>
+    <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
+    <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+    <script defer src="/assets/xiaoshu.js?v=2"></script>
+</head>
+<body data-section="gleanings">
+    <div class="blog-sky" aria-hidden="true">
+        <div class="celestial-chart">
+            <span class="sky-meridian"></span>
+            <span class="sky-ecliptic"></span>
+        </div>
+    </div>
+<header class="sky-header">
+  <a class="brand" href="/" aria-label="Mingshu Zhai · 主站首页">
+    <span class="brand-mark" aria-hidden="true">MZ</span><span class="brand-name">Mingshu Zhai</span>
+  </a>
+  <nav class="sky-nav" aria-label="主导航">
+    <a href="/">Home</a>
+    <a href="/about/">About Me</a>
+    <div class="branch" id="blogBranch">
+      <button type="button" class="blog-toggle" id="blogToggle" aria-controls="blogLinks" aria-expanded="false">Blog<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      <div class="dropdown" id="blogLinks" lang="en" hidden>
+        <a class="blog-start" href="/blog/#home">Blog Home</a>
+        <a href="/blog/#projects">Projects</a>
+        <a href="/blog/#gleanings">Gleanings</a>
+        <a href="/blog/#essays">Essays</a>
+      </div>
+    </div>
+    <a href="/vision/">Vision</a>
+    <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+    <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="find" aria-label="搜索文章" title="搜索文章  /"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16.2 16.2 5 5"/></svg><span>搜索</span></button>
+    <div class="branch mobile-branch" id="siteBranch">
+      <button type="button" id="siteToggle" aria-label="主站导航" aria-controls="siteLinks" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
+      <nav class="dropdown" id="siteLinks" aria-label="主站页面" hidden></nav>
+    </div>
+  </div>
+</header>
+<dialog id="blogSearch" aria-label="搜索文章">
+  <div class="searchBox">
+    <div class="field">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16.2 16.2 5 5"/></svg>
+      <input id="blogQuery" type="search" aria-label="输入关键词" placeholder="搜索专题、拾遗和随笔" autocomplete="off">
+      <button id="dismiss" type="button" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+    <div id="hits"></div>
+  </div>
+</dialog>
+    <main class="blog-main">
+<a class="back-link" href="/blog/#gleanings">← 拾遗</a>
+<article>
+    <header class="post-heading">
+        <h1>拾遗 001｜ Physical Intelligence Sergey Levine 访谈</h1>
+        <p class="post-meta">
+            <time datetime="2026-12-23">2026-12-23</time>
+<span>具身智能 · Physical Intelligence · 强化学习</span>        </p>
+    </header>
+    <div id="annotation-author-tools" class="annotation-tools"></div>
+    <div class="post-body">
+        <p>在他看来，路线从来不是秘密，胜负在于专注度和执行力 就像当年 Anthropic 钱比 OpenAI 少，OpenAI 钱比 Google 少。Pi 真正押注的，是率先跑通已部署机器人的经验回流 </p>
+<p>模型和算法越强，越擅长钻代理目标的空子</p>
+<p>他认为这物理世界没有干净的API 大脑规划+小脑执行不能简单拆开</p>
+<p>为动手而训练，才会涌出更深的感知</p>
+<p>聊到 OpenAI 刚发布的 5Hz 电脑操作模型 Skydive 时，Sergey 指出一个常被忽略的现象：AI 代理的感知能力，恰恰是在各家开始重点做 Computer Use 之后同步跃升的——这绝非巧合，<strong>因为为行动和交互而训练，本身就会倒逼出更深的理解。</strong></p>
+<p>他举了经典的幼猫视觉实验来印证。两只小猫接受几乎相同的视觉刺激，一只自己走动，另一只坐在篮子里被拖着走。</p>
+<p>结果，主动走动的那只能够正常根据视觉信息做出动作，被动那只却在伸爪、判断脚下是否有落差等测试中表现很差。四岁小孩看似没接触过那么多训练数据，运动控制能力却远超当下最好的机器人。Sergey 猜测，一个重要原因就在于，<strong>自己动手并立刻看到物理后果</strong>，能带来极高质量的反馈。而人类能够用语言表达出来的认知能力，只是浮在水面上的冰山一角。这一段可能是我认为最重要的。</p>
+<p>面对“上下文学习已经够用、不用更新权重”的说法，当年写过元学习经典论文的 Sergey 明确反对：上下文只是短期记忆，适合现场快速微调；要把新经验反刍、和旧知识重新连接，<strong>长期必须靠权重更新</strong></p>
+<p>他认为RL虽然在数学和代码上表现突出，但是这是因为RL擅长仿真环境，而你无法构造现实世界的完美仿真——这点值得怀疑？</p>
+<p>原文出自「具身智能之心」，发表于 2026 年 12 月 23 日。</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzY5NDQyODU2MQ==&amp;mid=2247536508&amp;idx=1&amp;sn=8227deaff38847aa6123e70df65c5a57&amp;chksm=f51f2eae702dfc5db9c80af32ed46fcbdbcd30c1b9b549f160afa298db195a144dd066ec3bad#rd">《π1.0 刚发完，联创却说：Pi 做的事，OpenAI、Anthropic 都能做》↗</a></p>
+
+    </div>
+</article>
+<script type="application/json" id="blog-annotation-data">{"notes": [], "publishOrigin": "", "slug": "gleanings-001-sergey-levine", "version": 1}</script>
+<a class="back-link end-link" href="/blog/#gleanings">← 返回拾遗</a>
+    </main>
+</body>
+</html>

@@ -93,6 +93,19 @@
       ]
     },
     {
+      "slug": "gleanings",
+      "name": "拾遗",
+      "url": "/blog/projects/gleanings/",
+      "posts": [
+        {
+          "slug": "gleanings-001-sergey-levine",
+          "title": "拾遗 001｜ Physical Intelligence Sergey Levine 访谈",
+          "url": "/blog/gleanings-001-sergey-levine/",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
       "slug": "think-and-practice",
       "name": "Think & Practice · 具身智能体的能力边界",
       "url": "/blog/projects/think-and-practice/",
