@@ -127,7 +127,7 @@ svg {
 }
 [data-place="home"] #night,
 [data-place="projects"] #night,
-[data-place="marginalia"] #room,
+[data-place="gleanings"] #room,
 [data-place="essays"] #dusk {
     opacity: 1;
     transform: scale(1);
@@ -234,7 +234,7 @@ svg {
 }
 [data-place="home"] .homeShade,
 [data-place="projects"] .skyShade,
-[data-place="marginalia"] .roomShade,
+[data-place="gleanings"] .roomShade,
 [data-place="essays"] .lakeShade {
     opacity: 1;
 }
@@ -596,7 +596,7 @@ svg {
     letter-spacing: 0.04em;
     text-wrap: pretty;
 }
-[data-place="marginalia"] #folio {
+[data-place="gleanings"] #folio {
     width: min(41vw, 680px);
 }
 [data-place="essays"] #folio {
@@ -632,7 +632,7 @@ svg {
     #folio {
         width: 51vw;
     }
-    [data-place="marginalia"] #folio,
+    [data-place="gleanings"] #folio,
     [data-place="essays"] #folio {
         width: 46vw;
     }
@@ -757,13 +757,13 @@ svg {
             var(--bg) 45%
         );
     }
-    body[data-place="marginalia"] #room,
+    body[data-place="gleanings"] #room,
     body[data-place="essays"] #dusk,
     body[data-place="projects"] #night {
         height: 47%;
         transform: none;
     }
-    body[data-place="marginalia"] #room {
+    body[data-place="gleanings"] #room {
         background-position: 90% 84%;
     }
     body[data-place="essays"] #dusk {

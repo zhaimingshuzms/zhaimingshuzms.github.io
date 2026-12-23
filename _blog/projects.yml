@@ -9,6 +9,6 @@ think-and-practice:
   name: "Think & Practice · 具身智能体的能力边界"
   epigraph: "让昨天解出的题，成为今天解题的工具。"
 
-# 独立文章在 Markdown 文件头填写 project: marginalia 或 project: essays 即可归入相应栏目。
-marginalia: 拾遗
+# 独立文章在 Markdown 文件头填写 project: gleanings 或 project: essays 即可归入相应栏目。
+gleanings: 拾遗
 essays: 随笔

@@ -59,7 +59,7 @@
             event.preventDefault();
             location.hash = current.includes("/") ? place : "home";
         } else if (["ArrowLeft", "ArrowRight"].includes(event.key) && !current.includes("/")) {
-            const sequence = ["home", "projects", "marginalia", "essays"];
+            const sequence = ["home", "projects", "gleanings", "essays"];
             location.hash = sequence[(sequence.indexOf(place) + (event.key === "ArrowRight" ? 1 : 3)) % 4];
         }
     });
@@ -94,7 +94,7 @@
         cv.width = w * scale;
         cv.height = h * scale;
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        const scene = place === "marginalia" ? $("#room") : place === "essays" ? $("#dusk") : $("#night");
+        const scene = place === "gleanings" ? $("#room") : place === "essays" ? $("#dusk") : $("#night");
         const style = getComputedStyle(scene);
         const sh = scene.clientHeight,
             sw = scene.clientWidth,
@@ -151,7 +151,7 @@
                 x = rr(1250, 1345);
                 y = rr(465, 790);
                 x += (y - 475) * rr(-0.1, 0.1);
-            } else if (place === "marginalia") {
+            } else if (place === "gleanings") {
                 x = rr(1030, 1410);
                 y = rr(442, 505);
             } else {

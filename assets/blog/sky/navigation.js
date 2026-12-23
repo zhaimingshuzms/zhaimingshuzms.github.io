@@ -97,6 +97,10 @@
     window.addEventListener("blur", () => fold());
 
     const markSection = () => {
+        // Bookmarks made before the section was renamed should open the same reading room.
+        if (body.hasAttribute("data-place") && location.hash === "#marginalia") {
+            history.replaceState(history.state, "", "#gleanings");
+        }
         const section = body.dataset.section || location.hash.slice(1).split("/")[0];
         for (const link of $$("a", blogLinks)) {
             if (link.hash === "#" + section) link.setAttribute("aria-current", "location");

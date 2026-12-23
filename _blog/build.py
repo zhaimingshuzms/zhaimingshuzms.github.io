@@ -71,6 +71,9 @@ def read_post(path: Path) -> Post:
     project = meta.get("project")
     if project is not None and not isinstance(project, str):
         raise ValueError(f"{path}: project must be a project slug from projects.yml")
+    # Keep drafts written with the original category key in 拾遗.
+    if project and project.strip() == "marginalia":
+        project = "gleanings"
     tags = meta.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
         raise ValueError(f"{path}: tags must be a list of strings")
@@ -201,7 +204,7 @@ def build(output: Path) -> None:
     catalog = {"profile": profile, "projects": []}
     search_index = []
     for project in projects:
-        if project.slug not in {"marginalia", "essays"}:
+        if project.slug not in {"gleanings", "essays"}:
             search_index.append({"title": project.name, "category": f"专题 · {len(project.posts)} 篇",
                                  "url": f"/blog/#projects/{project.slug}"})
         orders = [

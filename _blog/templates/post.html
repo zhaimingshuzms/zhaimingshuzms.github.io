@@ -11,7 +11,7 @@
     <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
 {% endblock %}
 {% block main %}
-{% set standalone = project.slug in ['marginalia', 'essays'] %}
+{% set standalone = project.slug in ['gleanings', 'essays'] %}
 {% set parent_url = '/blog/#' ~ project.slug if standalone else project.url %}
 <a class="back-link" href="{{ parent_url }}">← {{ project.name }}</a>
 <article>
