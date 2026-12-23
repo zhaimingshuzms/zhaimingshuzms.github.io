@@ -1,76 +1,329 @@
 <!doctype html>
-<html lang="zh-CN" class="night-blog">
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d1728">
-    <meta name="description" content="翟明舒的数学笔记与研究进展。">
-    <title>博客 · 翟明舒</title>
-    <link rel="stylesheet" href="/assets/site.css?v=night-sky">
-    <link rel="stylesheet" href="/assets/blog.css?v=projects">
-    <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
-    <script defer src="/assets/xiaoshu.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1728">
+<title>博客 · Mingshu Zhai</title>
+<meta name="description" content="翟明舒的博客 · 专题、拾遗与随笔">
+<link rel="preload" as="image" href="/assets/blog/sky/night.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/blog/sky/sky.css">
+    <link rel="stylesheet" href="/assets/blog/sky/navigation.css">
+    <script defer src="/assets/blog/sky/navigation.js"></script>
+<link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
+<script defer src="/assets/blog/sky/sky.js"></script>
+<script defer src="/assets/xiaoshu.js?v=2"></script>
 </head>
-<body>
-    <div class="blog-sky" aria-hidden="true">
-        <div class="celestial-chart">
-            <span class="sky-meridian"></span>
-            <span class="sky-ecliptic"></span>
-        </div>
+<body data-place="home">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="spark" d="M0 -8Q.85 -1 6.5 0Q.85 1 0 8Q-.85 1 -6.5 0Q-.85 -1 0 -8" fill="currentColor" stroke="none"/>
+
+<symbol id="constellation" viewBox="0 0 84 84">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="41" cy="42" r="27.8" stroke-width="1.05" stroke-dasharray="98 7 30 5 34 4" transform="rotate(-42 41 42)"/>
+<path d="M7 55Q1 69 44 48T71 26M17 48l13-14 11 11 15-20 9 17" stroke-width="1.05"/>
+<path d="M27 39 24 55l20 8 7-12M42 25l12 31" stroke-dasharray="1 3" stroke-width=".9" opacity=".65"/>
+<path d="M41 27v35M26 45h30" opacity=".7" stroke-width=".8"/>
+<circle cx="41" cy="45" r="9" stroke-width=".7"/>
+<use href="#spark" transform="translate(41 45) scale(1.7)"/>
+<use href="#spark" transform="translate(56 25) scale(1.1)"/>
+<use href="#spark" transform="translate(19 18) scale(.56)"/>
+<use href="#spark" transform="translate(66 63) scale(.6)"/>
+<g fill="currentColor"><circle cx="30" cy="34" r="2"/><circle cx="65" cy="42" r="1.7"/><circle cx="17" cy="48" r="1.6"/><circle cx="44" cy="63" r="1.5"/><circle cx="47" cy="8" r=".8"/><circle cx="24" cy="55" r="1.4"/><circle cx="29" cy="23" r=".9"/><circle cx="75" cy="53" r=".9"/></g>
+</g></symbol>
+<symbol id="book" viewBox="0 0 84 84">
+<g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4">
+<path d="M12 27Q27 24 42 35Q53 26 71 27v32q-16-2-29 6-12-8-30-6ZM42 35v30M8 32H5v32q19-3 34 4h6q13-7 33-4V32h-3"/>
+<path stroke-width="1" d="M8.6 30v31q21-1 31 5m35-36v31q-18-1-30 5M18 34q10 0 18 5m-18 1q10 0 18 5m-18 1q10 0 18 5m-18 1q7 0 12 2m18-13q8-5 17-6m-17 12q8-5 17-6m-17 12q6-4 17-6"/>
+<path d="M56 61v11l4-4 4 3V59"/><use href="#spark" transform="translate(41 18) scale(1.05)"/><use href="#spark" transform="translate(29 14) scale(.45)"/><use href="#spark" transform="translate(53 21) scale(.5)"/><circle cx="58" cy="12" r=".8"/>
+</g></symbol>
+<symbol id="moon" viewBox="0 0 84 84">
+<g stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+<path d="M53 39A20 20 0 0 1 35 11a19.3 19.3 0 1 0 22 27Z"/>
+<path stroke-width="1.15" d="M7 51q5 1 12 0l8-1m7 2 16-1m6 1 13-2 7 1M11 57l14-2 12 1 12-1 12 1 10-1M18 61l10-1m5 1 14-1m5 1 12-1m-37 6 13-1 9 1 7-1m-23 5 10 1 4-1"/>
+<use href="#spark" transform="translate(50 21) scale(.96)"/><use href="#spark" transform="translate(62 31) scale(.45)"/><use href="#spark" transform="translate(17 39) scale(.4)"/>
+<circle cx="46" cy="32" r=".8"/><circle cx="62" cy="12" r=".6"/>
+</g></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</defs></svg>
+<div class="stage" aria-hidden="true">
+  <div class="painting" id="night"></div><div class="painting" id="room"></div><div class="painting" id="dusk"></div>
+  <canvas id="life"></canvas>
+  <div class="shade homeShade"></div><div class="shade skyShade"></div><div class="shade roomShade"></div><div class="shade lakeShade"></div>
+  <div class="star-map"><div class="celestial-chart"><i class="sky-meridian"></i><i class="sky-ecliptic"></i></div></div>
+  <div class="chart">
+    <svg viewBox="0 0 860 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(430,380) rotate(-24)" stroke="#b9dfff" stroke-width=".78">
+       <circle r="319"/><circle r="326"/><circle r="263" stroke-dasharray="1 6" stroke-width="2.5"/><circle r="186"/>
+       <circle r="310" stroke-dasharray=".8 6.58" stroke-width="6"/>
+       <ellipse rx="316" ry="91"/><ellipse rx="146" ry="319"/><ellipse rx="319" ry="209"/>
+       <path d="M-372 0h744M0 -371v742"/>
+      </g>
+      <path d="M206 292 347 228 385 310 468 237 567 273 596 191 712 159 M347 228 466 123 468 237 385 310 431 403 561 381 567 273" stroke="currentColor" stroke-width="1.25"/>
+      <g fill="currentColor"><circle cx="206" cy="292" r="3"/><circle cx="347" cy="228" r="4"/><circle cx="468" cy="237" r="4"/><circle cx="567" cy="273" r="4"/><circle cx="596" cy="191" r="3"/><circle cx="712" cy="159" r="3"/><circle cx="466" cy="123" r="4"/><circle cx="431" cy="403" r="3"/><circle cx="561" cy="381" r="3"/></g>
+      <use href="#spark" transform="translate(385 310) scale(2.5)"/><use href="#spark" transform="translate(468 237) scale(1.7)"/>
+    </svg>
+  </div>
+</div>
+<div class="ui">
+<header class="sky-header">
+  <a class="brand" href="/" aria-label="Mingshu Zhai · 主站首页">
+    <span class="brand-mark" aria-hidden="true">MZ</span><span class="brand-name">Mingshu Zhai</span>
+  </a>
+  <nav class="sky-nav" aria-label="主导航">
+    <a href="/">Home</a>
+    <a href="/about/">About Me</a>
+    <div class="branch" id="blogBranch">
+      <button type="button" class="blog-toggle" id="blogToggle" aria-controls="blogLinks" aria-expanded="false">Blog<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      <div class="dropdown" id="blogLinks" lang="en" hidden>
+        <a class="blog-start" href="/blog/#home">Blog Home</a>
+        <a href="/blog/#projects">Projects</a>
+        <a href="/blog/#marginalia">Marginalia</a>
+        <a href="/blog/#essays">Essays</a>
+      </div>
     </div>
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="回到首页">
-            <span class="brand-mark">MZ</span>
-            <span class="brand-name">Mingshu Zhai</span>
-        </a>
-        <nav class="site-nav" aria-label="主导航">
-            <a href="/">Home</a>
-            <a href="/about/">About Me</a>
-            <a class="active" href="/blog/" aria-current="page">Blog</a>
-            <a href="/vision/">Vision</a>
-            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
-            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
-        </nav>
-    </header>
-    <main class="blog-main">
-<h1>博客项目</h1>
-<ul class="project-list">
-    <li>
-        <h2><a href="/blog/projects/borwein-integrals/">Borwein Integrals：从振荡积分到概率与高维几何</a></h2>
-        <p class="project-meta">
-            <span>1 篇文章</span>
-            <span>最近发表 <time datetime="2026-12-06">2026-12-06</time></span>
-        </p>
-    </li>
-    <li>
-        <h2><a href="/blog/projects/cardinal-arithmetic/">基数算术的抽象代数结构与公理化研究</a></h2>
-        <p class="project-meta">
-            <span>10 篇文章</span>
-            <span>最近发表 <time datetime="2026-12-22">2026-12-22</time></span>
-        </p>
-    </li>
-    <li>
-        <h2><a href="/blog/projects/think-and-practice/">Think &amp; Practice · 具身智能体的能力边界</a></h2>
-        <p class="project-meta">
-            <span>1 篇文章</span>
-            <span>最近发表 <time datetime="2026-12-17">2026-12-17</time></span>
-        </p>
-    </li>
-    <li>
-        <h2><a href="/blog/projects/integer-multiplication/">图灵机上的大整数乘法</a></h2>
-        <p class="project-meta">
-            <span>1 篇文章</span>
-            <span>最近发表 <time datetime="2026-12-13">2026-12-13</time></span>
-        </p>
-    </li>
-    <li>
-        <h2><a href="/blog/projects/modern-ai-systems/">现代 AI 系统的可达性与构建（适用于中国大陆）</a></h2>
-        <p class="project-meta">
-            <span>6 篇文章</span>
-            <span>最近发表 <time datetime="2026-12-20">2026-12-20</time></span>
-        </p>
-    </li>
-</ul>
-    </main>
+    <a href="/vision/">Vision</a>
+    <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
+    <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="find" aria-label="搜索文章" title="搜索文章  /"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16.2 16.2 5 5"/></svg><span>搜索</span></button>
+    <div class="branch mobile-branch" id="siteBranch">
+      <button type="button" id="siteToggle" aria-label="主站导航" aria-controls="siteLinks" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
+      <nav class="dropdown" id="siteLinks" aria-label="主站页面" hidden></nav>
+    </div>
+  </div>
+</header>
+<dialog id="blogSearch" aria-label="搜索文章">
+  <div class="searchBox">
+    <div class="field">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16.2 16.2 5 5"/></svg>
+      <input id="blogQuery" type="search" aria-label="输入关键词" placeholder="搜索专题、拾遗和随笔" autocomplete="off">
+      <button id="dismiss" type="button" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+    <div id="hits"></div>
+  </div>
+</dialog>
+<main>
+ <section id="home" aria-label="博客首页">
+   <div class="beacons" aria-hidden="true">
+      <a tabindex="-1" href="#projects" data-object="star"><i></i><span>星空 · 专题</span></a>
+      <a tabindex="-1" href="#marginalia" data-object="cabin"><i></i><span>书房 · 拾遗</span></a>
+      <a tabindex="-1" href="#essays" data-object="lake"><i></i><span>心湖 · 随笔</span></a>
+   </div>
+   <nav class="doors" aria-label="进入栏目">
+     <a href="#projects"><svg><use href="#constellation"/></svg><span><b>专题</b><em>Projects</em></span></a>
+     <a href="#marginalia"><svg><use href="#book"/></svg><span><b>拾遗</b><em>Marginalia</em></span></a>
+     <a href="#essays"><svg><use href="#moon"/></svg><span><b>随笔</b><em>Essays</em></span></a>
+   </nav>
+ </section>
+
+ <section id="inside" hidden>
+  <div id="folio" tabindex="-1">
+    <div data-route="projects" hidden>
+      <div class="heading"><h1>专题</h1><em>Projects</em></div>
+      <p class="lead">把一个问题，追到它的来处。</p>
+      <div class="index">
+            <div class="legend meta"><span class="flourish">研究与实践</span><span>5 个专题 · 19 篇</span></div>
+
+        <div class="rows">
+              <a class="row" href="#projects/cardinal-arithmetic">
+      <span>基数算术与序数</span>
+      <span class="side meta">10 篇<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="#projects/modern-ai-systems">
+      <span>现代 AI 系统的可达性与构建</span>
+      <span class="side meta">6 篇<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="#projects/think-and-practice">
+      <span>Think &amp; Practice</span>
+      <span class="side meta">1 篇<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="#projects/integer-multiplication">
+      <span>图灵机上的大整数乘法</span>
+      <span class="side meta">1 篇<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="#projects/borwein-integrals">
+      <span>Borwein 积分</span>
+      <span class="side meta">1 篇<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+      </div>
+    </div>
+    <div data-route="projects/cardinal-arithmetic" hidden>
+      <a class="return" href="#projects"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>全部专题</a>
+      <h1 class="title">基数算术的抽象代数结构与公理化研究</h1>
+      <div class="index">
+        <div class="legend meta"><span class="flourish">文章目录</span><a href="/blog/projects/cardinal-arithmetic/">摘要与排序 <svg class="icon" aria-hidden="true"><use href="#back"/></svg></a></div>
+        <div class="rows postRows">
+              <a class="row" href="/blog/ordinal-recursion-histories/">
+      <span>Side Quest 04：超限递归定理的前提能否进一步弱化？</span>
+      <span class="side meta">2026.12.22<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-multiplication/">
+      <span>序数乘法的递归定义与良序乘积</span>
+      <span class="side meta">2026.12.21<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-addition-congruence/">
+      <span>Side Quest 03：序数加法的同余关系——从有限尾项到商结构</span>
+      <span class="side meta">2026.12.13<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-addition-laws/">
+      <span>序数加法的结合律与交换律反例</span>
+      <span class="side meta">2026.12.10<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-order-sum/">
+      <span>Side Quest 02：为什么序数加法描述的是良序拼接？</span>
+      <span class="side meta">2026.12.09<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-addition/">
+      <span>序数加法的递归定义</span>
+      <span class="side meta">2026.12.08<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-limit-construction/">
+      <span>Side Quest 01：超越 ω——非零极限序数的构造</span>
+      <span class="side meta">2026.12.03<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-transfinite-recursion/">
+      <span>超限归纳与超限递归：从集合函数到序数上的类函数</span>
+      <span class="side meta">2026.12.02<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-limit-structure/">
+      <span>序数的极限结构：从实无限到超限递归</span>
+      <span class="side meta">2026.11.30<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/ordinal-numbers-foundations/">
+      <span>序数的集合论定义：从成员关系到超限顺序</span>
+      <span class="side meta">2026.11.28<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+      </div>
+    </div>
+    <div data-route="projects/modern-ai-systems" hidden>
+      <a class="return" href="#projects"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>全部专题</a>
+      <h1 class="title">现代 AI 系统的可达性与构建（适用于中国大陆）</h1>
+      <div class="index">
+        <div class="legend meta"><span class="flourish">文章目录</span><a href="/blog/projects/modern-ai-systems/">摘要与排序 <svg class="icon" aria-hidden="true"><use href="#back"/></svg></a></div>
+        <div class="rows postRows">
+              <a class="row" href="/blog/modern-ai-systems-claude/">
+      <span>05 · Final Boss：Claude</span>
+      <span class="side meta">2026.12.20<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/modern-ai-systems-plugins/">
+      <span>04 · 给 AI 安装新的能力：Plugin、Skill 与 MCP</span>
+      <span class="side meta">2026.12.17<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/modern-ai-systems-codex/">
+      <span>03 · 初试 Computer Use，用 Codex 或 DSH 操作电脑</span>
+      <span class="side meta">2026.12.16<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/modern-ai-systems-chatgpt/">
+      <span>02 · 用 iOS 订阅 ChatGPT</span>
+      <span class="side meta">2026.12.16<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/modern-ai-systems-dsh/">
+      <span>01 · 快速配置 DSH，画出第七页的图</span>
+      <span class="side meta">2026.12.15<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+              <a class="row" href="/blog/modern-ai-systems-outline/">
+      <span>前言</span>
+      <span class="side meta">2026.12.15<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+<nav class="post-meta" id="downloads" aria-label="专题 PDF 下载">
+    <span>PDF 下载</span>
+    <a class="back-link" href="/assets/blog/modern-ai-systems/chatgpt-codex-guide.pdf" download="现代AI系统的可达性与构建-ChatGPT与Codex实用指南.pdf">↓ ChatGPT 与 Codex 实用指南（13 页）</a>
+    <a class="back-link" href="/assets/blog/modern-ai-systems/multimedia-handout.pdf" download="现代AI系统的可达性与构建-多媒体讲义.pdf">↓ 专题多媒体讲义（32 页）</a>
+</nav>
+      </div>
+    </div>
+    <div data-route="projects/think-and-practice" hidden>
+      <a class="return" href="#projects"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>全部专题</a>
+      <h1 class="title">Think &amp; Practice · 具身智能体的能力边界</h1>
+      <div class="index">
+        <div class="legend meta"><span class="flourish">文章目录</span><a href="/blog/projects/think-and-practice/">摘要与排序 <svg class="icon" aria-hidden="true"><use href="#back"/></svg></a></div>
+        <div class="rows postRows">
+              <a class="row" href="/blog/think-and-practice-design/">
+      <span>Think &amp; Practice · 模型权重不变，机器人能学会新任务吗？</span>
+      <span class="side meta">2026.12.17<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+      </div>
+    </div>
+    <div data-route="projects/integer-multiplication" hidden>
+      <a class="return" href="#projects"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>全部专题</a>
+      <h1 class="title">图灵机上的大整数乘法</h1>
+      <div class="index">
+        <div class="legend meta"><span class="flourish">文章目录</span><a href="/blog/projects/integer-multiplication/">摘要与排序 <svg class="icon" aria-hidden="true"><use href="#back"/></svg></a></div>
+        <div class="rows postRows">
+              <a class="row" href="/blog/integer-multiplication-preface/">
+      <span>前言与目录 · 两个整数相乘，图灵机要走多少步？</span>
+      <span class="side meta">2026.12.13<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+      </div>
+    </div>
+    <div data-route="projects/borwein-integrals" hidden>
+      <a class="return" href="#projects"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>全部专题</a>
+      <h1 class="title">Borwein Integrals：从振荡积分到概率与高维几何</h1>
+      <div class="index">
+        <div class="legend meta"><span class="flourish">文章目录</span><a href="/blog/projects/borwein-integrals/">摘要与排序 <svg class="icon" aria-hidden="true"><use href="#back"/></svg></a></div>
+        <div class="rows postRows">
+              <a class="row" href="/blog/borwein-integrals-foundations/">
+      <span>Borwein 积分的起点：sinc 函数、广义积分与 Dirichlet 积分</span>
+      <span class="side meta">2026.12.06<svg class="icon" aria-hidden="true"><use href="#back"/></svg></span>
+    </a>
+
+        </div>
+      </div>
+    </div>
+    <div data-route="marginalia" hidden>
+      <div class="heading"><h1>拾遗</h1><em>Marginalia</em></div>
+      <p class="lead">有些文章读完以后，留下了一个问题。</p>
+      <div class="index">
+        <p class="meta empty">暂无文章</p>
+      </div>
+    </div>
+    <div data-route="essays" hidden>
+      <div class="heading"><h1>随笔</h1><em>Essays</em></div>
+      <p class="lead">在内心深处，另一个宇宙缓缓展开。</p>
+      <div class="index">
+        <p class="meta empty">暂无文章</p>
+      </div>
+    </div>
+  </div>
+ </section>
+ <noscript>
+   <style>.doors,.beacons,.tools,.branch{display:none!important}.sky-nav>a{display:block}.sky-nav{overflow:auto}</style>
+   <div id="fallback">
+<a href="/blog/projects/borwein-integrals/">Borwein Integrals：从振荡积分到概率与高维几何</a><a href="/blog/projects/cardinal-arithmetic/">基数算术的抽象代数结构与公理化研究</a><a href="/blog/projects/think-and-practice/">Think &amp; Practice · 具身智能体的能力边界</a><a href="/blog/projects/integer-multiplication/">图灵机上的大整数乘法</a><a href="/blog/projects/modern-ai-systems/">现代 AI 系统的可达性与构建（适用于中国大陆）</a>   </div>
+ </noscript>
+</main>
+</div>
 </body>
 </html>

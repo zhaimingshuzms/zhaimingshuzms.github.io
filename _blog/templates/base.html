@@ -8,31 +8,20 @@
     <title>{% block title %}博客{% endblock %} · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v={{ 'epigraph' if post is defined and post.epigraph else 'projects' }}">
+    <link rel="stylesheet" href="/assets/blog/sky/navigation.css">
+    <script defer src="/assets/blog/sky/navigation.js"></script>
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
     <script defer src="/assets/xiaoshu.js?v=2"></script>
 </head>
-<body>
+<body data-section="{{ project.slug if project.slug in ['marginalia', 'essays'] else 'projects' }}">
     <div class="blog-sky" aria-hidden="true">
         <div class="celestial-chart">
             <span class="sky-meridian"></span>
             <span class="sky-ecliptic"></span>
         </div>
     </div>
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="回到首页">
-            <span class="brand-mark">MZ</span>
-            <span class="brand-name">Mingshu Zhai</span>
-        </a>
-        <nav class="site-nav" aria-label="主导航">
-            <a href="/">Home</a>
-            <a href="/about/">About Me</a>
-            <a class="active" href="/blog/" aria-current="{% block current %}page{% endblock %}">Blog</a>
-            <a href="/vision/">Vision</a>
-            <a href="/CymNet/homepage.html" target="_blank" rel="noopener">CymNet</a>
-            <a href="/browser/base.html" target="_blank" rel="noopener">Scene</a>
-        </nav>
-    </header>
+    {% include "navigation.html" %}
     <main class="blog-main">
         {% block main %}{% endblock %}
     </main>

@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block description %}{{ post.summary or post.title }}{% endblock %}
 {% block title %}{{ post.title }}{% endblock %}
-{% block current %}location{% endblock %}
 {% block extra_head %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
@@ -12,7 +11,9 @@
     <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
 {% endblock %}
 {% block main %}
-<a class="back-link" href="{{ project.url }}">← {{ project.name }}</a>
+{% set standalone = project.slug in ['marginalia', 'essays'] %}
+{% set parent_url = '/blog/#' ~ project.slug if standalone else project.url %}
+<a class="back-link" href="{{ parent_url }}">← {{ project.name }}</a>
 <article>
     <header class="post-heading">
         <h1>{{ post.title }}</h1>
@@ -28,5 +29,5 @@
     </div>
 </article>
 <script type="application/json" id="blog-annotation-data">{{ annotations | tojson }}</script>
-<a class="back-link end-link" href="{{ project.url }}">← 返回项目文章列表</a>
+<a class="back-link end-link" href="{{ parent_url }}">← 返回{{ project.name if standalone else "项目文章列表" }}</a>
 {% endblock %}

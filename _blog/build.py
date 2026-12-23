@@ -199,7 +199,11 @@ def build(output: Path) -> None:
     profile = public_profile(SOURCE.parent / "zh/about/index.html", "/zh/about/")
     profile["en"] = public_profile(SOURCE.parent / "about/index.html", "/about/")
     catalog = {"profile": profile, "projects": []}
+    search_index = []
     for project in projects:
+        if project.slug not in {"marginalia", "essays"}:
+            search_index.append({"title": project.name, "category": f"专题 · {len(project.posts)} 篇",
+                                 "url": f"/blog/#projects/{project.slug}"})
         orders = [
             ("", "最新在前", project.posts),
             ("oldest/", "最早在前", sorted(project.posts, key=publication_key)),
@@ -217,10 +221,15 @@ def build(output: Path) -> None:
                      "date": post.date.isoformat()}
             entries.append(entry)
             document = {**entry, "sections": article_sections(body, post.title)}
+            # Load the search index only when a reader opens search. Index public text only.
+            sections = (part["title"] + " " + part["text"] for part in document["sections"])
+            search_index.append({**entry, "category": project.name,
+                                 "text": " ".join([post.summary, *post.tags, *sections])})
             path = Path("xiaoshu", "posts", f"{post.slug}.json")
             pages[path] = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
         catalog["projects"].append({"slug": project.slug, "name": project.name,
                                     "url": project.url, "posts": entries})
+    pages[Path("search.json")] = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")) + "\n"
     pages[Path("xiaoshu", "catalog.json")] = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     # Keep old article links working without listing merged posts in the catalog.
     for redirect in (SOURCE / "redirects").glob("*.html"):
