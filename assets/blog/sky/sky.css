@@ -1,6 +1,6 @@
 @font-face {
     font-family: Lake;
-    src: url(lake.woff) format("woff");
+    src: url(lake.woff?v=verse) format("woff");
     font-display: swap;
 }
 @font-face {

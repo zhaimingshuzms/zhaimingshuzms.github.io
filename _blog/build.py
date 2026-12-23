@@ -71,9 +71,6 @@ def read_post(path: Path) -> Post:
     project = meta.get("project")
     if project is not None and not isinstance(project, str):
         raise ValueError(f"{path}: project must be a project slug from projects.yml")
-    # Keep drafts written with the original category key in 拾遗.
-    if project and project.strip() == "marginalia":
-        project = "gleanings"
     tags = meta.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
         raise ValueError(f"{path}: tags must be a list of strings")

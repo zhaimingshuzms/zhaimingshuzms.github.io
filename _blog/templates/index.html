@@ -8,9 +8,9 @@
 <title>博客 · Mingshu Zhai</title>
 <meta name="description" content="翟明舒的博客 · 专题、拾遗与随笔">
 <link rel="preload" as="image" href="/assets/blog/sky/night.webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/blog/sky/sky.css?v=gleanings">
+<link rel="stylesheet" href="/assets/blog/sky/sky.css?v=verse">
     <link rel="stylesheet" href="/assets/blog/sky/navigation.css">
-    <script defer src="/assets/blog/sky/navigation.js?v=gleanings"></script>
+    <script defer src="/assets/blog/sky/navigation.js?v=verse"></script>
 <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
 <script defer src="/assets/blog/sky/sky.js?v=gleanings"></script>
 <script defer src="/assets/xiaoshu.js?v=2"></script>
@@ -104,7 +104,7 @@
     {% set collections = projects | rejectattr('slug', 'in', ['gleanings','essays']) | sort(attribute='posts.0.date', reverse=true) %}
     <div data-route="projects" hidden>
       <div class="heading"><h1>专题</h1><em>Projects</em></div>
-      <p class="lead">把一个问题，追到它的来处。</p>
+      <p class="lead">仰首问星辰</p>
       <div class="index">
         {{ legend('研究与实践', collections | length ~ ' 个专题 · ' ~ collections | map(attribute='posts') | map('length') | sum ~ ' 篇') }}
         <div class="rows">
@@ -130,8 +130,8 @@
     </div>
     {% endfor %}
     {% for slug, title, label, lead, caption in [
-        ('gleanings', '拾遗', 'Gleanings', '有些文章读完以后，留下了一个问题。', '书页与批注'),
-        ('essays', '随笔', 'Essays', '在内心深处，另一个宇宙缓缓展开。', '湖畔短章')] %}
+        ('gleanings', '拾遗', 'Gleanings', '开卷见人间', '书页与批注'),
+        ('essays', '随笔', 'Essays', '掩扉照此心', '湖畔短章')] %}
     {% set section = projects | selectattr("slug", "equalto", slug) | first %}
     <div data-route="{{ slug }}" hidden>
       <div class="heading"><h1>{{ title }}</h1><em>{{ label }}</em></div>
