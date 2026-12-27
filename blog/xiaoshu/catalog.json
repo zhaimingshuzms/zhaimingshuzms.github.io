@@ -106,6 +106,19 @@
       ]
     },
     {
+      "slug": "essays",
+      "name": "随笔",
+      "url": "/blog/projects/essays/",
+      "posts": [
+        {
+          "slug": "meng-zihan-transfer",
+          "title": "孟子涵的转学申请与东南大学行政楼传闻",
+          "url": "/blog/meng-zihan-transfer/",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
       "slug": "think-and-practice",
       "name": "Think & Practice · 具身智能体的能力边界",
       "url": "/blog/projects/think-and-practice/",
