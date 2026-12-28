@@ -1,3 +1,5 @@
+{% set section = project.slug if project.slug in ['gleanings', 'essays'] else 'projects' %}
+{% set standalone_post = post is defined and section != 'projects' %}
 <!doctype html>
 <html lang="zh-CN" class="night-blog">
 <head>
@@ -8,19 +10,26 @@
     <title>{% block title %}博客{% endblock %} · 翟明舒</title>
     <link rel="stylesheet" href="/assets/site.css?v=night-sky">
     <link rel="stylesheet" href="/assets/blog.css?v={{ 'epigraph' if post is defined and post.epigraph else 'projects' }}">
+    {% if standalone_post %}
+    <link rel="stylesheet" href="/assets/blog/sky/reading.css">
+    {% endif %}
     <link rel="stylesheet" href="/assets/blog/sky/navigation.css">
     <script defer src="/assets/blog/sky/navigation.js"></script>
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="/assets/xiaoshu.css?v=2">
     <script defer src="/assets/xiaoshu.js?v=2"></script>
 </head>
-<body data-section="{{ project.slug if project.slug in ['gleanings', 'essays'] else 'projects' }}">
+<body data-section="{{ section }}">
+    {% if standalone_post %}
+    <div class="reading-scene" aria-hidden="true"></div>
+    {% else %}
     <div class="blog-sky" aria-hidden="true">
         <div class="celestial-chart">
             <span class="sky-meridian"></span>
             <span class="sky-ecliptic"></span>
         </div>
     </div>
+    {% endif %}
     {% include "navigation.html" %}
     <main class="blog-main">
         {% block main %}{% endblock %}

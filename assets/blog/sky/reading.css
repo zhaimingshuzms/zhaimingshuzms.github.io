@@ -1,0 +1,50 @@
+/* A single fixed painting stays behind the article, even on long pages. */
+.reading-scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+@media print, (forced-colors: active), (prefers-contrast: more) {
+    .reading-scene { display: none; }
+}
+
+/* 拾遗 · Keep the window cool and the lamplight warm. */
+body[data-section="gleanings"] .reading-scene {
+    background-color: #121522;
+    background-position: 72% 50%;
+    background-image:
+        radial-gradient(ellipse 29% 41% at 90% 48%, #d5812416, transparent),
+        linear-gradient(90deg, #10131f26, #10131f99 var(--gutter), #10131fb3 45%,
+            #14132096 calc(100% - var(--gutter)), #1413203d),
+        linear-gradient(180deg, #384669, #6c7186 20%, #915d38 42%, #a76a42 72%, #393349),
+        url(room.webp);
+    background-blend-mode: normal, normal, multiply, normal;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    body[data-section="gleanings"] .reading-scene {
+        background-position: 89% 50%;
+    }
+}
+
+/* 随笔 · Keep the moon in view and the brighter sunset in the margins. */
+body[data-section="essays"] .reading-scene {
+    background-color: #091428;
+    background-image:
+        linear-gradient(to right, transparent calc(var(--gutter) - 9rem), #020b2098 var(--gutter),
+            #020b2098 calc(100% - var(--gutter)), transparent calc(100% - var(--gutter) + 9rem)),
+        linear-gradient(#071328ea, #071227cb 9%, #05071b6f 16% 19%,
+            #07162b9f 41%, #09182f83 67%, #061122ed),
+        url(dusk.webp);
+    background-position: 74% 18%;
+}
+
+@media (min-aspect-ratio: 3/2) {
+    body[data-section="essays"] .reading-scene {
+        background-position: right 18%;
+    }
+}
