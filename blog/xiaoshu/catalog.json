@@ -112,6 +112,19 @@
       ]
     },
     {
+      "slug": "essays",
+      "name": "随笔",
+      "url": "/blog/projects/essays/",
+      "posts": [
+        {
+          "slug": "winter-night",
+          "title": "如果AI在一切劳动上做的更好，什么是人类的价值",
+          "url": "/blog/winter-night/",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
       "slug": "think-and-practice",
       "name": "Think & Practice · 具身智能体的能力边界",
       "url": "/blog/projects/think-and-practice/",
