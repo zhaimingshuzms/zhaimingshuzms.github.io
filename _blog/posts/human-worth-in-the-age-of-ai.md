@@ -1,7 +1,7 @@
 ---
 title: 如果AI在一切劳动上做的更好，什么是人类的价值
 date: 2026-12-28
-slug: winter-night
+slug: human-worth-in-the-age-of-ai
 project: essays
 tags:
   - 生活
