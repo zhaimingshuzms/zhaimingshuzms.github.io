@@ -98,23 +98,16 @@
       "url": "/blog/projects/gleanings/",
       "posts": [
         {
-          "slug": "gleanings-001-sergey-levine",
-          "title": "拾遗 001｜ Physical Intelligence Sergey Levine 访谈",
-          "url": "/blog/gleanings-001-sergey-levine/",
-          "date": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "slug": "essays",
-      "name": "随笔",
-      "url": "/blog/projects/essays/",
-      "posts": [
-        {
           "slug": "meng-zihan-transfer",
           "title": "孟子涵的转学申请与东南大学行政楼传闻",
           "url": "/blog/meng-zihan-transfer/",
           "date": "2026-12-26"
+        },
+        {
+          "slug": "gleanings-001-sergey-levine",
+          "title": "拾遗 001｜ Physical Intelligence Sergey Levine 访谈",
+          "url": "/blog/gleanings-001-sergey-levine/",
+          "date": "2026-12-23"
         }
       ]
     },
