@@ -2,7 +2,7 @@
 title: 孟子涵的转学申请与东南大学行政楼传闻
 date: '2026-12-26'
 slug: meng-zihan-transfer
-project: essays
+project: gleanings
 tags:
 - 公共事件
 - 教育
