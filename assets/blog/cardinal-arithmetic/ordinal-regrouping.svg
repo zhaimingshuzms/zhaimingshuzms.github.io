@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="326" viewBox="0 0 740 326" role="img" aria-labelledby="title desc">
+  <title id="title">十二个点的两种分组</title>
+  <desc id="desc">上排为 (2 · 3) · 2，每三个二元组组成一个大块，共两个大块。下排为 2 · (3 · 2)，六个位置各展开为两个点。两排都依次排列编号 0 到 11 的点。</desc>
+  <style>
+    text { text-anchor: middle; }
+    .formula { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; font-size: 34px; fill: #e4effe; }
+    .ord { text-decoration: underline; }
+    .number { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 25px; font-weight: 500; fill: #0e192b; }
+  </style>
+  <defs>
+    <g id="pair">
+      <rect x="-51" y="-32" width="102" height="64" rx="10" fill="#0e192b" stroke="currentColor" stroke-opacity=".75" stroke-width="1.8"/>
+      <circle cx="-23" r="21" fill="currentColor"/>
+      <circle cx="23" r="21" fill="currentColor"/>
+    </g>
+    <g id="row">
+      <g color="#a2c5ff">
+        <use xlink:href="#pair" x="79"/>
+        <use xlink:href="#pair" x="194"/>
+        <use xlink:href="#pair" x="309"/>
+      </g>
+      <g color="#82dbce">
+        <use xlink:href="#pair" x="431"/>
+        <use xlink:href="#pair" x="546"/>
+        <use xlink:href="#pair" x="661"/>
+      </g>
+      <g class="number" transform="translate(0 9)">
+        <text x="56">0</text><text x="102">1</text>
+        <text x="171">2</text><text x="217">3</text>
+        <text x="286">4</text><text x="332">5</text>
+        <text x="408">6</text><text x="454">7</text>
+        <text x="523">8</text><text x="569">9</text>
+        <text x="638">10</text><text x="684">11</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="740" height="326" rx="16" fill="#0e192b"/>
+  <text class="formula" x="370" y="42">(<tspan class="ord">2</tspan> · <tspan class="ord">3</tspan>) · <tspan class="ord">2</tspan></text>
+  <rect x="18" y="63" width="348" height="88" rx="16" fill="#1b2b46" stroke="#a2c5ff" stroke-width="2"/>
+  <rect x="374" y="63" width="348" height="88" rx="16" fill="#14303a" stroke="#82dbce" stroke-width="2"/>
+  <use xlink:href="#row" y="107"/>
+  <path d="M20 170H720" stroke="#678099" stroke-dasharray="4 6" stroke-opacity=".7"/>
+  <text class="formula" x="370" y="211"><tspan class="ord">2</tspan> · (<tspan class="ord">3</tspan> · <tspan class="ord">2</tspan>)</text>
+  <use xlink:href="#row" y="272"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="350" viewBox="0 0 740 350" role="img" aria-labelledby="title desc">
+  <title id="title">按块的编号拆分良序乘积</title>
+  <desc id="desc">取 β 为 3，γ 为 2。上排的五个块都具有序型 α，下排在第三个块与第四个块之间分开。前段序型为 α · β，后段序型为 α · γ，拼接时所有块的次序保持不变。</desc>
+  <style>
+    text { text-anchor: middle; font-family: "Cambria Math", "Times New Roman", "Liberation Serif", serif; }
+    .formula { font-size: 34px; fill: #e4effe; }
+    .greek { font-style: italic; }
+    .brace { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .block { stroke-width: 1.8; stroke: currentColor; stroke-opacity: .75; }
+  </style>
+  <defs>
+    <g id="block">
+      <rect class="block" x="-61" y="-33" width="122" height="66" rx="10"/>
+      <text y="11" class="greek" font-size="40" fill="currentColor">α</text>
+    </g>
+    <g id="front" fill="#1b2b46" color="#a2c5ff">
+      <use xlink:href="#block"/>
+      <use xlink:href="#block" x="136"/>
+      <use xlink:href="#block" x="272"/>
+    </g>
+    <g id="back" fill="#14303a" color="#82dbce">
+      <use xlink:href="#block"/>
+      <use xlink:href="#block" x="136"/>
+    </g>
+  </defs>
+  <rect width="740" height="350" rx="16" fill="#0e192b"/>
+  <text x="370" y="36" class="formula"><tspan class="greek">β</tspan> + <tspan class="greek">γ</tspan></text>
+  <path class="brace" stroke="#b9cde5" d="M37 72V64Q37 58 43 58H360L370 48L380 58H697Q703 58 703 64V72"/>
+  <use xlink:href="#front" x="98" y="115"/>
+  <use xlink:href="#back" x="506" y="115"/>
+  <path d="M370 159V191M360 181L370 191L380 181" class="brace" stroke="#ffcb81" style="stroke-width:3"/>
+  <use xlink:href="#front" x="82" y="235"/>
+  <use xlink:href="#back" x="522" y="235"/>
+  <text x="438" y="246" class="formula">+</text>
+  <path class="brace" stroke="#a2c5ff" d="M21 278V286Q21 292 27 292H208L218 302L228 292H409Q415 292 415 286V278"/>
+  <path class="brace" stroke="#82dbce" d="M461 278V286Q461 292 467 292H580L590 302L600 292H713Q719 292 719 286V278"/>
+  <text x="218" y="333" font-size="34" fill="#c4d9ff"><tspan class="greek">α</tspan> · <tspan class="greek">β</tspan></text>
+  <text x="590" y="333" font-size="34" fill="#a6ede4"><tspan class="greek">α</tspan> · <tspan class="greek">γ</tspan></text>
+</svg>

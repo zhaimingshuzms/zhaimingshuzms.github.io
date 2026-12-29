@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="396" viewBox="0 0 740 396" role="img" aria-labelledby="title desc">
+  <title id="title">两列点的两种排列</title>
+  <desc id="desc">上排把一个蓝点和一个青点配成一组，再依自然数顺序排列各组，序型为 ω。下排先排出全体蓝点再排出全体青点，序型为 ω 加 ω。第一个青点前面已有无穷多个蓝点。</desc>
+  <style>
+    text { font: 24px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #d2e2f3; }
+    .math { font: 32px "Cambria Math", "Times New Roman", "Liberation Serif", serif; fill: #e4effe; }
+    .num { text-decoration: underline; }
+    .a { fill: #a2c5ff; }
+    .b { fill: #82dbce; }
+    .brace { stroke-width: 2; stroke-linecap: round; fill: none; }
+  </style>
+  <defs>
+    <g id="pair">
+      <rect x="-38" y="-25" width="76" height="50" rx="10" fill="#15253a" stroke="#678099" stroke-width="1.6"/>
+      <circle class="a" cx="-16" r="10"/><circle class="b" cx="16" r="10"/>
+    </g>
+    <g id="ellipsis">
+      <circle cx="-14" r="3.3"/><circle r="3.3"/><circle cx="14" r="3.3"/>
+    </g>
+    <g id="sequence">
+      <circle r="10"/><circle cx="43" r="10"/><circle cx="86" r="10"/>
+      <circle cx="129" r="10"/><circle cx="172" r="10"/><circle cx="215" r="10"/>
+      <use xlink:href="#ellipsis" x="272"/>
+    </g>
+  </defs>
+  <rect width="740" height="396" rx="16" fill="#0e192b"/>
+  <text x="34" y="47">先拼接，再重复 ω 次</text>
+  <text class="math" x="706" y="47" text-anchor="end">(<tspan class="num">1</tspan> + <tspan class="num">1</tspan>) · <tspan font-style="italic">ω</tspan></text>
+  <g transform="translate(72 96)">
+    <use xlink:href="#pair"/><use xlink:href="#pair" x="88"/><use xlink:href="#pair" x="176"/>
+    <use xlink:href="#pair" x="264"/><use xlink:href="#pair" x="352"/><use xlink:href="#pair" x="440"/>
+    <use xlink:href="#pair" x="528"/><use xlink:href="#ellipsis" x="611" fill="#d2e2f3"/>
+  </g>
+  <path class="brace" d="M34 131V135Q34 142 41 142H360L370 151L380 142H699Q706 142 706 135V131" stroke="#a2bcd7"/>
+  <text class="math" x="370" y="181" text-anchor="middle" font-style="italic">ω</text>
+  <path d="M28 198H712" stroke="#678099" stroke-opacity=".65" stroke-dasharray="5 7"/>
+  <text x="34" y="243">分别重复 ω 次，再拼接</text>
+  <text class="math" x="706" y="243" text-anchor="end"><tspan class="num">1</tspan> · <tspan font-style="italic">ω</tspan> + <tspan class="num">1</tspan> · <tspan font-style="italic">ω</tspan></text>
+  <rect x="34" y="267" width="323" height="50" rx="10" fill="#1b2b46"/>
+  <rect x="383" y="267" width="323" height="50" rx="10" fill="#14303a"/>
+  <use xlink:href="#sequence" class="a" x="56" y="292"/>
+  <use xlink:href="#sequence" class="b" x="405" y="292"/>
+  <path class="brace" stroke="#81a7de" d="M34 327V331Q34 338 41 338H186L196 347L206 338H350Q357 338 357 331V327"/>
+  <path class="brace" stroke="#62b8ad" d="M383 327V331Q383 338 390 338H534L544 347L554 338H699Q706 338 706 331V327"/>
+  <g text-anchor="middle">
+    <text class="math a" x="196" y="377" font-style="italic">ω</text>
+    <text class="math" x="370" y="377">+</text>
+    <text class="math b" x="544" y="377" font-style="italic">ω</text>
+  </g>
+</svg>

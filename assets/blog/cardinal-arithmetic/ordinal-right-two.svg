@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="434" viewBox="0 0 740 434" role="img" aria-labelledby="title desc">
+  <title id="title">同样的两个额外点，有限尾项的长度却不同</title>
+  <desc id="desc">上排重复两次 ω 加一。第一个金色点与后一段蓝色点共同组成序型 ω，末尾只留下第二个金色点，得到 ω 乘二加一。下排将两个金色点都放在两份 ω 之后，得到 ω 乘二加二。</desc>
+  <style>
+    text { font: 33px "Cambria Math", "Times New Roman", "Liberation Serif", serif; text-anchor: middle; fill: #e4effe; }
+    .num { text-decoration: underline; }
+    .omega { fill: #c4d9ff; font-style: italic; }
+    .tail { fill: #ffdaa4; }
+    .brace { stroke-width: 2; stroke-linecap: round; fill: none; }
+    .note { font: 23px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #d2e2f3; }
+  </style>
+  <defs>
+    <g id="sequence" fill="#a2c5ff">
+      <circle r="9"/><circle cx="36" r="9"/><circle cx="72" r="9"/>
+      <circle cx="108" r="9"/><circle cx="144" r="9"/><circle cx="180" r="9"/>
+      <circle cx="218" r="3"/><circle cx="231" r="3"/><circle cx="244" r="3"/>
+    </g>
+    <circle id="extra" r="10" fill="#ffcb81"/>
+  </defs>
+  <rect width="740" height="434" rx="16" fill="#0e192b"/>
+  <text x="370" y="46">(<tspan font-style="italic">ω</tspan> + <tspan class="num">1</tspan>) · <tspan class="num">2</tspan> = <tspan font-style="italic">ω</tspan> · <tspan class="num">2</tspan> + <tspan class="num">1</tspan></text>
+  <g transform="translate(0 96)">
+    <rect x="34" y="-25" width="327" height="50" rx="10" fill="#1b2b46" stroke="#678099" stroke-width="1.6"/>
+    <rect x="379" y="-25" width="327" height="50" rx="10" fill="#1b2b46" stroke="#678099" stroke-width="1.6"/>
+    <use xlink:href="#sequence" x="56"/><use xlink:href="#extra" x="338"/>
+    <use xlink:href="#sequence" x="401"/><use xlink:href="#extra" x="683"/>
+  </g>
+  <g class="brace">
+    <path stroke="#81a7de" d="M34 130V134Q34 141 41 141H164L174 150L184 141H307Q314 141 314 134V130"/>
+    <path stroke="#81a7de" d="M322 130V134Q322 141 329 141H480L490 150L500 141H652Q659 141 659 134V130"/>
+    <path stroke="#ffcb81" d="M666 130V134Q666 141 673 141H675L683 150L691 141H693Q700 141 700 134V130"/>
+  </g>
+  <text class="omega" x="174" y="181">ω</text>
+  <text class="omega" x="490" y="181">ω</text>
+  <text class="num tail" x="683" y="181">1</text>
+  <text class="note" x="370" y="221">第一个金色点与后一段蓝点共同排成一份 ω</text>
+  <path d="M28 244H712" stroke="#678099" stroke-opacity=".65" stroke-dasharray="5 7"/>
+  <text x="370" y="289"><tspan font-style="italic">ω</tspan> · <tspan class="num">2</tspan> + <tspan class="num">1</tspan> · <tspan class="num">2</tspan> = <tspan font-style="italic">ω</tspan> · <tspan class="num">2</tspan> + <tspan class="num">2</tspan></text>
+  <g transform="translate(0 336)">
+    <rect x="34" y="-25" width="280" height="50" rx="10" fill="#1b2b46"/>
+    <rect x="332" y="-25" width="280" height="50" rx="10" fill="#1b2b46"/>
+    <rect x="630" y="-25" width="76" height="50" rx="10" fill="#352e2a"/>
+    <use xlink:href="#sequence" x="56"/><use xlink:href="#sequence" x="354"/>
+    <use xlink:href="#extra" x="651"/><use xlink:href="#extra" x="685"/>
+  </g>
+  <g class="brace">
+    <path stroke="#81a7de" d="M34 370V374Q34 381 41 381H164L174 390L184 381H307Q314 381 314 374V370"/>
+    <path stroke="#81a7de" d="M332 370V374Q332 381 339 381H462L472 390L482 381H605Q612 381 612 374V370"/>
+    <path stroke="#ffcb81" d="M630 370V374Q630 381 637 381H658L668 390L678 381H699Q706 381 706 374V370"/>
+  </g>
+  <text class="omega" x="174" y="420">ω</text>
+  <text class="omega" x="472" y="420">ω</text>
+  <text class="num tail" x="668" y="420">2</text>
+</svg>

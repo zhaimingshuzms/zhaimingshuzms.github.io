@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="352" viewBox="0 0 740 352" role="img" aria-labelledby="title desc">
+  <title id="title">重复三次时各块的次序</title>
+  <desc id="desc">上排依次为 A₁、B₁、A₂、B₂、A₃、B₃。下排先排三份 A，再排三份 B。连接同一块的线在中间交叉，例如 B₁ 原本先于 A₂，重排后却在 A₂ 之后。</desc>
+  <style>
+    text { font: 34px "Cambria Math", "Times New Roman", "Liberation Serif", serif; text-anchor: middle; fill: #e4effe; }
+    .num { text-decoration: underline; }
+    .a { fill: #c4d9ff; }
+    .b { fill: #a6ede4; }
+    .group { fill: none; stroke: #678099; stroke-width: 1.7; }
+    .guide { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <rect id="a" x="-48" y="-28" width="96" height="56" rx="8" fill="#1b2b46" stroke="#81a7de" stroke-width="1.6"/>
+    <rect id="b" x="-48" y="-28" width="96" height="56" rx="8" fill="#14303a" stroke="#62b8ad" stroke-width="1.6"/>
+  </defs>
+  <rect width="740" height="352" rx="16" fill="#0e192b"/>
+  <text x="370" y="45">(<tspan font-style="italic">α</tspan> + <tspan font-style="italic">β</tspan>) · <tspan class="num">3</tspan></text>
+  <g class="group">
+    <rect x="32" y="66" width="220" height="80" rx="14"/>
+    <rect x="260" y="66" width="220" height="80" rx="14"/>
+    <rect x="488" y="66" width="220" height="80" rx="14"/>
+    <rect x="32" y="206" width="334" height="80" rx="14"/>
+    <rect x="374" y="206" width="334" height="80" rx="14"/>
+  </g>
+  <g transform="translate(85 106)">
+    <use xlink:href="#a"/><use xlink:href="#b" x="114"/><use xlink:href="#a" x="228"/>
+    <use xlink:href="#b" x="342"/><use xlink:href="#a" x="456"/><use xlink:href="#b" x="570"/>
+    <text class="a" y="11">A₁</text><text class="b" x="114" y="11">B₁</text>
+    <text class="a" x="228" y="11">A₂</text><text class="b" x="342" y="11">B₂</text>
+    <text class="a" x="456" y="11">A₃</text><text class="b" x="570" y="11">B₃</text>
+  </g>
+  <g class="guide">
+    <path stroke="#81a7de" d="M85 146V206 M313 146C313 175 199 177 199 206 M541 146C541 175 313 177 313 206"/>
+    <path stroke="#0e192b" stroke-width="8" d="M199 149C199 175 427 177 427 203 M427 149C427 175 541 177 541 203"/>
+    <path stroke="#62b8ad" d="M199 146C199 175 427 177 427 206 M427 146C427 175 541 177 541 206 M655 146V206"/>
+  </g>
+  <g transform="translate(85 246)">
+    <use xlink:href="#a"/><use xlink:href="#a" x="114"/><use xlink:href="#a" x="228"/>
+    <use xlink:href="#b" x="342"/><use xlink:href="#b" x="456"/><use xlink:href="#b" x="570"/>
+    <text class="a" y="11">A₁</text><text class="a" x="114" y="11">A₂</text>
+    <text class="a" x="228" y="11">A₃</text><text class="b" x="342" y="11">B₁</text>
+    <text class="b" x="456" y="11">B₂</text><text class="b" x="570" y="11">B₃</text>
+  </g>
+  <text x="370" y="331"><tspan font-style="italic">α</tspan> · <tspan class="num">3</tspan> + <tspan font-style="italic">β</tspan> · <tspan class="num">3</tspan></text>
+</svg>
