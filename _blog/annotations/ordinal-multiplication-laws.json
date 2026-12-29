@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "232a17d3-d5f1-41f6-a8df-681af560214e",
+      "anchor": {
+        "block": "b-b3f16c2d",
+        "kind": "math",
+        "quote": "\n\\boxed{\n(\\omega+\\underline1)\\cdot\\underline n\n=\\omega\\cdot\\underline n+\\underline1.\n}\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "$\\omega$吸收了他前面的常数项，但不能吸收后面的"
+    },
+    {
+      "id": "d72b7830-6648-4796-b8c6-6baab40646ab",
+      "anchor": {
+        "block": "b-e56e38ef",
+        "kind": "text",
+        "quote": "定理 24（右分配律成立的充要条件）",
+        "prefix": "",
+        "suffix": "。 对于任意序数 $\\gamma$，以下三个命题等价。",
+        "start": 0
+      },
+      "body": "这说了两件事，第一件事是满足右分配律只需要用$\\omega$和$1$检验就行，其实也不一定是这两个，用什么一般的序数应该也可以；第二件事是只有$\\underline{0}$和$\\underline{1}$满足一般意义上的右分配律"
+    },
+    {
+      "id": "636f93ae-3235-4fa8-9f12-e2548714fda4",
+      "anchor": {
+        "block": "b-2f69d96e",
+        "kind": "math",
+        "quote": "\n[\\alpha]\\cdot[\\beta]\n:=[\\alpha\\cdot\\beta]\n",
+        "prefix": "",
+        "suffix": "",
+        "start": 0
+      },
+      "body": "非常有趣的问题"
+    }
+  ]
+}
