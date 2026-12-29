@@ -1,0 +1,123 @@
+{
+  "slug": "ordinal-multiplication-laws",
+  "title": "序数乘法的结合律与分配律",
+  "url": "/blog/ordinal-multiplication-laws/",
+  "date": "2026-12-29",
+  "sections": [
+    {
+      "title": "序数乘法的结合律与分配律",
+      "anchor": "",
+      "text": "基数算术的抽象代数结构与公理化研究 · 基础笔记 07\n\n在上一篇中，我们通过超限递归定义了序数乘法，并证明了它与良序乘积之间的等价性。\n\n至此，我们已经在全体序数组成的真类上定义了两种二元运算。\n\n$$(\\mathrm{Ord},+,\\cdot)$$\n\n对于自然数而言，加法与乘法之间具有许多我们习以为常的代数性质。例如，对于任意自然数 $a,b,c$，都有\n\n$$\\begin{aligned}\n(ab)c&=a(bc),\\\\\na(b+c)&=ab+ac,\\\\\n(a+b)c&=ac+bc.\n\\end{aligned}$$\n\n这些等式使得我们能够自由地展开、合并以及重新组织一个代数表达式。\n\n然而，我们已经知道，当运算对象从自然数扩展到任意序数时，加法与乘法的交换律均不再成立。\n\n那么，结合律和分配律是否仍然成立？\n\n更进一步，如果某条代数律不再普遍成立，我们能否准确地刻画它成立的条件？"
+    },
+    {
+      "title": "0. 记号与前置结论",
+      "anchor": "记号与前置结论",
+      "text": "沿用前文的记号，$m,n$ 表示自然数，$\\underline m,\\underline n$ 表示对应的有限序数，希腊字母表示任意序数。本文将序数加法 $+_{\\mathrm{ord}}$ 与序数乘法 $\\cdot_{\\mathrm{ord}}$ 分别简写为 $+$ 与 $\\cdot$。\n\n我们需要用到以下几个已经建立的结论。\n\n第一，序数加法的结合律。 根据基础笔记 05 中的定理 17，对于任意序数 $\\alpha,\\beta,\\gamma$，有\n\n$$(\\alpha+\\beta)+\\gamma\n=\\alpha+(\\beta+\\gamma).$$\n\n第二，序数乘法的递归定义。 根据基础笔记 06 中的定义 19，对于任意序数 $\\alpha,\\beta$ 以及任意非零极限序数 $\\lambda$，有\n\n$$\\begin{aligned}\n\\alpha\\cdot\\underline0&=\\underline0,\\\\\n\\alpha\\cdot S(\\beta)&=\\alpha\\cdot\\beta+\\alpha,\\\\\n\\alpha\\cdot\\lambda\n&=\\sup_{\\xi<\\lambda}(\\alpha\\cdot\\xi).\n\\end{aligned}$$\n\n第三，序数乘法的良序乘积解释。 根据定理 19，\n\n$$\\alpha\\cdot\\beta\n=\\operatorname{otp}(\\beta\\times\\alpha,\\prec),$$\n\n其中\n\n$$(\\xi,\\eta)\\prec(\\xi',\\eta')\n\\iff\n\\xi<\\xi'\n\\quad\\lor\\quad\n(\\xi=\\xi'\\land\\eta<\\eta').$$\n\n换言之，$\\alpha\\cdot\\beta$ 描述了按照序型 $\\beta$ 排列的若干份序型为 $\\alpha$ 的良序。\n\n第四，以 $\\omega$ 为除数的唯一分解。 根据定理 20，对于任意序数 $\\gamma$，存在唯一的序数 $\\xi$ 和自然数 $n$，使得\n\n$$\\gamma=\\omega\\cdot\\xi+\\underline n.$$\n\n本文第 6 节将再次用到这一分解。"
+    },
+    {
+      "title": "1. 乘法的零元与单位元",
+      "anchor": "乘法的零元与单位元",
+      "text": "在考察乘法的结合律之前，我们先确定两个最基本的序数在乘法中所扮演的角色。"
+    },
+    {
+      "title": "1.1 零序数是乘法的双侧吸收元",
+      "anchor": "零序数是乘法的双侧吸收元",
+      "text": "根据乘法的递归定义，立即得到\n\n$$\\alpha\\cdot\\underline0=\\underline0.$$\n\n那么，交换两个参数以后呢？\n\n考虑 $\\underline0\\cdot\\alpha$。根据良序乘积的解释，其底层集合为\n\n$$\\alpha\\times\\underline0\n=\\alpha\\times\\varnothing\n=\\varnothing.$$\n\n空良序的序型恰好是零序数，因此 $\\underline0\\cdot\\alpha=\\underline0$。\n\n综上，对于任意序数 $\\alpha$，都有\n\n$$\\boxed{\n\\underline0\\cdot\\alpha\n=\\alpha\\cdot\\underline0\n=\\underline0.\n}$$\n\n我们称 $\\underline0$ 为序数乘法的双侧吸收元（absorbing element）。"
+    },
+    {
+      "title": "1.2 序数一是乘法的双侧单位元",
+      "anchor": "序数一是乘法的双侧单位元",
+      "text": "首先，根据乘法的后继规则，\n\n$$\\begin{aligned}\n\\alpha\\cdot\\underline1\n&=\\alpha\\cdot S(\\underline0)\\\\\n&=\\alpha\\cdot\\underline0+\\alpha\\\\\n&=\\underline0+\\alpha\\\\\n&=\\alpha.\n\\end{aligned}$$\n\n再考虑 $\\underline1\\cdot\\alpha$。对应的良序乘积为\n\n$$\\alpha\\times\\underline1\n=\\{(\\xi,\\underline0):\\xi\\in\\alpha\\}.$$\n\n定义映射\n\n$$\\begin{aligned}\nf:\\alpha\\times\\underline1&\\longrightarrow\\alpha,\\\\\n(\\xi,\\underline0)&\\longmapsto\\xi.\n\\end{aligned}$$\n\n显然，$f$ 是双射。另一方面，根据字典序的定义，\n\n$$(\\xi,\\underline0)\\prec(\\eta,\\underline0)\n\\iff\\xi<\\eta.$$\n\n因此 $f$ 是序同构，从而 $\\underline1\\cdot\\alpha=\\alpha$。\n\n于是我们得到\n\n$$\\boxed{\n\\underline1\\cdot\\alpha\n=\\alpha\\cdot\\underline1\n=\\alpha.\n}$$\n\n这说明 $\\underline1$ 是序数乘法的双侧单位元（identity element）。"
+    },
+    {
+      "title": "2. 序数乘法的结合律",
+      "anchor": "序数乘法的结合律",
+      "text": "定理 21（序数乘法的结合律）。 对于任意序数 $\\alpha,\\beta,\\gamma$，都有\n\n$$\\boxed{\n(\\alpha\\cdot\\beta)\\cdot\\gamma\n=\\alpha\\cdot(\\beta\\cdot\\gamma).\n}$$\n\n在正式证明之前，我们先来理解等式两侧分别描述了怎样的良序。"
+    },
+    {
+      "title": "2.1 同一个良序的两种分组方式",
+      "anchor": "同一个良序的两种分组方式",
+      "text": "假设\n\n$$\\alpha=\\underline2,\\qquad\n\\beta=\\underline3,\\qquad\n\\gamma=\\underline2.$$\n\n对于左侧的表达式\n\n$$(\\underline2\\cdot\\underline3)\\cdot\\underline2,$$\n\n我们首先将每两个元素组成一个小块，再将三个小块组成一个大块，最后排列两个这样的大块。\n\n对于右侧的表达式\n\n$$\\underline2\\cdot(\\underline3\\cdot\\underline2),$$\n\n我们首先确定六个小块的排列顺序，再将每一个小块展开为两个元素。\n\n图 1　两种分组方式中，任意两个元素之间的先后关系均保持不变。\n图 1　两种分组方式中，任意两个元素之间的先后关系均保持不变。\n\n在有限的例子中，我们很容易观察到这一点。但是，当三个参数均允许取任意无限序数时，我们不能再依赖有限图示来判断两个良序是否具有相同的序型。我们需要构造一个序同构。"
+    },
+    {
+      "title": "2.2 良序乘积与序同构的相容性",
+      "anchor": "良序乘积与序同构的相容性",
+      "text": "这里有一个需要提前处理的细节。\n\n根据良序乘积的定义，$\\alpha\\cdot\\beta$ 是一个标准序数，而 $\\beta\\times\\alpha$ 是一个带有字典序的集合。二者具有相同的序型，但作为集合未必相等。\n\n那么，在进行第二次乘法时，我们是否可以直接使用这个带有字典序的集合代替相应的标准序数？\n\n引理 7.1。 设 $A,A',B,B'$ 是四个良序集合，且\n\n$$A\\cong A',\\qquad B\\cong B'.$$\n\n则在字典序下，\n\n$$B\\times A\\cong B'\\times A'.$$\n\n证明。 取序同构\n\n$$f:A\\longrightarrow A',\n\\qquad\ng:B\\longrightarrow B'.$$\n\n定义映射\n\n$$\\begin{aligned}\nF:B\\times A&\\longrightarrow B'\\times A',\\\\\n(b,a)&\\longmapsto(g(b),f(a)).\n\\end{aligned}$$\n\n由于 $f,g$ 均为双射，$F$ 也是双射。以下用 $<$ 表示各个良序集合自身的严格序。根据字典序的定义，\n\n$$\\begin{aligned}\n&(b,a)\\prec(b',a')\\\\\n\\iff{}&\nb<b'\\lor(b=b'\\land a<a')\\\\\n\\iff{}&\ng(b)<g(b')\\\\\n&\\lor\\bigl(g(b)=g(b')\\land f(a)<f(a')\\bigr)\\\\\n\\iff{}&\nF(b,a)\\prec F(b',a').\n\\end{aligned}$$\n\n故 $F$ 为序同构。$\\square$\n\n这个引理意味着，良序乘积的序型只取决于两个参与运算的良序各自的序型。因此，我们可以直接使用尚未回归标准序数的良序乘积继续进行运算。"
+    },
+    {
+      "title": "2.3 结合律的证明",
+      "anchor": "结合律的证明",
+      "text": "现在回到定理 21。\n\n根据定理 19 与引理 7.1，左侧的序数 $(\\alpha\\cdot\\beta)\\cdot\\gamma$ 可以表示为以下良序的序型。\n\n$$X=\\gamma\\times(\\beta\\times\\alpha).$$\n\n其中的任意一个元素具有形式 $(\\zeta,(\\eta,\\xi))$，满足\n\n$$\\zeta\\in\\gamma,\\qquad\n\\eta\\in\\beta,\\qquad\n\\xi\\in\\alpha.$$\n\n类似地，右侧的序数 $\\alpha\\cdot(\\beta\\cdot\\gamma)$ 可以表示为以下良序的序型。\n\n$$Y=(\\gamma\\times\\beta)\\times\\alpha.$$\n\n其中的任意一个元素具有形式 $((\\zeta,\\eta),\\xi)$。\n\n考虑映射\n\n$$\\begin{aligned}\nF:X&\\longrightarrow Y,\\\\\n(\\zeta,(\\eta,\\xi))\n&\\longmapsto((\\zeta,\\eta),\\xi).\n\\end{aligned}$$\n\n显然，该映射具有逆映射\n\n$$((\\zeta,\\eta),\\xi)\n\\longmapsto(\\zeta,(\\eta,\\xi)).$$\n\n因此 $F$ 是双射。接下来考察两个良序的比较规则。\n\n在 $X$ 中，优先比较 $\\zeta$，当 $\\zeta$ 相同时比较 $\\eta$，最后才比较 $\\xi$。\n\n在 $Y$ 中，首先比较有序对 $(\\zeta,\\eta)$，当它们相同时再比较 $\\xi$。\n\n将两者的字典序定义分别展开，得到完全相同的条件。\n\n$$\\begin{aligned}\n&\\zeta<\\zeta'\\\\\n{}\\lor{}&\n(\\zeta=\\zeta'\\land\\eta<\\eta')\\\\\n{}\\lor{}&\n(\\zeta=\\zeta'\\land\\eta=\\eta'\n\\land\\xi<\\xi').\n\\end{aligned}$$\n\n因此\n\n$$x\\prec_X y\n\\iff F(x)\\prec_Y F(y).$$\n\n故 $F$ 为序同构。由序型的唯一性，$\\operatorname{otp}(X)=\\operatorname{otp}(Y)$，即\n\n$$\\boxed{\n(\\alpha\\cdot\\beta)\\cdot\\gamma\n=\\alpha\\cdot(\\beta\\cdot\\gamma).\n}$$\n\n定理得证。$\\square$\n\n至此，我们已经证明，序数乘法在全体序数组成的真类上满足幺半群的两条运算公理，即结合律与双侧单位元律。\n\n而上一篇中的等式 $\\underline2\\cdot\\omega<\\omega\\cdot\\underline2$ 说明这一乘法不具有交换性。"
+    },
+    {
+      "title": "3. 序数乘法对加法的左分配律",
+      "anchor": "序数乘法对加法的左分配律",
+      "text": "定理 22（左分配律）。 对于任意序数 $\\alpha,\\beta,\\gamma$，都有\n\n$$\\boxed{\n\\alpha\\cdot(\\beta+\\gamma)\n=\\alpha\\cdot\\beta+\\alpha\\cdot\\gamma.\n}$$"
+    },
+    {
+      "title": "3.1 如何理解左分配律？",
+      "anchor": "如何理解左分配律",
+      "text": "根据上一节的讨论，表达式 $\\alpha\\cdot(\\beta+\\gamma)$ 描述了按照序型 $\\beta+\\gamma$ 排列的若干份 $\\alpha$。\n\n而我们已经知道，序数加法本身具有良序拼接的解释。因此，可以将全部的块分为先后排列的两部分。\n\n• 第一部分的块按照序型 $\\beta$ 排列。\n• 第二部分的块按照序型 $\\gamma$ 排列。\n• 每一个块内部都具有序型 $\\alpha$。\n\n图 2　图中取 β 为三、γ 为二。将块的编号分成两个连续的部分，所有元素的相对次序保持不变。\n图 2　图中取 β 为三、γ 为二。将块的编号分成两个连续的部分，所有元素的相对次序保持不变。\n\n第一部分整体具有序型 $\\alpha\\cdot\\beta$，第二部分整体具有序型 $\\alpha\\cdot\\gamma$。将它们拼接起来，恰好得到等式右侧。"
+    },
+    {
+      "title": "3.2 左分配律的证明",
+      "anchor": "左分配律的证明",
+      "text": "沿用 Side Quest 02 中良序拼接的记号，令\n\n$$B\\sqcup C\n=\n(\\{\\underline0\\}\\times B)\n\\cup\n(\\{\\underline1\\}\\times C).$$\n\n分别记\n\n$$\\ell(x)=(\\underline0,x),\n\\qquad\nr(y)=(\\underline1,y).$$\n\n在这个拼接良序中，所有带有左标签的点均排在所有带有右标签的点之前，各部分内部保持原有的顺序。\n\n根据良序拼接与良序乘积的解释，等式左侧对应的良序可以取为\n\n$$X=(\\beta\\sqcup\\gamma)\\times\\alpha.$$\n\n等式右侧对应的良序可以取为\n\n$$Y=(\\beta\\times\\alpha)\n\\sqcup(\\gamma\\times\\alpha).$$\n\n定义映射 $F:X\\to Y$，令\n\n$$\\begin{aligned}\nF\\bigl((\\ell(\\eta),\\xi)\\bigr)&=\\ell((\\eta,\\xi)),\\\\\nF\\bigl((r(\\zeta),\\xi)\\bigr)&=r((\\zeta,\\xi)),\n\\end{aligned}$$\n\n其中 $\\eta\\in\\beta,\\ \\zeta\\in\\gamma,\\ \\xi\\in\\alpha$。\n\n这一映射仅仅改变了标签所在的位置，因此是双射。下面验证它保持顺序。\n\n任取 $X$ 中的两个元素，分为以下三种情况。\n\n情况一，两个元素均带有左标签。 此时两个元素之间的先后关系完全由 $\\beta\\times\\alpha$ 上的字典序决定。经过 $F$ 以后，它们仍然按照相同的字典序排列。\n\n情况二，两个元素均带有右标签。 同理，两个元素之间的先后关系完全由 $\\gamma\\times\\alpha$ 上的字典序决定，经过 $F$ 后保持不变。\n\n情况三，两个元素分别带有不同的标签。 由良序拼接的定义，在 $X$ 和 $Y$ 中，带有左标签的元素均排在带有右标签的元素之前。\n\n因此，对于任意 $x,y\\in X$，均有\n\n$$x\\prec_X y\n\\iff F(x)\\prec_Y F(y).$$\n\n故 $F$ 为序同构。由序型的唯一性得到\n\n$$\\boxed{\n\\alpha\\cdot(\\beta+\\gamma)\n=\\alpha\\cdot\\beta+\\alpha\\cdot\\gamma.\n}$$\n\n定理得证。$\\square$"
+    },
+    {
+      "title": "4. 右分配律为什么会失效？",
+      "anchor": "右分配律为什么会失效",
+      "text": "现在，我们自然地希望证明另一条分配律。\n\n$$(\\alpha+\\beta)\\cdot\\gamma\n\\overset{?}{=}\n\\alpha\\cdot\\gamma+\\beta\\cdot\\gamma.$$\n\n然而，如果尝试模仿上一节的证明，就会遇到一个新的问题。"
+    },
+    {
+      "title": "4.1 拼接发生在什么位置？",
+      "anchor": "拼接发生在什么位置",
+      "text": "在左分配律中，发生拼接的是各个块的编号所组成的良序。\n\n而在右分配律中，发生拼接的是每一个块内部的良序。\n\n假设一个块由两个部分 $A$ 和 $B$ 组成，序型分别为 $\\alpha$ 和 $\\beta$。当我们重复排列三个这样的块时，得到的顺序为\n\n$$(A+B)+(A+B)+(A+B).$$\n\n而如果先分别排列三份 $A$ 和三份 $B$，再将它们拼接，得到的顺序为\n\n$$(A+A+A)+(B+B+B).$$\n\n这里的加号表示良序拼接。给每一份 $A$ 和 $B$ 标上编号，就能看出哪些部分调换了次序。\n\n图 3　原本排在 A₂ 之前的 B₁，在重新排列后出现在 A₂ 之后。\n图 3　原本排在 A₂ 之前的 B₁，在重新排列后出现在 A₂ 之后。\n\n这里的重新排列改变了部分元素之间的先后关系。\n\n当然，这只能说明按照原有元素身份建立的自然双射未必是序同构，还不能排除存在其他序同构的可能性。\n\n为了严格否定右分配律，我们需要找到两个确实具有不同序型的良序。"
+    },
+    {
+      "title": "4.2 一个最简单的反例",
+      "anchor": "一个最简单的反例",
+      "text": "取\n\n$$\\alpha=\\beta=\\underline1,\\qquad\n\\gamma=\\omega.$$\n\n根据基础笔记 06 已经得到的计算结果，等式左侧为\n\n$$\\begin{aligned}\n(\\underline1+\\underline1)\\cdot\\omega\n&=\\underline2\\cdot\\omega\\\\\n&=\\omega.\n\\end{aligned}$$\n\n另一方面，由乘法单位元的性质，等式右侧为\n\n$$\\begin{aligned}\n\\underline1\\cdot\\omega\n+\\underline1\\cdot\\omega\n&=\\omega+\\omega\\\\\n&=\\omega\\cdot\\underline2.\n\\end{aligned}$$\n\n而 $\\omega<\\omega\\cdot\\underline2$，因此\n\n$$\\boxed{\n(\\underline1+\\underline1)\\cdot\\omega\n\\ne\n\\underline1\\cdot\\omega\n+\\underline1\\cdot\\omega.\n}$$\n\n图 4　第一种排列中的每个点之前都只有有限多个点。第二种排列中的每个青色点之前都已经存在无限多个点。\n图 4　第一种排列中的每个点之前都只有有限多个点。第二种排列中的每个青色点之前都已经存在无限多个点。\n\n这也给出了一个直接从良序结构出发的解释。\n\n在第一种排列中，任意一个元素之前都只有有限多个元素。在第二种排列中，第二份 $\\omega$ 的第一个元素之前就已经存在无限多个元素。\n\n由于序同构必须保持每一个元素之前的初段的序型，因此这两个良序不可能序同构。\n\n序数乘法的右分配律由此失效。"
+    },
+    {
+      "title": "5. 如果右乘数是有限序数呢？",
+      "anchor": "如果右乘数是有限序数呢",
+      "text": "在刚才的反例中，我们使用了无限序数 $\\omega$ 作为右乘数。\n\n一个自然的猜想是，右分配律的失效是否源自无限次重复排列的过程？\n\n如果我们只允许重复有限次，右分配律是否仍然成立？\n\n考虑\n\n$$\\alpha=\\omega,\\qquad\n\\beta=\\underline1,\\qquad\n\\gamma=\\underline2.$$\n\n首先计算左侧。\n\n$$\\begin{aligned}\n(\\omega+\\underline1)\\cdot\\underline2\n&=(\\omega+\\underline1)+(\\omega+\\underline1)\\\\\n&=\\omega+(\\underline1+\\omega)+\\underline1\\\\\n&=\\omega+\\omega+\\underline1\\\\\n&=\\omega\\cdot\\underline2+\\underline1.\n\\end{aligned}$$\n\n其中第三步使用了基础笔记 05中已经证明的等式\n\n$$\\underline1+\\omega=\\omega.$$\n\n再计算右侧。\n\n$$\\omega\\cdot\\underline2\n+\\underline1\\cdot\\underline2\n=\\omega\\cdot\\underline2+\\underline2.$$\n\n显然，\n\n$$\\omega\\cdot\\underline2+\\underline1\n<\n\\omega\\cdot\\underline2+\\underline2.$$\n\n因此，即使右乘数仅仅取为 $\\underline2$，右分配律依然可能失效。\n\n图 5　两个金色点都还在。上排第一个金色点与后面的一段共同组成序型 ω，只有最后一个点形成有限尾项。\n图 5　两个金色点都还在。上排第一个金色点与后面的一段共同组成序型 ω，只有最后一个点形成有限尾项。\n\n这个例子中真正起作用的是 $\\underline1+\\omega=\\omega$。\n\n在重复排列两份 $\\omega+\\underline1$ 的过程中，第一份末尾的那个点出现在第二份 $\\omega$ 之前。它与后面的 $\\omega$ 共同组成的良序仍然具有序型 $\\omega$。只有最后一个点形成了有限尾项。\n\n如果继续重复三次、四次，甚至任意多次，会发生什么呢？"
+    },
+    {
+      "title": "6. 重复排列若干份 $\\omega+\\underline1$",
+      "anchor": "重复排列若干份欧米伽加一",
+      "text": "为了进一步研究右分配律的成立条件，我们先计算一个特殊的序数乘积。\n\n$$(\\omega+\\underline1)\\cdot\\gamma.$$"
+    },
+    {
+      "title": "6.1 重复有限次",
+      "anchor": "重复有限次",
+      "text": "先列出前几个结果。\n\n$\\gamma$\n | $(\\omega+\\underline1)\\cdot\\gamma$\n\n\n\n\n$\\underline0$\n | $\\underline0$\n\n\n$\\underline1$\n | $\\omega+\\underline1$\n\n\n$\\underline2$\n | $\\omega\\cdot\\underline2+\\underline1$\n\n\n$\\underline3$\n | $\\omega\\cdot\\underline3+\\underline1$\n\n\n$\\underline4$\n | $\\omega\\cdot\\underline4+\\underline1$\n\n\n$\\vdots$\n | $\\vdots$\n\n我们可以得到以下猜想。\n\n引理 7.2。 对于任意正自然数 $n$，都有\n\n$$\\boxed{\n(\\omega+\\underline1)\\cdot\\underline n\n=\\omega\\cdot\\underline n+\\underline1.\n}$$\n\n证明。 对 $n$ 进行数学归纳。\n\n当 $n=1$ 时，由乘法单位元的性质，结论显然成立。\n\n假设对于某个 $n\\geq1$，已有\n\n$$(\\omega+\\underline1)\\cdot\\underline n\n=\\omega\\cdot\\underline n+\\underline1.$$\n\n根据乘法的后继规则，\n\n$$\\begin{aligned}\n&(\\omega+\\underline1)\\cdot\\underline{n+1}\\\\\n={}&(\\omega+\\underline1)\\cdot\\underline n\n+(\\omega+\\underline1)\\\\\n={}&(\\omega\\cdot\\underline n+\\underline1)\n+(\\omega+\\underline1)\\\\\n={}&\\omega\\cdot\\underline n\n+(\\underline1+\\omega)+\\underline1\\\\\n={}&\\omega\\cdot\\underline n+\\omega+\\underline1\\\\\n={}&\\omega\\cdot\\underline{n+1}+\\underline1.\n\\end{aligned}$$\n\n故由数学归纳法，结论对于任意正自然数 $n$ 均成立。$\\square$"
+    },
+    {
+      "title": "6.2 重复 $\\omega$ 次",
+      "anchor": "重复第一个无限序数次",
+      "text": "现在将右乘数取为第一个无限序数 $\\omega$。根据乘法的极限规则，\n\n$$(\\omega+\\underline1)\\cdot\\omega\n=\n\\sup_{n\\in\\mathbb N}\n\\bigl((\\omega+\\underline1)\\cdot\\underline n\\bigr).$$\n\n根据引理 7.2，对于任意正自然数 $n$，均有\n\n$$\\begin{aligned}\n\\omega\\cdot\\underline n\n&\\leq(\\omega+\\underline1)\\cdot\\underline n\\\\\n&<\\omega\\cdot\\underline{n+1}.\n\\end{aligned}$$\n\n当 $n=0$ 时，上式化为 $\\underline0\\leq\\underline0<\\omega$，同样成立。\n\n这里使用了一个简单的事实。对于任意序数 $\\rho$，只要 $\\mu<\\nu$，就有\n\n$$\\rho+\\mu<\\rho+\\nu.$$\n\n这是因为将 $\\rho$ 与 $\\mu$ 拼接所得的良序，恰好是将 $\\rho$ 与 $\\nu$ 拼接所得良序的一个真初段。取 $\\rho=\\omega\\cdot\\underline n$，再用 $\\underline1<\\omega$，便得到上面的严格不等式。\n\n对上述夹在两端之间的乘积取上确界，得到\n\n$$\\begin{aligned}\n\\sup_{n\\in\\mathbb N}\n(\\omega\\cdot\\underline n)\n&\\leq(\\omega+\\underline1)\\cdot\\omega\\\\\n&\\leq\\sup_{n\\in\\mathbb N}\n(\\omega\\cdot\\underline{n+1}).\n\\end{aligned}$$\n\n左右两端的上确界相等，因为右边的序列仅仅略去了左边的第一项零序数。根据乘法的极限规则，两端均等于 $\\omega\\cdot\\omega$。\n\n因此\n\n$$\\boxed{\n(\\omega+\\underline1)\\cdot\\omega\n=\\omega\\cdot\\omega.\n}$$\n\n这里出现了一个很有意思的现象。每一次非零有限次重复排列之后，所得序数都具有一个长度为一的有限尾项。然而，在取上确界之后，这个有限尾项消失了。\n\n原因在于，每一个位于某一块末尾的点之后，都还存在下一份 $\\omega$。整个排列中不存在最后一块，因此也没有最后一个需要单独保留的点。"
+    },
+    {
+      "title": "6.3 重复任意序数次",
+      "anchor": "重复任意序数次",
+      "text": "现在，我们可以使用上一篇建立的唯一分解定理，将上述两个结论推广到任意序数。\n\n定理 23。 对于任意序数 $\\gamma$，都有\n\n$$\\boxed{\n(\\omega+\\underline1)\\cdot\\gamma\n=\n\\begin{cases}\n\\omega\\cdot\\gamma,\n&\\gamma=\\underline0\\text{ 或为非零极限序数},\\\\\n\\omega\\cdot\\gamma+\\underline1,\n&\\gamma\\text{ 为后继序数}.\n\\end{cases}\n}$$\n\n证明。 根据定理 20，存在唯一的序数 $\\xi$ 和自然数 $n$，使得\n\n$$\\gamma=\\omega\\cdot\\xi+\\underline n.$$\n\n于是，根据刚刚证明的左分配律，\n\n$$\\begin{aligned}\n&(\\omega+\\underline1)\\cdot\\gamma\\\\\n={}&(\\omega+\\underline1)\n\\cdot(\\omega\\cdot\\xi+\\underline n)\\\\\n={}&(\\omega+\\underline1)\\cdot(\\omega\\cdot\\xi)\\\\\n&+(\\omega+\\underline1)\\cdot\\underline n.\n\\end{aligned}$$\n\n对于第一项，利用乘法结合律和上一小节的结论，\n\n$$\\begin{aligned}\n&(\\omega+\\underline1)\\cdot(\\omega\\cdot\\xi)\\\\\n={}&\\bigl((\\omega+\\underline1)\\cdot\\omega\\bigr)\n\\cdot\\xi\\\\\n={}&(\\omega\\cdot\\omega)\\cdot\\xi\\\\\n={}&\\omega\\cdot(\\omega\\cdot\\xi).\n\\end{aligned}$$\n\n因此\n\n$$\\begin{aligned}\n(\\omega+\\underline1)\\cdot\\gamma\n={}&\\omega\\cdot(\\omega\\cdot\\xi)\\\\\n&+(\\omega+\\underline1)\\cdot\\underline n.\n\\end{aligned}$$\n\n接下来分两种情况讨论。\n\n情况一，$n=0$。\n\n此时 $\\gamma=\\omega\\cdot\\xi$。根据有限尾项分解定理，$\\gamma$ 为零序数或非零极限序数。于是\n\n$$\\begin{aligned}\n(\\omega+\\underline1)\\cdot\\gamma\n&=\\omega\\cdot(\\omega\\cdot\\xi)+\\underline0\\\\\n&=\\omega\\cdot\\gamma.\n\\end{aligned}$$\n\n情况二，$n>0$。\n\n此时 $\\gamma$ 为后继序数。根据引理 7.2，\n\n$$\\begin{aligned}\n&(\\omega+\\underline1)\\cdot\\gamma\\\\\n={}&\\omega\\cdot(\\omega\\cdot\\xi)\n+(\\omega\\cdot\\underline n+\\underline1)\\\\\n={}&\\bigl(\\omega\\cdot(\\omega\\cdot\\xi)\n+\\omega\\cdot\\underline n\\bigr)+\\underline1\\\\\n={}&\\omega\\cdot(\\omega\\cdot\\xi+\\underline n)\n+\\underline1\\\\\n={}&\\omega\\cdot\\gamma+\\underline1.\n\\end{aligned}$$\n\n两种情况合并即得结论。$\\square$\n\n这个定理还给出了一个统一的不等式。对于任意序数 $\\gamma$，都有\n\n$$\\boxed{\n\\omega\\cdot\\gamma\n\\leq(\\omega+\\underline1)\\cdot\\gamma\n\\leq\\omega\\cdot\\gamma+\\underline1.\n}$$\n\n无论我们重复排列多少份 $\\omega+\\underline1$，最终能够保留下来的有限尾项至多只有一个点。"
+    },
+    {
+      "title": "7. 右分配律成立的充要条件",
+      "anchor": "右分配律成立的充要条件",
+      "text": "现在，我们终于可以回答本文最开始提出的问题。\n\n对于一个固定的序数 $\\gamma$，什么时候右分配律能够对任意两个序数成立？\n\n为此，定义右乘映射\n\n$$\\begin{aligned}\nR_\\gamma:\\mathrm{Ord}&\\longrightarrow\\mathrm{Ord},\\\\\n\\alpha&\\longmapsto\\alpha\\cdot\\gamma.\n\\end{aligned}$$\n\n我们希望知道，哪些右乘映射能够保持序数加法，即满足\n\n$$R_\\gamma(\\alpha+\\beta)\n=R_\\gamma(\\alpha)+R_\\gamma(\\beta).$$\n\n定理 24（右分配律成立的充要条件）。 对于任意序数 $\\gamma$，以下三个命题等价。\n\n1. 对于任意序数 $\\alpha,\\beta$，都有\n$$(\\alpha+\\beta)\\cdot\\gamma\n =\\alpha\\cdot\\gamma+\\beta\\cdot\\gamma.$$\n2. 对于特定的两个序数 $\\omega,\\underline1$，有\n$$(\\omega+\\underline1)\\cdot\\gamma\n =\\omega\\cdot\\gamma+\\underline1\\cdot\\gamma.$$\n3. $\\gamma=\\underline0$ 或 $\\gamma=\\underline1$。\n\n证明。\n\n第一步，证明 $1\\Rightarrow2$。 由于命题 1 对于任意两个序数成立，直接取 $\\alpha=\\omega,\\ \\beta=\\underline1$ 即可得到命题 2。\n\n第二步，证明 $2\\Rightarrow3$。 假设命题 2 成立，即\n\n$$(\\omega+\\underline1)\\cdot\\gamma\n=\\omega\\cdot\\gamma+\\underline1\\cdot\\gamma.$$\n\n根据乘法单位元的性质，\n\n$$(\\omega+\\underline1)\\cdot\\gamma\n=\\omega\\cdot\\gamma+\\gamma.$$\n\n另一方面，根据定理 23，\n\n$$(\\omega+\\underline1)\\cdot\\gamma\n\\leq\\omega\\cdot\\gamma+\\underline1.$$\n\n因此\n\n$$\\omega\\cdot\\gamma+\\gamma\n\\leq\\omega\\cdot\\gamma+\\underline1.$$\n\n如果 $\\gamma>\\underline1$，由序数加法对右参数的严格递增性，应当有\n\n$$\\omega\\cdot\\gamma+\\underline1\n<\n\\omega\\cdot\\gamma+\\gamma.$$\n\n产生矛盾。因此 $\\gamma\\leq\\underline1$。又因为 $\\underline1=\\{\\underline0\\}$，所以\n\n$$\\gamma=\\underline0\n\\quad\\lor\\quad\n\\gamma=\\underline1.$$\n\n第三步，证明 $3\\Rightarrow1$。 若 $\\gamma=\\underline0$，则\n\n$$\\begin{aligned}\n(\\alpha+\\beta)\\cdot\\underline0\n&=\\underline0\\\\\n&=\\underline0+\\underline0\\\\\n&=\\alpha\\cdot\\underline0+\\beta\\cdot\\underline0.\n\\end{aligned}$$\n\n若 $\\gamma=\\underline1$，则\n\n$$\\begin{aligned}\n(\\alpha+\\beta)\\cdot\\underline1\n&=\\alpha+\\beta\\\\\n&=\\alpha\\cdot\\underline1+\\beta\\cdot\\underline1.\n\\end{aligned}$$\n\n因此，两种情况下右分配律均对任意序数 $\\alpha,\\beta$ 成立。\n\n综上，三个命题等价。$\\square$\n\n我们可以将这个结论简洁地写成\n\n$$\\boxed{\n\\begin{gathered}\n\\forall\\alpha,\\beta\\in\\mathrm{Ord},\\\\\n(\\alpha+\\beta)\\cdot\\gamma\n=\\alpha\\cdot\\gamma+\\beta\\cdot\\gamma\n\\end{gathered}\n\\iff\n\\gamma\\in\\{\\underline0,\\underline1\\}.\n}$$\n\n这里需要特别注意量词的位置。\n\n这个定理并没有断言当 $\\gamma>\\underline1$ 时，右分配律对于任意两个加数都不成立。例如，当三个序数都是有限序数时，右分配律依旧成立。\n\n定理真正说明的是，对于每一个大于 $\\underline1$ 的右乘数，我们都可以找到一对加数，使得右分配律失效。\n\n而且，这对加数甚至可以始终取为\n\n$$\\boxed{\\alpha=\\omega,\\qquad\\beta=\\underline1.}$$"
+    },
+    {
+      "title": "8. 序数算术的代数结构",
+      "anchor": "序数算术的代数结构",
+      "text": "经过前面几篇的讨论，我们现在可以系统地整理序数加法与乘法所满足的代数性质。表中省略了乘号。\n\n代数性质\n | 运算公式\n | 是否成立\n\n\n\n\n加法单位元\n | $\\underline0+\\alpha=\\alpha+\\underline0=\\alpha$\n | 成立\n\n\n加法结合律\n | $(\\alpha+\\beta)+\\gamma=\\alpha+(\\beta+\\gamma)$\n | 成立\n\n\n加法交换律\n | $\\alpha+\\beta=\\beta+\\alpha$\n | 不成立\n\n\n乘法吸收元\n | $\\underline0\\alpha=\\alpha\\underline0=\\underline0$\n | 成立\n\n\n乘法单位元\n | $\\underline1\\alpha=\\alpha\\underline1=\\alpha$\n | 成立\n\n\n乘法结合律\n | $(\\alpha\\beta)\\gamma=\\alpha(\\beta\\gamma)$\n | 成立\n\n\n乘法交换律\n | $\\alpha\\beta=\\beta\\alpha$\n | 不成立\n\n\n左分配律\n | $\\alpha(\\beta+\\gamma)=\\alpha\\beta+\\alpha\\gamma$\n | 成立\n\n\n右分配律\n | $(\\alpha+\\beta)\\gamma=\\alpha\\gamma+\\beta\\gamma$\n | 不成立\n\n因此，序数算术\n\n$$(\\mathrm{Ord},+,\\cdot,\\underline0,\\underline1)$$\n\n具有两个分别满足幺半群公理的运算，同时满足乘法吸收元律与左分配律。\n\n由于加法交换律和右分配律的失效，它不满足通常意义下的半环（semiring）公理。\n\n我们还可以从映射的角度重新理解这种不对称性。对于任意序数 $\\gamma$，分别定义左乘映射与右乘映射\n\n$$\\begin{aligned}\nL_\\gamma(\\alpha)&=\\gamma\\cdot\\alpha,\\\\\nR_\\gamma(\\alpha)&=\\alpha\\cdot\\gamma.\n\\end{aligned}$$\n\n根据定理 22，任意左乘映射都保持加法。\n\n$$L_\\gamma(\\alpha+\\beta)\n=L_\\gamma(\\alpha)+L_\\gamma(\\beta).$$\n\n而根据定理 24，所有右乘映射中，只有两个能够保持加法。它们分别是常零映射\n\n$$R_{\\underline0}(\\alpha)=\\underline0$$\n\n与恒等映射\n\n$$R_{\\underline1}(\\alpha)=\\alpha.$$\n\n图 6　固定乘数 γ，左乘总能保持加法。右乘只有在 γ 为零或一时才能对所有加数保持加法。\n图 6　固定乘数 γ，左乘总能保持加法。右乘只有在 γ 为零或一时才能对所有加数保持加法。\n\n从这个角度来看，序数乘法的左右两侧具有非常强烈的代数不对称性。"
+    },
+    {
+      "title": "9. 一个尚未解决的问题",
+      "anchor": "一个尚未解决的问题",
+      "text": "在 Side Quest 03 中，我们曾经定义过如下等价关系\n\n$$\\alpha\\sim\\beta\n\\iff\n\\alpha+\\omega=\\beta+\\omega.$$\n\n根据有限尾项分解定理，这一等价关系恰好忽略了序数的有限尾项。\n\n我们还证明了它与序数加法相容，即\n\n$$\\begin{aligned}\n\\alpha&\\sim\\alpha',\\\\\n\\beta&\\sim\\beta'\n\\end{aligned}\n\\quad\\Longrightarrow\\quad\n\\alpha+\\beta\\sim\\alpha'+\\beta'.$$\n\n因此，我们能够在相应的等价类上良定义加法\n\n$$[\\alpha]+[\\beta]=[\\alpha+\\beta].$$\n\n现在，我们已经建立了序数乘法，并证明了它的大部分基本代数性质。一个自然的问题随之出现。\n\n既然我们能够在等价类上定义加法，那么是否也能够定义乘法？\n\n具体而言，能否令\n\n$$[\\alpha]\\cdot[\\beta]\n:=[\\alpha\\cdot\\beta]$$\n\n而不必担心代表元的选取？\n\n回忆\n\n$$\\omega\\sim\\omega+\\underline1.$$\n\n将两者同时左乘 $\\omega$，根据乘法的后继规则，分别得到\n\n$$\\omega\\cdot\\omega\n\\quad\\text{与}\\quad\n\\omega\\cdot\\omega+\\omega.$$\n\n原本只有一个点的差异，经过乘法以后，已经变成了整整一份 $\\omega$。\n\n这两个新的序数是否仍然属于同一个等价类？\n\n如果原有的等价关系无法与乘法相容，我们是否能够对它进行适当的修正，使得加法与乘法可以同时保留下来？\n\n我们将在下一篇 Side Quest 中继续讨论这个问题。"
+    }
+  ]
+}

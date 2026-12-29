@@ -31,6 +31,12 @@
       "url": "/blog/projects/cardinal-arithmetic/",
       "posts": [
         {
+          "slug": "ordinal-multiplication-laws",
+          "title": "序数乘法的结合律与分配律",
+          "url": "/blog/ordinal-multiplication-laws/",
+          "date": "2026-12-29"
+        },
+        {
           "slug": "ordinal-recursion-histories",
           "title": "Side Quest 04：超限递归定理的前提能否进一步弱化？",
           "url": "/blog/ordinal-recursion-histories/",
