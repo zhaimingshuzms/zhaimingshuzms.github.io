@@ -9,6 +9,10 @@
     <script defer src="/assets/blog-annotations.js"></script>
     <script defer src="/assets/blog-annotation-popup.js?v=3"></script>
     <script defer src="/assets/blog-annotation-editor.js?v=6"></script>
+    {% if post.slug == 'ordinal-multiplication-laws' %}
+    <link rel="stylesheet" href="/assets/blog/cardinal-arithmetic/ordinal-tail.css">
+    <script defer src="/assets/blog/cardinal-arithmetic/ordinal-tail.js"></script>
+    {% endif %}
 {% endblock %}
 {% block main %}
 {% set parent_url = '/blog/#' ~ project.slug if standalone_post else project.url %}

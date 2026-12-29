@@ -629,6 +629,47 @@ $$
 | $\underline4$ | $\omega\cdot\underline4+\underline1$ |
 | $\vdots$ | $\vdots$ |
 
+**每一份都多了一个点，为什么两份合起来，末尾却只多一个点？**
+
+回到第 5 节的例子。把两份 $\omega$ 中的点分别记作 $a_j$ 和 $b_j$（$j\in\mathbb N$），再把额外添加的两个点记作 $p,q$。按照原来的顺序写下来，就是
+
+$$
+\underbrace{a_0,a_1,a_2,\ldots,\ p}_{\omega+\underline1}
+\quad
+\underbrace{b_0,b_1,b_2,\ldots,\ q}_{\omega+\underline1}.
+$$
+
+现在让 $p$ 成为第二段的第一个点。我们只改分组的位置，每个点和其他点的先后关系都保持不变。
+
+$$
+\underbrace{a_0,a_1,a_2,\ldots}_{\omega}
+\quad
+\underbrace{p,\ b_0,b_1,b_2,\ldots}_{\underline1+\omega=\omega}
+\quad
+\underbrace{q}_{\underline1}.
+$$
+
+**点 $p$ 还在。** 把 $p$ 编为 $\underline0$，把 $b_0$ 编为 $\underline1$，把 $b_1$ 编为 $\underline2$，一般地把 $b_j$ 编为 $\underline{j+1}$。这就给出了第二段到 $\omega$ 的一个序同构。
+
+为什么不能把结果写成 $\omega\cdot\underline2+\underline2$？试着删去最大元 $q$。
+
+- 在原来的排列中，$p$ 之后还有整整一份 $\omega$。删去 $q$ 后，每个 $b_j$ 后面都有 $b_{j+1}$，剩下的良序没有最大元。
+- 在 $\omega\cdot\underline2+\underline2$ 中，末尾两个点紧挨着。删去最后一个点后，倒数第二个点就成了最大元。
+
+序同构必须把最大元送到最大元，删去两边的最大元后，剩余部分也应当序同构。这里一边有最大元，另一边没有，所以这两个序型确实不同。
+
+**如果每一份末尾都加两个点呢？**
+
+把下面的 $k$ 从 $1$ 调到 $2$，再切换「原始排列」和「重新分组」。按从上到下、每行从左到右的顺序读图。蓝点和省略号表示一份 $\omega$，金点表示额外添加的点。留意上一行末尾的金点在重新分组后去了哪里。
+
+::: {#ordinal-tail-demo data-annotation-ui="true"}
+例如，取 $k=2,n=3$。三份良序共添加了六个点。前两份各自末尾的两个点都可以和紧随其后的 $\omega$ 组成一段序型仍为 $\omega$ 的良序，最后一份的两个点留在末尾。因此 $(\omega+\underline2)\cdot\underline3=\omega\cdot\underline3+\underline2$。
+:::
+
+**怎样数出有限尾项的长度？** 从末尾开始，每次取走当前的最大元，直到剩下的良序没有最大元为止。能连续取走多少个点，有限尾项就有多长。
+
+在图中，$n$ 份共添加了 $nk$ 个金点。取走最后的 $k$ 个金点后，剩下的排列以一份 $\omega$ 收尾，已经没有最大元了。现在回到每份只加一个点的情形。
+
 我们可以得到以下猜想。
 
 **引理 7.2。** 对于任意正自然数 $n$，都有
@@ -668,6 +709,19 @@ $$
 $$
 
 故由数学归纳法，结论对于任意正自然数 $n$ 均成立。$\square$
+
+**推广到每份添加 $k$ 个点。** 对任意自然数 $k$，都有 $\underline k+\omega=\omega$。只需把前面的 $k$ 个点依次编到最初的 $k$ 个位置，再把 $b_j$ 编为 $\underline{k+j}$。当 $k=0$ 时，这就是原来的编号。
+
+沿用引理 7.2 的归纳证明，只需把其中的 $\underline1+\omega=\omega$ 换成这条等式，就能得到对任意 $k\in\mathbb N$ 和任意正自然数 $n$ 都成立的公式
+
+$$
+\boxed{
+(\omega+\underline k)\cdot\underline n
+=\omega\cdot\underline n+\underline k.
+}
+$$
+
+因此，当每一份都加两个点时，结果的有限尾项确实是 $\underline2$。这里要求 $n\geq1$，因为重复零次时没有最后一份，乘积总是 $\underline0$。
 
 ### 6.2 重复 $\omega$ 次 {#重复第一个无限序数次}
 

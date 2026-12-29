@@ -1,0 +1,133 @@
+/* The interactive example in ordinal multiplication, §6.1. */
+#ordinal-tail-demo {
+    max-width: 46rem;
+    margin: 1.75rem auto;
+    scroll-margin-top: 1.75rem;
+}
+#ordinal-tail-demo .ot-panel {
+    --gold: #ffc875;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    background: #0e1b30;
+    font: 400 1rem/1.6 system-ui, "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+}
+#ordinal-tail-demo .ot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    font-size: 1.08rem;
+    font-weight: 600;
+    gap: .25rem;
+}
+#ordinal-tail-demo button {
+    background: none;
+    color: var(--blue);
+    font: 400 .9rem/1.4 system-ui, sans-serif;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    padding: .42rem .85rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+#ordinal-tail-demo button:hover { border-color: var(--blue); }
+#ordinal-tail-demo .ot-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .2rem 2rem;
+    margin: 1.1rem 0 .6rem;
+}
+#ordinal-tail-demo .ot-controls label {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 0 .45rem;
+}
+#ordinal-tail-demo i { font: italic 1.15em Georgia, serif; }
+#ordinal-tail-demo b {
+    justify-self: end;
+    font-size: 1.2em;
+    color: var(--text);
+}
+#ordinal-tail-demo .ot-controls label:first-child b,
+#ordinal-tail-demo .ot-counts span:last-child b { color: var(--gold); }
+#ordinal-tail-demo input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    height: 2.35rem;
+    grid-column: 1 / -1;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+#ordinal-tail-demo label:first-child input[type="range"] { accent-color: var(--gold); }
+#ordinal-tail-demo .ot-modes {
+    background: #091424;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    padding: .23rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .24rem;
+}
+#ordinal-tail-demo .ot-modes label { position: relative; cursor: pointer; }
+#ordinal-tail-demo .ot-modes input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+#ordinal-tail-demo .ot-modes span {
+    display: block;
+    padding: .53rem 0;
+    text-align: center;
+    color: #aebfd4;
+    border-radius: .62rem;
+}
+#ordinal-tail-demo input:checked + span { color: #d8eaff; background: #233e61; }
+#ordinal-tail-demo .ot-modes label:last-child input:checked + span { color: #baf5e7; background: #16413f; }
+#ordinal-tail-demo .ot-modes input:focus-visible + span { outline: 2px solid var(--cyan); }
+#ordinal-tail-demo .ot-rows { max-width: 38rem; margin: 1.15rem auto .55rem; }
+#ordinal-tail-demo svg { display: block; width: 100%; height: auto; }
+#ordinal-tail-demo .ot-legend, #ordinal-tail-demo .ot-counts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .3rem clamp(.75rem, 3vw, 2rem);
+}
+#ordinal-tail-demo .ot-legend { color: #afc1d6; font-size: .85rem; }
+#ordinal-tail-demo .ot-legend span::before {
+    content: "";
+    width: .58rem;
+    height: .58rem;
+    display: inline-block;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background: #9ec7ff;
+}
+#ordinal-tail-demo .ot-legend span:last-child::before { background: var(--gold); }
+#ordinal-tail-demo .ot-readout {
+    margin-top: 1rem;
+    padding-top: .8rem;
+    border-top: 1px solid var(--line);
+}
+#ordinal-tail-demo .ot-counts { font-size: .94rem; }
+#ordinal-tail-demo .ot-equation {
+    margin: .5rem 0 .7rem;
+    color: var(--text);
+    font: clamp(1.1rem, 4.7vw, 1.52rem)/1.5 "Cambria Math", Georgia, serif;
+    text-align: center;
+}
+#ordinal-tail-demo u { text-underline-offset: .12em; text-decoration-thickness: 1px; }
+#ordinal-tail-demo .ot-note { color: var(--ink); font-size: .94rem; line-height: 1.75; }
+@media (max-width: 580px) {
+    #ordinal-tail-demo .ot-controls { grid-template-columns: minmax(0, 1fr); margin-top: .65rem; }
+    #ordinal-tail-demo .ot-panel { font-size: .94rem; }
+    #ordinal-tail-demo .ot-counts { font-size: .87rem; }
+    #ordinal-tail-demo .ot-rows { margin-inline: -.25rem; }
+}
